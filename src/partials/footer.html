@@ -1,23 +1,20 @@
 <footer class="site-footer" data-section-theme="atlantic">
   <div class="site-footer__top">
     <a class="site-footer__brand" href="/" aria-label="{{site.name}}, αρχική">
-      <svg viewBox="0 0 210 640" aria-hidden="true"><use href="#soma-mark"/></svg>
-      <span>Soma<br><em>Retreat Lab</em></span>
+      {{logo "site-footer__logo"}}
+      <span class="site-footer__lab">Retreat Lab</span>
     </a>
     <p class="site-footer__tag">{{#each site.tagline}}<span>{{this}}</span> {{/each}}</p>
   </div>
   <div class="site-footer__cols">
     <nav aria-label="Πλοήγηση υποσέλιδου">
-      <ul>{{#each site.nav}}<li><a href="{{href}}">{{label}}</a></li>{{/each}}</ul>
+      <ul><li><a href="/">Αρχική</a></li>{{#each nav}}<li><a href="{{href}}">{{label}}</a></li>{{/each}}</ul>
     </nav>
     <ul>
       <li><a href="{{site.instagram}}" rel="noopener" target="_blank">Instagram</a></li>
       <li><a href="mailto:{{site.email}}">{{site.email}}</a></li>
     </ul>
-    <ul>
-      <li><a href="#">Πολιτική απορρήτου</a></li>
-      <li><a href="#">Όροι συμμετοχής</a></li>
-    </ul>
+    <ul>{{#each site.legal}}<li><a href="{{href}}">{{label}}</a></li>{{/each}}</ul>
   </div>
   <p class="site-footer__legal">© {{year}} {{site.name}}</p>
 </footer>
@@ -26,6 +23,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
-<script type="module" src="/assets/js/breath-orb.js"></script>
+{{#if page.isHome}}<script type="module" src="/assets/js/breath-orb.js"></script>{{/if}}
 </body>
 </html>

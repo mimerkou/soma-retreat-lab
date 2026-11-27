@@ -4,15 +4,22 @@
     <h2 class="section-title" id="activities-title" data-split>Κίνηση που <em>ταιριάζει στον τόπο.</em></h2>
     <p class="section-lead" data-reveal>Κάθε ταξίδι χτίζεται γύρω από το σώμα. Πρακτικές για κάθε επίπεδο, από την πρώτη σου φορά σε στρωματάκι μέχρι το πρώτο σου κύμα.</p>
   </div>
-  <ul class="activity-list" data-activity-list>
-    {{#each activities}}
-    <li class="activity" data-reveal data-activity-image="{{image}}">
-      <span class="activity__n">{{@num}}</span>
-      <span class="activity__name">{{name}}</span>
-      <span class="activity__note">{{note}}</span>
-      <span class="activity__thumb">{{img image "(min-width: 900px) 22vw, 30vw"}}</span>
-    </li>
-    {{/each}}
-  </ul>
-  <div class="activity-float" aria-hidden="true" data-activity-float></div>
+  <div class="activities__body">
+    <ul class="activity-list" data-activity-list>
+      {{#each activities}}
+      <li class="activity{{#if @first}} is-active{{/if}}" data-reveal data-activity="{{@index}}" tabindex="0">
+        <span class="activity__n">{{@num}}</span>
+        <span class="activity__name">{{name}}</span>
+        <span class="activity__note">{{note}}</span>
+        <span class="activity__thumb" aria-hidden="true">{{img image "64px"}}</span>
+      </li>
+      {{/each}}
+    </ul>
+    <!-- Fixed image column: changes with the active row, never covers the text -->
+    <div class="activities__visual" aria-hidden="true">
+      <div class="activities__frame">
+        {{#each activities}}<div class="activities__img{{#if @first}} is-active{{/if}}" data-activity-img="{{@index}}">{{img image "(min-width: 900px) 34vw, 1px"}}</div>{{/each}}
+      </div>
+    </div>
+  </div>
 </section>

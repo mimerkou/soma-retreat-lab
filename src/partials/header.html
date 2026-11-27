@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{site.name}} · Retreats ευεξίας με pilates, yoga και surf</title>
-<meta name="description" content="{{site.description}}">
+<title>{{page.title}}</title>
+<meta name="description" content="{{page.description}}">
 <meta name="theme-color" content="#efe4d2">
+<link rel="canonical" href="{{site.url}}{{page.url}}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{site.name}}">
-<meta property="og:description" content="{{site.description}}">
-<meta property="og:image" content="/assets/media/morocco-sunset-quad-1600.webp">
+<meta property="og:site_name" content="{{site.name}}">
+<meta property="og:title" content="{{page.title}}">
+<meta property="og:description" content="{{page.description}}">
+<meta property="og:image" content="{{site.url}}/assets/media/morocco-sunset-quad-1600.webp">
 <meta property="og:locale" content="el_GR">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script>(function(d){d.className='js js-anim-pending';setTimeout(function(){d.classList.remove('js-anim-pending')},3500)})(document.documentElement)</script>
@@ -17,35 +19,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..600&family=Noto+Serif+Display:ital,wght@0,300..500;1,300..400&display=swap">
 <link rel="stylesheet" href="/assets/css/main.css">
-<link rel="preload" as="image" href="/assets/media/essaouira-beach-poster.webp">
+{{#if page.isHome}}<link rel="preload" as="image" href="/assets/media/essaouira-beach-poster.webp">{{/if}}
 </head>
-<body data-theme="henna">
+<body data-theme="{{page.theme}}" class="page-{{page.nav}}">
 <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
-
-<!-- Logo sprite: the single continuous line of the Soma mark (hand-traced from the JPG; swap for the official vector when it arrives) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="soma-mark" viewBox="170 130 210 640">
-    <path pathLength="1" d="M352 151C300 172 248 205 243 252C239 292 275 312 310 334C345 356 352 398 330 424C315 444 297 460 282 476"/>
-    <path pathLength="1" d="M200 266C205 300 238 330 250 370C262 410 238 440 214 468C188 500 182 545 196 585C210 625 240 650 246 692"/>
-    <path pathLength="1" d="M311 452C318 520 312 590 290 650C278 685 262 720 250 748"/>
-  </symbol>
-</svg>
 
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><span></span></div>
 
 <header class="site-header" data-header>
   <a class="brand" href="/" aria-label="{{site.name}}, αρχική">
-    <svg class="brand__mark" viewBox="0 0 210 640" aria-hidden="true"><use href="#soma-mark"/></svg>
-    <span class="brand__word">Soma <em>Retreat Lab</em></span>
+    {{logo "brand__logo"}}
+    <span class="brand__lab">Retreat Lab</span>
   </a>
   <nav class="site-nav" aria-label="Κύρια πλοήγηση">
     <ul>
-      {{#each site.nav}}<li><a href="{{href}}">{{label}}</a></li>
+      {{#each nav}}<li><a href="{{href}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>
       {{/each}}
     </ul>
   </nav>
-  <a class="btn btn--small site-header__cta" href="#epikoinonia" data-retreat-link="tenerife-2026">Κράτησε θέση</a>
+  {{#if next}}<a class="btn btn--small site-header__cta" href="/epikoinonia/?retreat={{next.slug}}">Κράτησε θέση</a>{{/if}}
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
     <span class="menu-toggle__lines" aria-hidden="true"></span><span class="sr-only">Μενού</span>
   </button>
@@ -54,7 +47,8 @@
 <div class="mobile-menu" id="mobile-menu" hidden data-mobile-menu>
   <nav aria-label="Πλοήγηση κινητού">
     <ol>
-      {{#each site.nav}}<li><a href="{{href}}"><span>{{@num}}</span>{{label}}</a></li>
+      <li><a href="/"><span>00</span>Αρχική</a></li>
+      {{#each nav}}<li><a href="{{href}}"{{#if active}} aria-current="page"{{/if}}><span>{{@num}}</span>{{label}}</a></li>
       {{/each}}
     </ol>
   </nav>

@@ -1,18 +1,21 @@
 {
-  "_comment": "Γενικές ρυθμίσεις. Στο WordPress γίνονται σελίδα ρυθμίσεων θέματος (Customizer ή options page). Τα στοιχεία επικοινωνίας είναι placeholders μέχρι να τα δώσει ο Κωνσταντίνος.",
+  "_comment": "Γενικές ρυθμίσεις. Στο WordPress γίνονται ρυθμίσεις θέματος (Customizer). Τα στοιχεία επικοινωνίας είναι placeholders μέχρι να τα δώσει ο Κωνσταντίνος.",
   "name": "Soma Retreat Lab",
   "description": "Retreats ευεξίας με pilates, yoga και surf σε τόπους που αξίζει να ζήσεις. Μικρές ομάδες, ελληνική συνοδεία, ταξίδια που θυμάσαι.",
   "url": "https://soma-retreat-lab.netlify.app",
   "tagline": ["Το σώμα γίνεται η γέφυρα.", "Ο νους ησυχάζει.", "Η ψυχή θυμάται."],
   "invite": "Σε προσκαλούμε να το ζήσεις μαζί μας.",
   "instagram": "https://www.instagram.com/",
-  "whatsapp": "#epikoinonia",
+  "whatsapp": "/epikoinonia/",
   "email": "hello@example.com",
   "nav": [
-    { "label": "Επόμενο ταξίδι", "href": "#epomeno" },
-    { "label": "Ημερολόγιο", "href": "#imerologio" },
-    { "label": "Δραστηριότητες", "href": "#drastiriotites" },
-    { "label": "Στιγμές", "href": "#stigmes" },
-    { "label": "Επικοινωνία", "href": "#epikoinonia" }
+    { "key": "retreats", "label": "Ταξίδια", "href": "/retreats/" },
+    { "key": "next", "label": "Τενερίφη", "href": "/retreats/tenerife-2026/" },
+    { "key": "team", "label": "Η ομάδα", "href": "/omada/" },
+    { "key": "contact", "label": "Επικοινωνία", "href": "/epikoinonia/" }
+  ],
+  "legal": [
+    { "key": "privacy", "label": "Πολιτική απορρήτου", "href": "/politiki-aporritou/" },
+    { "key": "terms", "label": "Όροι συμμετοχής", "href": "/oroi-symmetochis/" }
   ]
 }

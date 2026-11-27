@@ -1,0 +1,23 @@
+<!-- Netlify Forms (free). In WordPress: a small handler in the theme (admin-post.php + wp_mail), no plugin. -->
+<form class="form" name="endiaferon" method="POST" action="/epikoinonia/?sent=1" data-netlify="true" netlify-honeypot="bot-field" data-form{{#if retreat.isUpcoming}} data-default-retreat="{{retreat.slug}}"{{/if}}>
+  <input type="hidden" name="form-name" value="endiaferon">
+  <p class="sr-only"><label>Μην το συμπληρώσεις <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+  <div class="field">
+    <label for="f-retreat">Ποιο ταξίδι σε ενδιαφέρει;</label>
+    <select id="f-retreat" name="retreat" data-retreat-select>
+      {{#each upcoming}}<option value="{{slug}}">{{title}} · {{dates}}</option>{{/each}}
+      <option value="next">Ενημέρωσέ με για τα επόμενα</option>
+      <option value="question">Έχω μια ερώτηση</option>
+    </select>
+  </div>
+  <div class="field-row">
+    <div class="field"><label for="f-name">Όνομα</label><input id="f-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="f-phone">Τηλέφωνο</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+  </div>
+  <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+  <div class="field"><label for="f-msg">Κάτι που θέλεις να ξέρουμε <span>(προαιρετικό)</span></label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+  <label class="check"><input type="checkbox" name="consent" required> <span>Συμφωνώ να επικοινωνήσετε μαζί μου για αυτό το αίτημα, σύμφωνα με την <a href="/politiki-aporritou/">πολιτική απορρήτου</a>.</span></label>
+  <button class="btn btn--accent form__submit" type="submit">Στείλε το αίτημα</button>
+  <p class="form__status" role="status" data-form-status></p>
+</form>

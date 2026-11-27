@@ -1,5 +1,5 @@
 {
-  "_comment": "Κάθε retreat = ένα post του custom post type 'retreat' στο WordPress. Τα πεδία είναι τα custom fields (ACF ή native meta). Κείμενα από τα posts στο Instagram, ελαφρά επιμελημένα.",
+  "_comment": "Κάθε retreat = ένα post του custom post type 'retreat' στο WordPress. Τα πεδία γίνονται δικά μας custom fields (register_post_meta + meta boxes στο theme, χωρίς πληρωμένο plugin). Κείμενα από τα posts στο Instagram, ελαφρά επιμελημένα. Ό,τι λείπει (π.χ. τιμή Τενερίφης) είναι σημειωμένο ως 'σύντομα'.",
   "retreats": [
     {
       "slug": "tenerife-2026",
@@ -7,49 +7,30 @@
       "chapter": "04",
       "title": "Τενερίφη",
       "kicker": "Κανάρια Νησιά · Ισπανία",
+      "place": "Τενερίφη, Κανάρια Νησιά",
       "dates": "10–15 Δεκεμβρίου 2026",
       "start": "2026-12-10T08:00:00+02:00",
-      "theme": "lava",
+      "duration": "6 ημέρες",
+      "price": "Σύντομα",
       "seats": "Περιορισμένες θέσεις",
+      "theme": "tenerife",
+      "activities": ["pilates", "exploration"],
       "lead": "Ένα νησί γεμάτο αντιθέσεις, από το ηφαιστειακό τοπίο του Teide μέχρι τα κρυστάλλινα νερά του Ατλαντικού. Καλοκαιρινή διάθεση, μέσα στον χειμώνα.",
-      "text": "Αν θέλεις τον Δεκέμβριο να φοράς ακόμα το μαγιό σου, να γνωρίσεις ένα ηφαίστειο που μοιάζει με άλλο πλανήτη και να ζήσεις εμπειρίες που θα θυμάσαι, έλα μαζί μας.",
+      "text": "Αν θέλεις τον Δεκέμβριο να φοράς ακόμα το μαγιό σου, να γνωρίσεις ένα ηφαίστειο που μοιάζει με άλλο πλανήτη και να ζήσεις εμπειρίες που θα θυμάσαι, έλα μαζί μας στην Τενερίφη.",
       "highlights": [
-        { "title": "Εθνικό Πάρκο Teide", "text": "Ένα τοπίο που μοιάζει με άλλο πλανήτη, στα 3.718 μέτρα του ψηλότερου βουνού της Ισπανίας." },
+        { "title": "Εθνικό Πάρκο Teide", "text": "Ένα τοπίο που μοιάζει με άλλο πλανήτη, γύρω από το ψηλότερο βουνό της Ισπανίας." },
         { "title": "Whale watching", "text": "Βγαίνουμε στον Ατλαντικό να συναντήσουμε φάλαινες στο φυσικό τους περιβάλλον." },
-        { "title": "Pilates & ευεξία", "text": "Πρωινές πρακτικές με θέα στον ωκεανό και χρόνο για το σώμα." },
+        { "title": "Pilates & ευεξία", "text": "Πρακτικές με θέα στον ωκεανό και χρόνος για το σώμα." },
         { "title": "Διαμονή με spa", "text": "Ξεκούραση στο τέλος κάθε μέρας, με ζέστη που δεν περιμένεις τον Δεκέμβριο." }
       ],
-      "images": ["tenerife-gigantes", "tenerife-teresitas"]
-    },
-    {
-      "slug": "slovenia-2026",
-      "status": "past",
-      "chapter": "01",
-      "title": "Σλοβενία",
-      "kicker": "Λίμνη Bled & Λιουμπλιάνα",
-      "dates": "28 Απριλίου – 3 Μαΐου 2026",
-      "start": "2026-04-28",
-      "theme": "rose",
-      "lead": "Το πρώτο μας retreat. Έξι μέρες σύνδεσης με τη φύση, το σώμα και το μυαλό, στη μαγευτική λίμνη Bled.",
-      "quote": "Όλα κύλησαν τόσο όμορφα, που μας άφησαν χώρο να απολαύσουμε πραγματικά κάθε στιγμή.",
-      "tags": ["Pilates δίπλα στη λίμνη", "Forest bathing", "Φαράγγι Vintgar", "SUP & kayak", "Λιουμπλιάνα"],
-      "images": ["slovenia-pilates", "slovenia-gorge", "slovenia-lake", "slovenia-walk"],
-      "video": "vintgar-water"
-    },
-    {
-      "slug": "mavrovouni-2026",
-      "status": "past",
-      "chapter": "02",
-      "title": "Φοινικούντα",
-      "kicker": "Παραλία Μαυροβούνι · Μεσσηνία",
-      "dates": "28–29 Αυγούστου 2026",
-      "start": "2026-08-28",
-      "theme": "atlantic",
-      "lead": "Full Moon SUP Yoga. Δύο μέρες γεμάτες θάλασσα, κίνηση, σύνδεση και μαγεία κάτω από την ενέργεια της Πανσελήνου.",
-      "quote": "Ένα διήμερο που μας έφερε πιο κοντά στη φύση, αλλά και λίγο πιο κοντά στον εαυτό μας.",
-      "tags": ["SUP yoga", "Beach yoga στο ηλιοβασίλεμα", "Floating relaxation", "Διαλογισμός Πανσελήνου"],
-      "credit": "Φωτογραφία: Nikos Tsiak",
-      "images": ["mavrovouni-sup"]
+      "route": [
+        { "place": "Teide", "items": ["Εθνικό Πάρκο Teide", "Ηφαιστειακά τοπία και θέα πάνω από τα σύννεφα"] },
+        { "place": "Ατλαντικός", "items": ["Whale watching", "Κολύμπι και ήλιος τον Δεκέμβριο"] },
+        { "place": "Ξενοδοχείο", "items": ["Pilates & στιγμές ευεξίας", "Διαμονή με spa"] }
+      ],
+      "includes": ["Αναλυτικό πρόγραμμα και τι περιλαμβάνεται: σύντομα. Δήλωσε ενδιαφέρον και θα σου τα στείλουμε πρώτα."],
+      "images": ["tenerife-gigantes", "tenerife-teresitas"],
+      "gallery": ["tenerife-gigantes", "tenerife-teresitas", "tenerife-palms"]
     },
     {
       "slug": "morocco-2026",
@@ -57,22 +38,94 @@
       "chapter": "03",
       "title": "Μαρόκο",
       "kicker": "Εσαουίρα & Μαρακές",
+      "place": "Εσαουίρα & Μαρακές, Μαρόκο",
       "dates": "6–11 Οκτωβρίου 2026",
       "start": "2026-10-06",
+      "duration": "6 ημέρες",
+      "price": "800 € + αεροπορικά",
       "theme": "henna-deep",
+      "activities": ["pilates", "surf", "exploration"],
       "lead": "Ένα ταξίδι που είχε απ’ όλα: κίνηση, κύματα, νέες εμπειρίες, αυθόρμητα γέλια, χορό μέχρι να πέσει η μέρα και μια παρέα που έδεσε από το πρώτο λεπτό.",
+      "text": "Ξεκινήσαμε από το Μαρακές με προορισμό την παραθαλάσσια Εσαουίρα: διαμονή σε αυθεντικό riad, sunset & morning pilates δίπλα στον Ατλαντικό και μαθήματα surf σε μία από τις πιο ιδιαίτερες ακτές του Μαρόκου. Μετά, το πολύχρωμο Μαρακές, με ξενάγηση στα souks, την Jemaa el-Fnaa, το Bahia Palace και την Ben Youssef Madrasa.",
       "quote": "Να φεύγεις για λίγες μέρες από την καθημερινότητα και να γυρίζεις πίσω πιο γεμάτος απ’ ό,τι έφυγες.",
       "tags": ["Surf στον Ατλαντικό", "Pilates στο ηλιοβασίλεμα", "Riads", "Μεδίνα & souks", "Ιππασία"],
-      "images": ["morocco-sunset-quad", "morocco-surf-crew", "morocco-horses", "morocco-beach-quads"]
+      "route": [
+        { "place": "Εσαουίρα", "items": ["Διαμονή σε αυθεντικό riad", "Sunset & morning pilates δίπλα στον Ατλαντικό", "2 μαθήματα surf", "Βόλτες στη μεδίνα και ελεύθερος χρόνος"] },
+        { "place": "Μαρακές", "items": ["Διαμονή στην καρδιά της πόλης", "Ξενάγηση: souks, Jemaa el-Fnaa, Bahia Palace, Ben Youssef Madrasa"] }
+      ],
+      "includes": ["Διαμονή με πρωινό", "Μετακινήσεις σύμφωνα με το πρόγραμμα", "Μαθήματα surf & pilates", "Ξενάγηση στο Μαρακές και είσοδοι σε αξιοθέατα", "Ταξιδιωτική ασφάλιση"],
+      "optional": ["Ιππασία στην Εσαουίρα", "Hot air balloon στο Μαρακές"],
+      "images": ["morocco-sunset-quad", "morocco-surf-crew", "morocco-horses", "morocco-beach-quads"],
+      "gallery": ["morocco-sunset-quad", "morocco-surf-crew", "morocco-horses", "morocco-beach-quads", "morocco-wetsuits", "morocco-horses-beach", "garden-mats"]
+    },
+    {
+      "slug": "foinikounta-2026",
+      "status": "past",
+      "chapter": "02",
+      "title": "Φοινικούντα",
+      "kicker": "Παραλία Μαυροβούνι · Μεσσηνία",
+      "place": "Παραλία Μαυροβούνι, Φοινικούντα",
+      "dates": "28–29 Αυγούστου 2026",
+      "start": "2026-08-28",
+      "duration": "2 ημέρες",
+      "price": "Όλο το διήμερο ή μία μέρα",
+      "theme": "sea",
+      "activities": ["yoga", "sup", "pilates"],
+      "lead": "Full Moon SUP Yoga. Δύο μέρες γεμάτες θάλασσα, κίνηση, σύνδεση και μαγεία κάτω από την ενέργεια της Πανσελήνου.",
+      "text": "SUP yoga πάνω στο νερό, beach yoga στην άμμο, ανάσες, κίνηση και όμορφες στιγμές που μοιραστήκαμε όλοι μαζί. Με τους yoga & pilates instructors μας, Δέσποινα και Κωνσταντίνο.",
+      "quote": "Ένα διήμερο που μας έφερε πιο κοντά στη φύση, αλλά και λίγο πιο κοντά στον εαυτό μας.",
+      "tags": ["SUP yoga", "Beach yoga στο ηλιοβασίλεμα", "Floating relaxation", "Διαλογισμός Πανσελήνου"],
+      "route": [
+        { "place": "28.08 · 19:30", "items": ["Sunset beach yoga", "Full moon SUP yoga", "Floating relaxation & moon meditation"] },
+        { "place": "29.08 · 10:00", "items": ["Morning SUP yoga", "Κολύμπι και ελεύθερος χρόνος", "Πρωινό δίπλα στη θάλασσα"] }
+      ],
+      "credit": "Φωτογραφία από ψηλά: Nikos Tsiak",
+      "images": ["mavrovouni-sup"],
+      "gallery": ["mavrovouni-sup", "mavrovouni-flower"]
+    },
+    {
+      "slug": "slovenia-2026",
+      "status": "past",
+      "chapter": "01",
+      "title": "Σλοβενία",
+      "kicker": "Λίμνη Bled & Λιουμπλιάνα",
+      "place": "Bled & Λιουμπλιάνα, Σλοβενία",
+      "dates": "28 Απριλίου – 3 Μαΐου 2026",
+      "start": "2026-04-28",
+      "duration": "6 ημέρες",
+      "price": "Με πτήσεις",
+      "seats": "16 θέσεις",
+      "theme": "rose",
+      "activities": ["pilates", "nature", "exploration"],
+      "lead": "Το πρώτο μας retreat. Έξι μέρες σύνδεσης με τη φύση, το σώμα και το μυαλό, στη μαγευτική λίμνη Bled και τη Λιουμπλιάνα.",
+      "text": "Μια ομάδα από solo travellers που γνωρίστηκαν την πρώτη μέρα και έδεσαν αμέσως. Pilates δίπλα στη λίμνη, forest bathing, το φαράγγι Vintgar, SUP και kayak, κρασί, φαγητό και πολύ γέλιο.",
+      "quote": "Όλα κύλησαν τόσο όμορφα, που μας άφησαν χώρο να απολαύσουμε πραγματικά κάθε στιγμή.",
+      "tags": ["Pilates δίπλα στη λίμνη", "Forest bathing", "Φαράγγι Vintgar", "SUP & kayak", "Λιουμπλιάνα"],
+      "route": [
+        { "place": "Bled", "items": ["Διαμονή στο Pension Pibernik, μέσα στη φύση", "Καθημερινό pilates & stretching δίπλα στη λίμνη", "Bled Castle, Vintgar Gorge & Mala Osojnica", "Lake loop, SUP/kayak, forest bathing & mindfulness"] },
+        { "place": "Λιουμπλιάνα", "items": ["Μία διανυκτέρευση στο ιστορικό Zois Mansion", "Χαλαρή εξερεύνηση της πόλης", "Προαιρετικό πρωινό pilates στο πάρκο Tivoli"] }
+      ],
+      "includes": ["Πτήσεις", "Διαμονή & πρωινά στο Bled", "Καθημερινές πρακτικές", "Μετακινήσεις & είσοδοι", "Ταξιδιωτική ασφάλιση", "Ελληνική συνοδεία & pilates instructor"],
+      "images": ["slovenia-pilates", "slovenia-gorge", "slovenia-lake", "slovenia-walk"],
+      "video": "vintgar-water",
+      "gallery": ["slovenia-pilates", "slovenia-gorge", "slovenia-lake", "slovenia-lens", "slovenia-walk", "slovenia-bridge", "slovenia-swans", "slovenia-dinner", "slovenia-savasana", "slovenia-alps", "slovenia-forest", "slovenia-meadow", "slovenia-crew", "slovenia-pizza"]
     }
   ],
+  "activityTypes": [
+    { "key": "pilates", "label": "Pilates" },
+    { "key": "yoga", "label": "Yoga" },
+    { "key": "surf", "label": "Surf" },
+    { "key": "sup", "label": "SUP" },
+    { "key": "nature", "label": "Φύση" },
+    { "key": "exploration", "label": "Εξερεύνηση" }
+  ],
   "activities": [
-    { "name": "Pilates", "note": "κάθε πρωί, σε λιβάδια, ταράτσες και παραλίες", "image": "slovenia-pilates-sun" },
-    { "name": "Yoga", "note": "sunset flow και ανάσες στην άμμο", "image": "garden-mats" },
-    { "name": "Surf", "note": "πρώτα κύματα στον Ατλαντικό", "image": "morocco-wetsuits" },
-    { "name": "SUP yoga", "note": "ισορροπία πάνω στο νερό, κάτω από το φεγγάρι", "image": "mavrovouni-sup" },
-    { "name": "Forest bathing", "note": "περπάτημα με προσοχή μέσα στο δάσος", "image": "slovenia-river" },
-    { "name": "Εξερεύνηση", "note": "φαράγγια, ηφαίστεια, μεδίνες και τοπικό φαγητό", "image": "morocco-horses-beach" }
+    { "name": "Pilates", "note": "Κάθε πρωί, σε λιβάδια, ταράτσες και παραλίες. Για κάθε επίπεδο.", "image": "slovenia-pilates-sun" },
+    { "name": "Yoga", "note": "Sunset flow και ανάσες στην άμμο.", "image": "garden-mats" },
+    { "name": "Surf", "note": "Τα πρώτα σου κύματα στον Ατλαντικό, με δασκάλους.", "image": "morocco-wetsuits" },
+    { "name": "SUP yoga", "note": "Ισορροπία πάνω στο νερό, κάτω από το φεγγάρι.", "image": "mavrovouni-sup" },
+    { "name": "Forest bathing", "note": "Περπάτημα με προσοχή μέσα στο δάσος.", "image": "slovenia-river" },
+    { "name": "Εξερεύνηση", "note": "Φαράγγια, ηφαίστεια, μεδίνες και τοπικό φαγητό.", "image": "morocco-horses-beach" }
   ],
   "gallery": [
     { "image": "slovenia-lens", "caption": "Bled, μέσα από ένα κρύσταλλο" },
@@ -85,5 +138,12 @@
     { "image": "morocco-beach-quads", "caption": "Ατλαντικός, η παρέα" },
     { "image": "slovenia-savasana", "caption": "Bled, μετά την πρακτική" },
     { "image": "slovenia-alps", "caption": "Ιουλιανές Άλπεις" }
+  ],
+  "faq": [
+    { "q": "Χρειάζεται να έχω εμπειρία σε pilates, yoga ή surf;", "a": "Όχι. Οι πρακτικές προσαρμόζονται σε κάθε επίπεδο και στο surf ξεκινάμε με δασκάλους από το μηδέν." },
+    { "q": "Μπορώ να έρθω μόνος ή μόνη μου;", "a": "Φυσικά. Οι περισσότεροι συμμετέχοντες έρχονται ως solo travellers και η ομάδα δένει από την πρώτη μέρα." },
+    { "q": "Πώς γίνεται η πληρωμή;", "a": "Η πληρωμή μπορεί να γίνει σε 3 δόσεις, χωρίς πιστωτική κάρτα. Θα σου στείλουμε όλες τις λεπτομέρειες μαζί με το πρόγραμμα." },
+    { "q": "Περιλαμβάνονται τα αεροπορικά;", "a": "Εξαρτάται από το ταξίδι. Σε κάθε σελίδα retreat θα βρεις τι ακριβώς περιλαμβάνεται." },
+    { "q": "Πόσα άτομα είναι η ομάδα;", "a": "Ταξιδεύουμε σε μικρές ομάδες, συνήθως έως 16 άτομα, με ελληνική συνοδεία σε όλη τη διάρκεια." }
   ]
 }

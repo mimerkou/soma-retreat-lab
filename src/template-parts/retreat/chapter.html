@@ -8,7 +8,8 @@
     <ul class="tags" aria-label="Τι κάναμε">
       {{#each tags}}<li data-reveal>{{this}}</li>{{/each}}
     </ul>
-    <blockquote class="chapter__quote" data-reveal><p>«{{quote}}»</p></blockquote>
+    {{#if quote}}<blockquote class="chapter__quote" data-reveal><p>«{{quote}}»</p></blockquote>{{/if}}
+    <a class="link-arrow chapter__link" href="{{url}}" data-reveal>Διάβασε το κεφάλαιο</a>
   </div>
 
   <div class="chapter__media">

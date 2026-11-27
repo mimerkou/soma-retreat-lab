@@ -258,6 +258,59 @@
         720
       ],
       "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoQABIAPu1iqU2ppaQiMAgBMB2JbACdMoMggCLJ5vvaI2+gAPqMyQsiKXHcXfAeH4K2kpQ6aoqY7kmNzu50Aiqd3Y71lBYfmwatEuUJLXiPjit0QfY89ULPyHfkTGcP3CoAAA=="
+    },
+    "tenerife-palms": {
+      "alt": "Φοίνικες και ζεστή αμμουδιά στην Τενερίφη",
+      "width": 720,
+      "height": 934,
+      "widths": [
+        480,
+        720
+      ],
+      "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JbACsABeIdh9qN9GExMAAAP6jBNXIo3TXZhCZeuTkZqr2dir/frVPDFf4Y7tlewBirgfCkID57CnhljdpHcf5cW2uqfiQW5RxKwKWgTfLBJgAAAA="
+    },
+    "mavrovouni-flower": {
+      "alt": "Σανίδες SUP σε κύκλο πάνω στο νερό, από ψηλά",
+      "width": 720,
+      "height": 896,
+      "widths": [
+        480,
+        720
+      ],
+      "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAwCdASoQABQAPu1iqk2ppaQiMAgBMB2JYwC/OCHQhEQKAADLSBTr40u3+d8DZyOIboE9YEm/NPCNHiZYVi651megAA=="
+    },
+    "slovenia-forest": {
+      "alt": "Δάσος και ποτάμι στη Σλοβενία",
+      "width": 1440,
+      "height": 1918,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaAB3AAMGK+gZb3Sa2wAA/ndQevXH84Q05EFlbj6tb+LQBf0zfffZf4UH/PZ+nvYHnkHRmO/NiMwEvr6FFgbJVUVsvLi7pnzoyZqwB6aq4AAA"
+    },
+    "slovenia-meadow": {
+      "alt": "Η ομάδα στο λιβάδι πριν την πρακτική",
+      "width": 1440,
+      "height": 1918,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoQABUAPu1iqk4ppaQiMAgBMB2JYgC2z3gAe6emFr63L2AA/uWLvFY6uby6A26b/Xqyc1dAF8HBO8rxII23HDa6OejOVwqld7+ZNVJCBNwlKoQgAAA="
+    },
+    "slovenia-crew": {
+      "alt": "Selfie της ομάδας στη Σλοβενία",
+      "width": 1440,
+      "height": 1920,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JQBdgBBeNarMkpjYAAP5z3Kcx20ayF7aIQf2KQ6mcH4qRadsQZwC6pOhEJpYRBFtEOsuFWZ1SPRdwAAA="
     }
   },
   "videos": {

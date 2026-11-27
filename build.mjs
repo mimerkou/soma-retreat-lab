@@ -1,25 +1,31 @@
 /**
  * Soma Retreat Lab: tiny static build (no dependencies)
  * -----------------------------------------------------
- * Assembles the HTML partials in /src into /public/index.html.
+ * Assembles the HTML partials in /src into the pages of /public.
  *
- * The partials are named after the WordPress theme files they will become:
- *   src/partials/header.html                 -> header.php
- *   src/partials/footer.html                 -> footer.php
- *   src/templates/front-page.html            -> front-page.php
- *   src/template-parts/front/*.html          -> template-parts/front/*.php
- *   src/template-parts/retreat/*.html        -> template-parts/retreat/*.php
- *   src/data/retreats.json                   -> CPT "retreat" + custom fields
- *   src/data/site.json                       -> theme options / Customizer
+ * File names = the WordPress theme files they will become:
+ *   src/partials/header.html                  -> header.php
+ *   src/partials/footer.html                  -> footer.php
+ *   src/templates/front-page.html             -> front-page.php
+ *   src/templates/archive-retreat.html        -> archive-retreat.php   (/retreats/)
+ *   src/templates/single-retreat.html         -> single-retreat.php    (/retreats/<slug>/)
+ *   src/templates/page-omada.html             -> page-omada.php        (/omada/)
+ *   src/templates/page-epikoinonia.html       -> page-epikoinonia.php  (/epikoinonia/)
+ *   src/templates/page.html                   -> page.php              (legal pages)
+ *   src/templates/404.html                    -> 404.php
+ *   src/template-parts/**                     -> template-parts/**     (get_template_part)
+ *   src/data/retreats.json                    -> CPT "retreat" + custom fields (no paid plugin)
+ *   src/data/site.json                        -> Customizer settings
  *
  * Template syntax (each maps 1:1 to a WordPress idiom):
  *   {{> path/file.html}}       include            -> get_template_part()
  *   {{#each list}}..{{/each}}  loop               -> WP_Query / have_posts()
- *   {{#if key}}..{{else}}..{{/if}}               -> if ( get_field() )
- *   {{key}}  {{a.b}}           escaped value      -> esc_html( get_field() )
+ *   {{#if key}}..{{else}}..{{/if}}               -> if ( get_post_meta() )
+ *   {{key}}  {{a.b}}           escaped value      -> esc_html()
  *   {{{key}}}                  raw HTML           -> wp_kses_post()
  *   {{img slug "sizes" "class" "eager"}}         -> wp_get_attachment_image()
  *   {{video slug "class"}}     muted loop video
+ *   {{logo "class" "draw"}}    the official logo SVG, inlined unchanged
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,10 +38,11 @@ const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 const media = readJSON(path.join(PUB, 'assets/media/manifest.json'));
 const site = readJSON(path.join(SRC, 'data/site.json'));
-const retreats = readJSON(path.join(SRC, 'data/retreats.json'));
+const data = readJSON(path.join(SRC, 'data/retreats.json'));
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// ---- helpers ------------------------------------------------------------
 function img(slug, sizes = '100vw', cls = '', loading = 'lazy') {
   const m = media.images[slug];
   if (!m) throw new Error(`Unknown image "${slug}"`);
@@ -46,13 +53,41 @@ function img(slug, sizes = '100vw', cls = '', loading = 'lazy') {
     `<source type="image/avif" srcset="${set('avif')}" sizes="${sizes}">` +
     `<source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">` +
     `<img src="${fallback}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" ` +
-    `loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}></picture>`;
+    `loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}` +
+    ` data-full="/assets/media/${slug}-${m.widths[m.widths.length - 1]}.webp"></picture>`;
 }
 
 function video(slug, cls = '') {
   const v = media.videos[slug];
   return `<video class="${cls}" muted loop playsinline preload="none" data-autoplay ` +
     `poster="/assets/media/${v.poster}" aria-hidden="true"><source src="/assets/media/${v.src}" type="video/mp4"></video>`;
+}
+
+// The official logo, read from the client's SVG and inlined WITHOUT touching the path.
+// "draw" mode only adds a temporary reveal mask (removed by JS when the animation ends),
+// so the final result is the client's logo, pixel for pixel.
+const LOGO_SRC = fs.readFileSync(path.join(PUB, 'assets/img/soma-logo.svg'), 'utf8');
+const LOGO_VIEWBOX = LOGO_SRC.match(/viewBox="([^"]+)"/)[1];
+const LOGO_PATH = LOGO_SRC.match(/<path\b[^>]*\bd="([^"]+)"/)[1];
+const LOGO_RULE = (LOGO_SRC.match(/fill-rule="([^"]+)"/) || [, 'nonzero'])[1];
+// Same path data, served once as a cached sprite so pages stay light (the path is ~90 KB).
+const LOGO_SPRITE = '/assets/img/soma-logo-sprite.svg';
+fs.writeFileSync(path.join(PUB, LOGO_SPRITE),
+  `<svg xmlns="http://www.w3.org/2000/svg"><!-- Generated by build.mjs from soma-logo.svg: path data copied unchanged --><defs><path id="soma" fill-rule="${LOGO_RULE}" d="${LOGO_PATH}"/></defs></svg>\n`);
+let logoId = 0;
+function logo(cls = '', mode = '') {
+  const id = `soma-reveal-${++logoId}`;
+  const draw = mode === 'draw';
+  const mask = draw
+    ? `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="880">` +
+      `<g fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">` +
+      `<path pathLength="1" d="M356 148C300 170 246 205 241 252C237 294 276 313 311 335C347 358 354 400 331 426C316 446 297 462 280 480"/>` +
+      `<path pathLength="1" d="M198 262C204 300 238 330 251 370C263 411 238 441 214 469C187 501 181 546 195 586C210 627 240 652 247 696"/>` +
+      `<path pathLength="1" d="M312 446C319 520 313 590 291 651C279 686 262 722 249 752"/></g>` +
+      `<rect class="logo__oma" x="360" y="318" width="345" height="125" fill="#fff"/></mask></defs>`
+    : '';
+  return `<svg class="logo ${cls}" viewBox="${LOGO_VIEWBOX}" role="img" aria-label="Soma"${draw ? ' data-logo-draw data-journey-from="249,752"' : ''}>` +
+    `${mask}<use class="logo__path" href="${LOGO_SPRITE}#soma" fill="#000"${draw ? ` mask="url(#${id})"` : ''}/></svg>`;
 }
 
 // ---- mini template engine -------------------------------------------------
@@ -91,17 +126,17 @@ function parse(tokens, i = 0, closeKw = null) {
   return [nodes, i];
 }
 
-const args = s => (s.match(/"[^"]*"|\S+/g) || []).map(a => a.startsWith('"') ? a.slice(1, -1) : a);
+const args = s => (s.match(/"[^"]*"|\S+/g) || []).map(a => a.startsWith('"') ? { lit: a.slice(1, -1) } : a);
 
 function lookup(stack, key) {
   if (key === 'this' || key === '.') return stack[0]?.this ?? stack[0];
-  if (key === '@index') return stack[0]?.['@index'];
   for (const ctx of stack) {
     const v = key.split('.').reduce((o, k) => (o == null ? undefined : o[k]), ctx);
     if (v !== undefined) return v;
   }
   return undefined;
 }
+const val = (stack, a) => (typeof a === 'object' ? a.lit : lookup(stack, a) ?? a);
 
 function render(nodes, stack) {
   let s = '';
@@ -111,18 +146,27 @@ function render(nodes, stack) {
     else if (n.t === 'raw') s += lookup(stack, n.v) ?? '';
     else if (n.t === 'var') {
       const [name, ...a] = args(n.v);
-      if (name === 'img') s += img(...a.map(x => lookup(stack, x) ?? x));
-      else if (name === 'video') s += video(...a.map(x => lookup(stack, x) ?? x));
+      const vals = a.map(x => val(stack, x));
+      if (name === 'img') s += img(...vals);
+      else if (name === 'video') s += video(...vals);
+      else if (name === 'logo') s += logo(...vals);
       else s += esc(lookup(stack, name));
     } else if (n.t === 'open' && n.kw === 'each') {
       const list = lookup(stack, n.v) || [];
       list.forEach((item, idx) => {
-        const ctx = typeof item === 'object' ? { ...item, '@index': idx, '@num': String(idx + 1).padStart(2, '0') } : { this: item, '@index': idx };
+        const meta = { '@index': idx, '@num': String(idx + 1).padStart(2, '0'), '@first': idx === 0 };
+        const ctx = typeof item === 'object' ? { ...item, ...meta } : { this: item, ...meta };
         s += render(n.body, [ctx, ...stack]);
       });
     } else if (n.t === 'open' && n.kw === 'if') {
       const v = lookup(stack, n.v);
       s += render((Array.isArray(v) ? v.length : v) ? n.body : n.alt, stack);
+    } else if (n.t === 'open' && n.kw === 'with') {
+      const v = lookup(stack, n.v);
+      if (v) s += render(n.body, [v, ...stack]);
+    } else if (n.t === 'open' && n.kw === 'unless') {
+      const v = lookup(stack, n.v);
+      s += render((Array.isArray(v) ? v.length : v) ? n.alt : n.body, stack);
     }
   }
   return s;
@@ -134,17 +178,68 @@ function renderFile(rel, stack) {
 }
 
 // ---- data shaping (what WP_Query would return) -----------------------------
-const all = retreats.retreats;
-const context = {
-  site,
-  upcoming: all.filter(r => r.status === 'upcoming'),
-  next: all.find(r => r.status === 'upcoming'),
-  past: all.filter(r => r.status === 'past').sort((a, b) => a.start.localeCompare(b.start)),
-  gallery: retreats.gallery,
-  activities: retreats.activities,
+const labels = Object.fromEntries(data.activityTypes.map(a => [a.key, a.label]));
+const all = data.retreats.map(r => ({
+  ...r,
+  url: `/retreats/${r.slug}/`,
+  isUpcoming: r.status === 'upcoming',
+  statusLabel: r.status === 'upcoming' ? 'Επερχόμενο' : 'Ολοκληρώθηκε',
+  year: r.start.slice(0, 4),
+  activityKeys: (r.activities || []).join(' '),
+  activityLabels: (r.activities || []).map(k => labels[k]),
+  galleryItems: (r.gallery || r.images).map(slug => ({ slug })),
+}));
+const byDateDesc = [...all].sort((a, b) => b.start.localeCompare(a.start));
+const upcoming = all.filter(r => r.isUpcoming).sort((a, b) => a.start.localeCompare(b.start));
+const past = byDateDesc.filter(r => !r.isUpcoming);
+const next = upcoming[0];
+
+const base = {
+  site, upcoming, next, past,
+  latest: past.slice(0, 3),
+  retreats: [...upcoming, ...past],
+  activityTypes: data.activityTypes,
+  activities: data.activities,
+  gallery: data.gallery,
+  faq: data.faq,
   year: new Date().getFullYear(),
 };
 
-const html = renderFile('templates/front-page.html', [context]);
-fs.writeFileSync(path.join(PUB, 'index.html'), html);
-console.log(`Built public/index.html (${Math.round(html.length / 1024)} KB)`);
+function page(tpl, out, pageCtx, extra = {}) {
+  const nav = site.nav.map(n => ({
+    ...n,
+    label: n.key === 'next' && next ? `Επόμενο: ${next.title}` : n.label,
+    href: n.key === 'next' && next ? next.url : n.href,
+    active: n.key === pageCtx.nav,
+  }));
+  const ctx = { ...base, ...extra, nav, page: { theme: 'henna', ...pageCtx } };
+  logoId = 0;
+  const html = renderFile(tpl, [ctx]);
+  const file = path.join(PUB, out);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+  console.log(`  ${out.padEnd(40)} ${Math.round(html.length / 1024)} KB`);
+}
+
+console.log('Building pages:');
+page('templates/front-page.html', 'index.html',
+  { title: `${site.name} · Retreats ευεξίας με pilates, yoga και surf`, description: site.description, nav: 'home', isHome: true, url: '/' });
+page('templates/archive-retreat.html', 'retreats/index.html',
+  { title: `Ταξίδια · ${site.name}`, description: 'Όλα τα retreats του Soma Retreat Lab: τα επόμενα ταξίδια και το ημερολόγιο όσων ζήσαμε.', nav: 'retreats', url: '/retreats/' });
+const ordered = [...all].sort((a, b) => a.start.localeCompare(b.start));
+ordered.forEach((r, i) => {
+  page('templates/single-retreat.html', `retreats/${r.slug}/index.html`,
+    { title: `${r.title} · ${r.dates} · ${site.name}`, description: r.lead, nav: r.isUpcoming && r === next ? 'next' : 'retreats', theme: r.theme, url: r.url, image: r.images[0] },
+    { retreat: r, prev: ordered[i - 1], nextChapter: ordered[i + 1] });
+});
+page('templates/page-omada.html', 'omada/index.html',
+  { title: `Η ομάδα · ${site.name}`, description: 'Ποιοι είμαστε, τι πιστεύουμε και πώς ταξιδεύουμε.', nav: 'team', url: '/omada/' });
+page('templates/page-epikoinonia.html', 'epikoinonia/index.html',
+  { title: `Επικοινωνία · ${site.name}`, description: 'Δήλωσε ενδιαφέρον για το επόμενο retreat ή ρώτησέ μας ό,τι θέλεις.', nav: 'contact', url: '/epikoinonia/' });
+for (const [slug, title] of [['politiki-aporritou', 'Πολιτική απορρήτου'], ['oroi-symmetochis', 'Όροι συμμετοχής']]) {
+  page('templates/page.html', `${slug}/index.html`,
+    { title: `${title} · ${site.name}`, description: title, nav: slug, url: `/${slug}/`, heading: title },
+    { content: fs.readFileSync(path.join(SRC, `content/${slug}.html`), 'utf8') });
+}
+page('templates/404.html', '404.html', { title: `Η σελίδα δεν βρέθηκε · ${site.name}`, description: site.description, nav: '', url: '/404' });
+console.log('Done.');

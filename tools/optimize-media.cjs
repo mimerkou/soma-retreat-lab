@@ -45,6 +45,11 @@ const IMAGES = {
   'slovenia-pizza':        ['images/1795814022223.publer.com.jpg', 'Η παρέα γύρω από το τραπέζι'],
   'tenerife-gigantes':     ['@frame:videos/snapgram.io_download-file-ivr7o277.mp4@4', 'Οι βράχοι Los Gigantes πάνω από τον Ατλαντικό στην Τενερίφη', { top: 0.34 }],
   'tenerife-teresitas':    ['@frame:videos/snapgram.io_download-file-ivr7o277.mp4@12', 'Η χρυσή παραλία Las Teresitas στην Τενερίφη', { top: 0.36 }],
+  'tenerife-palms':        ['@frame:videos/snapgram.io_mu25iatgfzxv.mp4@1', 'Φοίνικες και ζεστή αμμουδιά στην Τενερίφη', { top: 0.27 }],
+  'mavrovouni-flower':     ['@frame:videos/snapgram.io_cvviojlsme2p.mp4@1', 'Σανίδες SUP σε κύκλο πάνω στο νερό, από ψηλά', { top: 0.3 }],
+  'slovenia-forest':       ['images/1795813858277.publer.com.jpg', 'Δάσος και ποτάμι στη Σλοβενία'],
+  'slovenia-meadow':       ['images/1795813870271.publer.com.jpg', 'Η ομάδα στο λιβάδι πριν την πρακτική'],
+  'slovenia-crew':         ['images/1795814019220.publer.com.jpg', 'Selfie της ομάδας στη Σλοβενία'],
 };
 
 // slug: [source, start s, duration s, height]
@@ -95,12 +100,17 @@ function doVideo(slug, [src, ss, dur, h]) {
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const manifest = { images: {}, videos: {} };
+  // Incremental: only new slugs are processed. Use --force to redo everything.
+  const mPath = path.join(OUT, 'manifest.json');
+  const force = process.argv.includes('--force');
+  const manifest = !force && fs.existsSync(mPath) ? JSON.parse(fs.readFileSync(mPath, 'utf8')) : { images: {}, videos: {} };
   for (const [slug, def] of Object.entries(IMAGES)) {
+    if (manifest.images[slug]) { manifest.images[slug].alt = def[1]; continue; }
     manifest.images[slug] = await doImage(slug, def);
     console.log('img', slug, manifest.images[slug].widths.join(','));
   }
   for (const [slug, def] of Object.entries(VIDEOS)) {
+    if (manifest.videos[slug]) continue;
     manifest.videos[slug] = await doVideo(slug, def);
     console.log('vid', slug, manifest.videos[slug].kb + 'KB');
   }

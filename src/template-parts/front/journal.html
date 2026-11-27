@@ -2,10 +2,14 @@
   <header class="journal__intro" data-section-theme="henna">
     <p class="eyebrow" data-reveal>Ημερολόγιο ταξιδιών</p>
     <h2 class="section-title" id="journal-title" data-split>Κάθε ταξίδι, <em>ένα κεφάλαιο.</em></h2>
-    <p class="section-lead" data-reveal>Από τη λίμνη Bled μέχρι τα κύματα της Εσαουίρα. Ό,τι ζήσαμε ως τώρα, με τα λόγια και τις φωτογραφίες της ομάδας.</p>
+    <p class="section-lead" data-reveal>Τα πιο πρόσφατα κεφάλαια, με τα λόγια και τις φωτογραφίες της ομάδας. Όλα τα ταξίδια μας θα τα βρεις στο ημερολόγιο.</p>
   </header>
 
-  {{#each past}}
+  {{#each latest}}
     {{> template-parts/retreat/chapter.html}}
   {{/each}}
+
+  <div class="journal__more" data-section-theme="henna">
+    <a class="btn" href="/retreats/">Όλα τα ταξίδια</a>
+  </div>
 </section>
