@@ -1,0 +1,23 @@
+<article class="chapter chapter--{{slug}}" data-section-theme="{{theme}}" aria-labelledby="ch-{{slug}}">
+  <div class="chapter__meta">
+    <p class="chapter__num" aria-hidden="true">{{chapter}}</p>
+    <p class="eyebrow" data-reveal>Κεφάλαιο {{chapter}} · {{dates}}</p>
+    <h3 class="chapter__title" id="ch-{{slug}}" data-split>{{title}}</h3>
+    <p class="chapter__kicker" data-reveal>{{kicker}}</p>
+    <p class="chapter__lead" data-reveal>{{lead}}</p>
+    <ul class="tags" aria-label="Τι κάναμε">
+      {{#each tags}}<li data-reveal>{{this}}</li>{{/each}}
+    </ul>
+    <blockquote class="chapter__quote" data-reveal><p>«{{quote}}»</p></blockquote>
+  </div>
+
+  <div class="chapter__media">
+    {{#each images}}
+    <div class="chapter__img chapter__img--{{@index}}" data-mask data-parallax="{{@index}}">{{img this "(min-width: 900px) 30vw, 85vw"}}</div>
+    {{/each}}
+    {{#if video}}
+    <div class="chapter__img chapter__img--video" data-mask>{{video video "chapter__video"}}</div>
+    {{/if}}
+    {{#if credit}}<p class="chapter__credit">{{credit}}</p>{{/if}}
+  </div>
+</article>

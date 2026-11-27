@@ -1,0 +1,20 @@
+<section class="gallery" id="stigmes" data-section-theme="henna" aria-labelledby="gallery-title" data-gallery>
+  <div class="gallery__pin">
+    <div class="gallery__head">
+      <p class="eyebrow">Στιγμές</p>
+      <h2 class="section-title" id="gallery-title">Ό,τι <em>δεν χωράει</em> σε πρόγραμμα.</h2>
+    </div>
+    <ul class="gallery__track" data-gallery-track>
+      {{#each gallery}}
+      <li class="gallery__item gallery__item--{{@index}}">
+        <figure>{{img image "(min-width: 900px) 30vw, 75vw"}}<figcaption>{{caption}}</figcaption></figure>
+      </li>
+      {{/each}}
+      <li class="gallery__item gallery__item--end">
+        <p>Η επόμενη φωτογραφία<br><em>μπορεί να είναι δική σου.</em></p>
+        <a class="btn" href="#epikoinonia">Έλα μαζί μας</a>
+      </li>
+    </ul>
+    <div class="gallery__progress" aria-hidden="true"><span data-gallery-progress></span></div>
+  </div>
+</section>

@@ -1,0 +1,89 @@
+{
+  "_comment": "Κάθε retreat = ένα post του custom post type 'retreat' στο WordPress. Τα πεδία είναι τα custom fields (ACF ή native meta). Κείμενα από τα posts στο Instagram, ελαφρά επιμελημένα.",
+  "retreats": [
+    {
+      "slug": "tenerife-2026",
+      "status": "upcoming",
+      "chapter": "04",
+      "title": "Τενερίφη",
+      "kicker": "Κανάρια Νησιά · Ισπανία",
+      "dates": "10–15 Δεκεμβρίου 2026",
+      "start": "2026-12-10T08:00:00+02:00",
+      "theme": "lava",
+      "seats": "Περιορισμένες θέσεις",
+      "lead": "Ένα νησί γεμάτο αντιθέσεις, από το ηφαιστειακό τοπίο του Teide μέχρι τα κρυστάλλινα νερά του Ατλαντικού. Καλοκαιρινή διάθεση, μέσα στον χειμώνα.",
+      "text": "Αν θέλεις τον Δεκέμβριο να φοράς ακόμα το μαγιό σου, να γνωρίσεις ένα ηφαίστειο που μοιάζει με άλλο πλανήτη και να ζήσεις εμπειρίες που θα θυμάσαι, έλα μαζί μας.",
+      "highlights": [
+        { "title": "Εθνικό Πάρκο Teide", "text": "Ένα τοπίο που μοιάζει με άλλο πλανήτη, στα 3.718 μέτρα του ψηλότερου βουνού της Ισπανίας." },
+        { "title": "Whale watching", "text": "Βγαίνουμε στον Ατλαντικό να συναντήσουμε φάλαινες στο φυσικό τους περιβάλλον." },
+        { "title": "Pilates & ευεξία", "text": "Πρωινές πρακτικές με θέα στον ωκεανό και χρόνο για το σώμα." },
+        { "title": "Διαμονή με spa", "text": "Ξεκούραση στο τέλος κάθε μέρας, με ζέστη που δεν περιμένεις τον Δεκέμβριο." }
+      ],
+      "images": ["tenerife-gigantes", "tenerife-teresitas"]
+    },
+    {
+      "slug": "slovenia-2026",
+      "status": "past",
+      "chapter": "01",
+      "title": "Σλοβενία",
+      "kicker": "Λίμνη Bled & Λιουμπλιάνα",
+      "dates": "28 Απριλίου – 3 Μαΐου 2026",
+      "start": "2026-04-28",
+      "theme": "rose",
+      "lead": "Το πρώτο μας retreat. Έξι μέρες σύνδεσης με τη φύση, το σώμα και το μυαλό, στη μαγευτική λίμνη Bled.",
+      "quote": "Όλα κύλησαν τόσο όμορφα, που μας άφησαν χώρο να απολαύσουμε πραγματικά κάθε στιγμή.",
+      "tags": ["Pilates δίπλα στη λίμνη", "Forest bathing", "Φαράγγι Vintgar", "SUP & kayak", "Λιουμπλιάνα"],
+      "images": ["slovenia-pilates", "slovenia-gorge", "slovenia-lake", "slovenia-walk"],
+      "video": "vintgar-water"
+    },
+    {
+      "slug": "mavrovouni-2026",
+      "status": "past",
+      "chapter": "02",
+      "title": "Φοινικούντα",
+      "kicker": "Παραλία Μαυροβούνι · Μεσσηνία",
+      "dates": "28–29 Αυγούστου 2026",
+      "start": "2026-08-28",
+      "theme": "atlantic",
+      "lead": "Full Moon SUP Yoga. Δύο μέρες γεμάτες θάλασσα, κίνηση, σύνδεση και μαγεία κάτω από την ενέργεια της Πανσελήνου.",
+      "quote": "Ένα διήμερο που μας έφερε πιο κοντά στη φύση, αλλά και λίγο πιο κοντά στον εαυτό μας.",
+      "tags": ["SUP yoga", "Beach yoga στο ηλιοβασίλεμα", "Floating relaxation", "Διαλογισμός Πανσελήνου"],
+      "credit": "Φωτογραφία: Nikos Tsiak",
+      "images": ["mavrovouni-sup"]
+    },
+    {
+      "slug": "morocco-2026",
+      "status": "past",
+      "chapter": "03",
+      "title": "Μαρόκο",
+      "kicker": "Εσαουίρα & Μαρακές",
+      "dates": "6–11 Οκτωβρίου 2026",
+      "start": "2026-10-06",
+      "theme": "henna-deep",
+      "lead": "Ένα ταξίδι που είχε απ’ όλα: κίνηση, κύματα, νέες εμπειρίες, αυθόρμητα γέλια, χορό μέχρι να πέσει η μέρα και μια παρέα που έδεσε από το πρώτο λεπτό.",
+      "quote": "Να φεύγεις για λίγες μέρες από την καθημερινότητα και να γυρίζεις πίσω πιο γεμάτος απ’ ό,τι έφυγες.",
+      "tags": ["Surf στον Ατλαντικό", "Pilates στο ηλιοβασίλεμα", "Riads", "Μεδίνα & souks", "Ιππασία"],
+      "images": ["morocco-sunset-quad", "morocco-surf-crew", "morocco-horses", "morocco-beach-quads"]
+    }
+  ],
+  "activities": [
+    { "name": "Pilates", "note": "κάθε πρωί, σε λιβάδια, ταράτσες και παραλίες", "image": "slovenia-pilates-sun" },
+    { "name": "Yoga", "note": "sunset flow και ανάσες στην άμμο", "image": "garden-mats" },
+    { "name": "Surf", "note": "πρώτα κύματα στον Ατλαντικό", "image": "morocco-wetsuits" },
+    { "name": "SUP yoga", "note": "ισορροπία πάνω στο νερό, κάτω από το φεγγάρι", "image": "mavrovouni-sup" },
+    { "name": "Forest bathing", "note": "περπάτημα με προσοχή μέσα στο δάσος", "image": "slovenia-river" },
+    { "name": "Εξερεύνηση", "note": "φαράγγια, ηφαίστεια, μεδίνες και τοπικό φαγητό", "image": "morocco-horses-beach" }
+  ],
+  "gallery": [
+    { "image": "slovenia-lens", "caption": "Bled, μέσα από ένα κρύσταλλο" },
+    { "image": "morocco-horses", "caption": "Εσαουίρα, ιππασία στην ακτή" },
+    { "image": "slovenia-dinner", "caption": "Σλοβενία, το πρώτο τραπέζι" },
+    { "image": "mavrovouni-sup", "caption": "Φοινικούντα, SUP yoga" },
+    { "image": "slovenia-swans", "caption": "Bled, νύχτα στη λίμνη" },
+    { "image": "morocco-wetsuits", "caption": "Εσαουίρα, πριν το πρώτο κύμα" },
+    { "image": "slovenia-bridge", "caption": "Vintgar, ελευθερία" },
+    { "image": "morocco-beach-quads", "caption": "Ατλαντικός, η παρέα" },
+    { "image": "slovenia-savasana", "caption": "Bled, μετά την πρακτική" },
+    { "image": "slovenia-alps", "caption": "Ιουλιανές Άλπεις" }
+  ]
+}

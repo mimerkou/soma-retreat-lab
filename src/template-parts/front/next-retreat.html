@@ -1,0 +1,35 @@
+{{#each upcoming}}
+<section class="next" id="epomeno" data-section-theme="{{theme}}" aria-labelledby="next-{{slug}}">
+  <div class="next__head">
+    <p class="eyebrow" data-reveal>Κεφάλαιο {{chapter}} · Επόμενο ταξίδι</p>
+    <h2 class="next__title" id="next-{{slug}}" data-split>{{title}}</h2>
+    <p class="next__meta" data-reveal><span>{{kicker}}</span><span>{{dates}}</span><span>{{seats}}</span></p>
+  </div>
+
+  <div class="countdown" data-countdown="{{start}}" data-reveal aria-label="Αντίστροφη μέτρηση μέχρι την αναχώρηση">
+    <div><span data-cd="d">00</span><small>ημέρες</small></div>
+    <div><span data-cd="h">00</span><small>ώρες</small></div>
+    <div><span data-cd="m">00</span><small>λεπτά</small></div>
+    <div><span data-cd="s">00</span><small>δευτ.</small></div>
+  </div>
+
+  <div class="next__body">
+    <div class="next__media">
+      <div class="next__img next__img--a" data-mask>{{img images.0 "(min-width: 900px) 34vw, 80vw"}}</div>
+      <div class="next__img next__img--b" data-mask data-parallax="-12">{{img images.1 "(min-width: 900px) 24vw, 60vw"}}</div>
+    </div>
+    <div class="next__copy">
+      <p class="next__lead" data-reveal>{{lead}}</p>
+      <ol class="highlights">
+        {{#each highlights}}<li data-reveal><span class="highlights__n">{{@num}}</span><h3>{{title}}</h3><p>{{text}}</p></li>
+        {{/each}}
+      </ol>
+      <p class="next__text" data-reveal>{{text}}</p>
+      <div class="next__actions" data-reveal>
+        <a class="btn btn--accent" href="#epikoinonia" data-retreat-link="{{slug}}">Δήλωσε ενδιαφέρον</a>
+        <span class="next__note">Η φόρμα δεν σε δεσμεύει. Σου στέλνουμε πρόγραμμα και τιμή.</span>
+      </div>
+    </div>
+  </div>
+</section>
+{{/each}}

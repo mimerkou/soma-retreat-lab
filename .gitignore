@@ -1,0 +1,11 @@
+# Original media from the client stay local (too large for git; web copies live in public/assets/media)
+/images/
+/videos/
+/text/
+
+node_modules/
+tools/node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+.netlify/

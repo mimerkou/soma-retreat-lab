@@ -1,0 +1,18 @@
+<section class="activities" id="drastiriotites" data-section-theme="henna" aria-labelledby="activities-title">
+  <div class="activities__head">
+    <p class="eyebrow" data-reveal>Δραστηριότητες</p>
+    <h2 class="section-title" id="activities-title" data-split>Κίνηση που <em>ταιριάζει στον τόπο.</em></h2>
+    <p class="section-lead" data-reveal>Κάθε ταξίδι χτίζεται γύρω από το σώμα. Πρακτικές για κάθε επίπεδο, από την πρώτη σου φορά σε στρωματάκι μέχρι το πρώτο σου κύμα.</p>
+  </div>
+  <ul class="activity-list" data-activity-list>
+    {{#each activities}}
+    <li class="activity" data-reveal data-activity-image="{{image}}">
+      <span class="activity__n">{{@num}}</span>
+      <span class="activity__name">{{name}}</span>
+      <span class="activity__note">{{note}}</span>
+      <span class="activity__thumb">{{img image "(min-width: 900px) 22vw, 30vw"}}</span>
+    </li>
+    {{/each}}
+  </ul>
+  <div class="activity-float" aria-hidden="true" data-activity-float></div>
+</section>

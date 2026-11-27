@@ -1,0 +1,275 @@
+{
+  "images": {
+    "morocco-sunset-quad": {
+      "alt": "Βόλτα με γουρούνα στην παραλία της Εσαουίρα στο ηλιοβασίλεμα",
+      "width": 3492,
+      "height": 4096,
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoQABMAPu1iqU2ppaOiMAgBMB2JYgCdMoACsOLzJFo9RpQAypIesDbMGxsKdz2wpy0KfpTMmSEuwV92HxtHwUpUZ4FTfVX4AAA="
+    },
+    "morocco-beach-quads": {
+      "alt": "Η ομάδα με γουρούνες στην αμμουδιά του Ατλαντικού στο Μαρόκο",
+      "width": 4096,
+      "height": 3103,
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "lqip": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAwAA4BaJZACdAEOzP+agAD+rz8/1eJhwrc5o7J6QVW+11s27FRu9BRCsAAA"
+    },
+    "morocco-horses": {
+      "alt": "Ιππασία στην παραλία της Εσαουίρα",
+      "width": 4096,
+      "height": 3116,
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAgCdASoQAAwAA4BaJaACdGuAAs5attSmjAAA/lFn3cN2fnQpIg/2jz06vmTk6egx/jdrbC1ByWUdI4COgAAA"
+    },
+    "morocco-horses-beach": {
+      "alt": "Άλογα και καμήλες στην ακτή της Εσαουίρα",
+      "width": 4096,
+      "height": 3116,
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAwAA4BaJbACdAEOwU97cAD6WkcgxuR4xzWhVfqJ/G3qgiQ7fM49k6mUzj5BQAA="
+    },
+    "morocco-surf-crew": {
+      "alt": "Η ομάδα με στολές surf στην παραλία, έτοιμη για μάθημα",
+      "width": 4096,
+      "height": 3103,
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAwAA4BaJZACdACynN1jcbAA/e9mDrAzn3PyrKoMGSug1P6ECRWnwxYb/rkjRSlQzCUXOOClVEAA"
+    },
+    "morocco-wetsuits": {
+      "alt": "Συμμετέχοντες με στολές surf πριν βγουν στο νερό",
+      "width": 4096,
+      "height": 3103,
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAwAA4BaJQBOgCIebN3s5toAAP5muU1s9umTDFUrOAsCAn41EPkuqdPnpnk7sTLO2Nj4KoHAMAAA"
+    },
+    "garden-mats": {
+      "alt": "Στρωματάκια pilates στο γρασίδι ανάμεσα σε φοίνικες",
+      "width": 1179,
+      "height": 1275,
+      "widths": [
+        480,
+        960,
+        1179
+      ],
+      "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JZgCsOUAAmKt6W33TSzsgAP0fvvmhpc7bZeGWpAMcMkeyjXUFFT6bgUSlHTFi+Zx59HXpcdvwg7o3c4fcEZ9AAAA="
+    },
+    "mavrovouni-sup": {
+      "alt": "SUP yoga από ψηλά: σανίδες σε σχήμα λουλουδιού στη θάλασσα της Φοινικούντας",
+      "width": 1126,
+      "height": 1268,
+      "widths": [
+        480,
+        960,
+        1126
+      ],
+      "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaACdMoADTqGKKY3skAD+6N0H3gGXbIdCG/OTJxt45DDIXvTBnqqncjab63XMcZ8zW8WO+DRTDlgYoTxftcAA"
+    },
+    "slovenia-gorge": {
+      "alt": "Τα τιρκουάζ νερά του φαραγγιού Vintgar στη Σλοβενία",
+      "width": 428,
+      "height": 535,
+      "widths": [
+        428
+      ],
+      "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwAwCdASoQABQAPu1mqk4ppaOiMAgBMB2JbACdAAVCYf4eIjAA/ociTmL1SrdzWqiYdsj9Xlp5DB64X8vq9kQb47+Dl3GfqD8bBVgEu3/fP6rdVStpBQB53CvuRZ9+nJBWQaAA"
+    },
+    "slovenia-vintgar": {
+      "alt": "Ξύλινο μονοπάτι πάνω από το ποτάμι στο Vintgar",
+      "width": 768,
+      "height": 960,
+      "widths": [
+        480,
+        768
+      ],
+      "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOgAs1cLMHZW6TNAAD+cXiCd4m3CmBB8SNB/lS4J2DRo65eTkDYHsH9ZW3tbomu7xZmjckbxfUxIAA="
+    },
+    "slovenia-river": {
+      "alt": "Καθαρό ποτάμι μέσα σε καταπράσινο φαράγγι",
+      "width": 1440,
+      "height": 1918,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JbACdABBsBguohQBg/iX0APjRXUYNx+HxIlow29gxN7oe4vo7QXPHqRqJgzvyeRrSv60swQk0GMZ0L2G2XASBjGtX1/UzgAA="
+    },
+    "slovenia-alps": {
+      "alt": "Ιουλιανές Άλπεις πάνω από ξύλινη καλύβα",
+      "width": 1440,
+      "height": 1918,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaAC06B7ELDNUOya2fAAAycb8Jsn9RTmFYvv+uHtCqZ0IxsP9tsav3kVkQCkpdS5UJv2Fs7pnUKj/i/Oa3G00bb7zCSMgAAA="
+    },
+    "slovenia-lake": {
+      "alt": "Η λίμνη Bled ένα συννεφιασμένο πρωινό",
+      "width": 1170,
+      "height": 1558,
+      "widths": [
+        480,
+        960,
+        1170
+      ],
+      "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoQABUAPu1krU2ppaSiMAgBMB2JYgCsAGleh9v0r26w+4AA/vYMuIBfCdNwtsHWRv0J5AmgrReu0N5NQghUNt4wfViCb/2ri4ZMOpuvSehy579W1uauOgAA"
+    },
+    "slovenia-pilates": {
+      "alt": "Pilates στο λιβάδι δίπλα στη λίμνη Bled",
+      "width": 1440,
+      "height": 1920,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JZAAAKyWgDYHyAAD+hjfms5zEUtjufn2ru8NkaxOZ/4NyM1eMVrzGlx5mKBvtk7xAAA=="
+    },
+    "slovenia-pilates-sun": {
+      "alt": "Pilates κάτω από τον ήλιο στη Σλοβενία",
+      "width": 1440,
+      "height": 1918,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYgCdMoR3ABxAihax7AAA/qIbOoCphhdm6nyp3WvcVvcgy4jm4B5A374Oq4MorLbXdC9VgyAAAA=="
+    },
+    "slovenia-walk": {
+      "alt": "Η ομάδα περπατά σε δασικό μονοπάτι",
+      "width": 1440,
+      "height": 1918,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoQABUAPu1kqU2ppaQiMAgBMB2JaACdMoR8eB0UCKweySA4AN01x2gr+8MGBks36RgOvsAWi1w7udMT3E39MDaOXCE+DkCIYXghbnpEAAA="
+    },
+    "slovenia-lens": {
+      "alt": "Το βουνό μέσα από ένα κρύσταλλο",
+      "width": 1440,
+      "height": 1918,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoQABUAPu1iqk2ppaQiMAgBMB2JagCdABdMjoso9r0ZrpwAAP6MacDGYkceYkxYwMg2JNjqr87vCzYXLQGY8D8o8HSb7ude2DMRViWFmsC6AMAA"
+    },
+    "slovenia-savasana": {
+      "alt": "Χαλάρωση στο γρασίδι μετά το pilates",
+      "width": 1440,
+      "height": 1920,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQAAKL5LvIGiYUAAA/aOT9C4nEhp1pvpu/RhR/SXQtUrzYUPErc3fIYSOAAAA"
+    },
+    "slovenia-swans": {
+      "alt": "Κύκνοι στην όχθη της λίμνης τη νύχτα",
+      "width": 1170,
+      "height": 1558,
+      "widths": [
+        480,
+        960,
+        1170
+      ],
+      "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoQABUAPu1kq04ppaQiMAgBMB2JQBibBDv3ekFKqMg9gAD+9BmGyObX+cTr6pHz7TdL+GtjH1voKfQ17qd6dwD5+Oe2siZNL4Ac22c5/r4AAA=="
+    },
+    "slovenia-dinner": {
+      "alt": "Δείπνο της ομάδας με γέλια και τοπικό κρασί",
+      "width": 1440,
+      "height": 1920,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoQABUAPu1kqU2ppaOiMAgBMB2JQBOmUABwebPRlPQDuF0AAP1u2MHCrTubDZPNWX0u+M6gr1upwrtTDWLy92yhOW8HUO4f6BmYb321nlpmU+B2xFjRSBgYhn71WXFoAAA="
+    },
+    "slovenia-bridge": {
+      "alt": "Ελευθερία στη γέφυρα πάνω από το ποτάμι",
+      "width": 1440,
+      "height": 1920,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaAAAVNH686ruQW6yocAAziT+7XavrhdoL0ihfHMuANxVZeB9/8iitOYWXu4tTHzw7GTyBJINe+G+NbQBXf++oRxmIt0T3YTs8Mx6PwAAAA=="
+    },
+    "slovenia-pizza": {
+      "alt": "Η παρέα γύρω από το τραπέζι",
+      "width": 1440,
+      "height": 1920,
+      "widths": [
+        480,
+        960,
+        1440
+      ],
+      "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoQABUAPu1iqk2ppaQiMAgBMB2JQBOgBD0t16nibF9cknLAAP0oNj6L3Q1/8cC5ncymer1m79/EBfF0Yxyfpddj3APZebXahiovMaN6F9MZAWFa/sMpgQ4AAAA="
+    },
+    "tenerife-gigantes": {
+      "alt": "Οι βράχοι Los Gigantes πάνω από τον Ατλαντικό στην Τενερίφη",
+      "width": 720,
+      "height": 845,
+      "widths": [
+        480,
+        720
+      ],
+      "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAwCdASoQABMAPu1mqk4ppaOiMAgBMB2JZQC7AALws2EnQAD+VWUrv/WULtnKmnZAgLjBQUK8I8OVUNSRnxn7tagPZKOGG8btcJ1ludL1pcAA"
+    },
+    "tenerife-teresitas": {
+      "alt": "Η χρυσή παραλία Las Teresitas στην Τενερίφη",
+      "width": 720,
+      "height": 819,
+      "widths": [
+        480,
+        720
+      ],
+      "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoQABIAPu1iqU2ppaQiMAgBMB2JbACdMoMggCLJ5vvaI2+gAPqMyQsiKXHcXfAeH4K2kpQ6aoqY7kmNzu50Aiqd3Y71lBYfmwatEuUJLXiPjit0QfY89ULPyHfkTGcP3CoAAA=="
+    }
+  },
+  "videos": {
+    "essaouira-beach": {
+      "src": "essaouira-beach.mp4",
+      "poster": "essaouira-beach-poster.webp",
+      "kb": 743
+    },
+    "vintgar-water": {
+      "src": "vintgar-water.mp4",
+      "poster": "vintgar-water-poster.webp",
+      "kb": 1072
+    }
+  }
+}

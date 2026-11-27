@@ -1,0 +1,37 @@
+<section class="hero" data-section-theme="henna" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <p class="eyebrow" data-reveal>Retreats ευεξίας · pilates · yoga · surf</p>
+    <h1 class="hero__title" id="hero-title">
+      <span class="line" data-split>{{site.tagline.0}}</span>
+      <span class="line line--soft" data-split>{{site.tagline.1}}</span>
+      <span class="line line--soft" data-split><em>{{site.tagline.2}}</em></span>
+    </h1>
+    <div class="hero__actions" data-reveal>
+      <a class="btn" href="#epomeno">Το επόμενο ταξίδι</a>
+      <a class="link-arrow" href="#imerologio">Τα ταξίδια μας ως τώρα</a>
+    </div>
+  </div>
+
+  <div class="hero__visual">
+    <!-- Large logo line, draws itself on load -->
+    <svg class="hero__mark" viewBox="170 130 210 640" aria-hidden="true" data-mark>
+      <path pathLength="1" d="M352 151C300 172 248 205 243 252C239 292 275 312 310 334C345 356 352 398 330 424C315 444 297 460 282 476"/>
+      <path pathLength="1" d="M200 266C205 300 238 330 250 370C262 410 238 440 214 468C188 500 182 545 196 585C210 625 240 650 246 692"/>
+      <path pathLength="1" d="M311 452C318 520 312 590 290 650C278 685 262 720 250 748" data-journey-start/>
+    </svg>
+    <figure class="arch hero__arch" data-arch>
+      {{video "essaouira-beach" "arch__video"}}
+      <figcaption>Εσαουίρα, Μαρόκο · Οκτώβριος 2026</figcaption>
+    </figure>
+  </div>
+
+  {{#if next}}
+  <a class="next-chip" href="#epomeno" data-reveal>
+    <span class="next-chip__dot" aria-hidden="true"></span>
+    <span><b>Επόμενο: {{next.title}}</b> {{next.dates}}</span>
+    <span class="next-chip__days" data-days-to="{{next.start}}"></span>
+  </a>
+  {{/if}}
+
+  <p class="hero__scroll" aria-hidden="true"><span>Κύλισε</span></p>
+</section>
