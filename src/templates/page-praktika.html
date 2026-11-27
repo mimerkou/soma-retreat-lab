@@ -1,0 +1,36 @@
+{{> partials/header.html}}
+
+<main id="main" class="site-main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <nav class="crumbs small" aria-label="Διαδρομή"><a class="link" href="/">Αρχική</a> <span aria-hidden="true">/</span> <span aria-current="page">Πρακτικά</span></nav>
+    <p class="eyebrow" data-reveal>Πρακτικά</p>
+    <h1 class="h1 page-hero__title" id="page-title" data-split>Όλα όσα χρειάζεσαι <em>πριν φύγουμε.</em></h1>
+    <p class="h3 page-hero__lead" data-reveal>Πώς δουλεύουμε, τι περιλαμβάνεται και οι ερωτήσεις που ακούμε πιο συχνά.</p>
+  </section>
+
+  <section class="block" aria-labelledby="how-title">
+    <header class="section-head"><p class="eyebrow">Πώς δουλεύουμε</p><h2 class="h2" id="how-title" data-split>Από τη δήλωση <em>μέχρι την αναχώρηση.</em></h2></header>
+    <ol class="numbered numbered--4">
+      <li><span class="small numbered__n">01</span><h3 class="h3">Δηλώνεις ενδιαφέρον</h3><p>Συμπληρώνεις τη φόρμα στη σελίδα του ταξιδιού. Δεν σε δεσμεύει.</p></li>
+      <li><span class="small numbered__n">02</span><h3 class="h3">Παίρνεις το πρόγραμμα</h3><p>Σου στέλνουμε αναλυτικό πρόγραμμα, τιμή και ό,τι περιλαμβάνεται.</p></li>
+      <li><span class="small numbered__n">03</span><h3 class="h3">Κλείνεις θέση</h3><p>Με προκαταβολή, και η υπόλοιπη πληρωμή σε δόσεις χωρίς πιστωτική.</p></li>
+      <li><span class="small numbered__n">04</span><h3 class="h3">Ταξιδεύουμε μαζί</h3><p>Με ελληνική συνοδεία από την αναχώρηση μέχρι την επιστροφή.</p></li>
+    </ol>
+  </section>
+
+  <section class="block faq" aria-labelledby="faq-title">
+    <header class="section-head"><p class="eyebrow">Συχνές ερωτήσεις</p><h2 class="h2" id="faq-title" data-split>Ρώτα μας <em>ό,τι θέλεις.</em></h2></header>
+    <div class="faq__list">
+      {{#each faq}}
+      <details class="faq__item"{{#if @first}} open{{/if}}>
+        <summary class="h3">{{q}}</summary>
+        <p>{{a}}</p>
+      </details>
+      {{/each}}
+    </div>
+  </section>
+
+  {{> template-parts/global/invite.html}}
+</main>
+
+{{> partials/footer.html}}

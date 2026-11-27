@@ -1,110 +1,99 @@
 {{> partials/header.html}}
 
 <main id="main" class="site-main retreat">
-  <!-- single-retreat.php: everything below reads the retreat's own fields -->
-  <section class="retreat-hero" data-section-theme="{{retreat.theme}}" aria-labelledby="page-title">
+  {{#with retreat}}
+  <section class="retreat-hero" aria-labelledby="page-title">
     <div class="retreat-hero__copy">
-      <nav class="crumbs" aria-label="Διαδρομή"><a href="/">Αρχική</a> <span aria-hidden="true">/</span> <a href="/retreats/">Ταξίδια</a> <span aria-hidden="true">/</span> <span aria-current="page">{{retreat.title}}</span></nav>
-      <p class="eyebrow" data-reveal>Κεφάλαιο {{retreat.chapter}} · {{retreat.statusLabel}}</p>
-      <h1 class="retreat-hero__title" id="page-title" data-split>{{retreat.title}}</h1>
-      <p class="retreat-hero__kicker" data-reveal>{{retreat.kicker}}</p>
-      <p class="retreat-hero__lead" data-reveal>{{retreat.lead}}</p>
-      {{#if retreat.isUpcoming}}
-      <div class="retreat-hero__actions" data-reveal>
-        <a class="btn btn--accent" href="#kratisi">Δήλωσε ενδιαφέρον</a>
-        <a class="link-arrow" href="#diadromi">Το πρόγραμμα</a>
-      </div>
-      {{/if}}
+      <nav class="crumbs small" aria-label="Διαδρομή"><a class="link" href="/">Αρχική</a> <span aria-hidden="true">/</span> <a class="link" href="/retreats/">Ταξίδια</a> <span aria-hidden="true">/</span> <span aria-current="page">{{title}}</span></nav>
+      <p class="eyebrow" data-reveal>Κεφάλαιο {{chapter}} · {{statusLabel}}</p>
+      <h1 class="h1 retreat-hero__title" id="page-title" data-split><em>{{title}}</em></h1>
+      <p class="h3 retreat-hero__kicker" data-reveal>{{kicker}}</p>
+      <p class="retreat-hero__lead" data-reveal>{{lead}}</p>
+      {{#if isUpcoming}}<p class="retreat-hero__actions" data-reveal><a class="btn" href="#kratisi">Δήλωσε ενδιαφέρον</a> <a class="link link--arrow" href="#diadromi">Το πρόγραμμα</a></p>{{/if}}
     </div>
-    <figure class="arch retreat-hero__arch" data-arch>{{img retreat.images.0 "(min-width: 900px) 34vw, 80vw" "" "eager"}}</figure>
+    <figure class="arch retreat-hero__arch">{{img images.0 "(min-width: 900px) 34vw, 80vw" "" "eager"}}</figure>
   </section>
 
-  <section class="facts-bar" data-section-theme="{{retreat.theme}}" aria-label="Με μια ματιά">
+  <section class="facts-bar" aria-label="Με μια ματιά">
     <dl>
-      <div data-reveal><dt>Πότε</dt><dd>{{retreat.dates}}</dd></div>
-      <div data-reveal><dt>Πού</dt><dd>{{retreat.place}}</dd></div>
-      <div data-reveal><dt>Διάρκεια</dt><dd>{{retreat.duration}}</dd></div>
-      <div data-reveal><dt>Συμμετοχή</dt><dd>{{retreat.price}}</dd></div>
-      {{#if retreat.seats}}<div data-reveal><dt>Θέσεις</dt><dd>{{retreat.seats}}</dd></div>{{/if}}
+      <div><dt class="small">Πότε</dt><dd>{{dates}}</dd></div>
+      <div><dt class="small">Πού</dt><dd>{{place}}</dd></div>
+      <div><dt class="small">Διάρκεια</dt><dd>{{duration}}</dd></div>
+      <div><dt class="small">Συμμετοχή</dt><dd>{{price}}</dd></div>
+      {{#if seats}}<div><dt class="small">Θέσεις</dt><dd>{{seats}}</dd></div>{{/if}}
     </dl>
-    {{#if retreat.isUpcoming}}{{#with retreat}}{{> template-parts/retreat/countdown.html}}{{/with}}{{/if}}
+    {{#if isUpcoming}}{{> template-parts/retreat/countdown.html}}{{/if}}
   </section>
 
-  <section class="story" data-section-theme="henna" aria-labelledby="story-title">
-    <h2 class="sr-only" id="story-title">Η ιστορία</h2>
-    <p class="story__text" data-words>{{retreat.text}}</p>
-    {{#if retreat.quote}}<blockquote class="story__quote" data-reveal><p>«{{retreat.quote}}»</p><footer>Από την ομάδα, μετά το ταξίδι</footer></blockquote>{{/if}}
+  <section class="story" aria-label="Η ιστορία">
+    <p class="h2 story__text" data-words>{{text}}</p>
+    {{#if quote}}<blockquote class="quote story__quote" data-reveal><p>«{{quote}}»</p><footer class="small">Η ομάδα, μετά το ταξίδι</footer></blockquote>{{/if}}
   </section>
 
-  {{#if retreat.highlights}}
-  <section class="retreat-highlights" data-section-theme="henna">
-    <p class="eyebrow" data-reveal>Τι θα ζήσουμε</p>
-    {{#with retreat}}{{> template-parts/retreat/highlights.html}}{{/with}}
+  {{#if highlights}}
+  <section class="block" aria-labelledby="hl-title">
+    <header class="section-head"><p class="eyebrow">Τι θα ζήσουμε</p><h2 class="h2" id="hl-title" data-split>Τα <em>highlights.</em></h2></header>
+    {{> template-parts/retreat/highlights.html}}
   </section>
   {{/if}}
 
-  <section class="route" id="diadromi" data-section-theme="henna" aria-labelledby="route-title">
-    <div class="route__head">
-      <p class="eyebrow" data-reveal>Η διαδρομή</p>
-      <h2 class="section-title" id="route-title" data-split>Στάσεις <em>του ταξιδιού.</em></h2>
-    </div>
-    <ol class="route__list">
-      {{#each retreat.route}}
-      <li class="stop" data-reveal>
-        <span class="stop__n">{{@num}}</span>
-        <h3 class="stop__place">{{place}}</h3>
-        <ul class="stop__items">{{#each items}}<li>{{this}}</li>{{/each}}</ul>
+  <section class="block" id="diadromi" aria-labelledby="route-title">
+    <header class="section-head"><p class="eyebrow">Η διαδρομή</p><h2 class="h2" id="route-title" data-split>Στάσεις <em>του ταξιδιού.</em></h2></header>
+    <ol class="route">
+      {{#each route}}
+      <li class="stop">
+        <span class="small stop__n">{{@num}}</span>
+        <h3 class="h3 stop__place">{{place}}</h3>
+        <ul class="dash-list">{{#each items}}<li>{{this}}</li>{{/each}}</ul>
       </li>
       {{/each}}
     </ol>
   </section>
 
-  {{#if retreat.includes}}
-  <section class="includes" data-section-theme="henna" aria-labelledby="inc-title">
-    <div class="includes__col" data-reveal>
-      <h2 class="includes__title" id="inc-title">Περιλαμβάνονται</h2>
-      <ul class="checklist">{{#each retreat.includes}}<li>{{this}}</li>{{/each}}</ul>
+  {{#if includes}}
+  <section class="block includes" aria-labelledby="inc-title">
+    <div class="includes__col">
+      <h2 class="h3" id="inc-title">Περιλαμβάνονται</h2>
+      <ul class="checklist">{{#each includes}}<li>{{this}}</li>{{/each}}</ul>
     </div>
-    {{#if retreat.optional}}
-    <div class="includes__col" data-reveal>
-      <h2 class="includes__title">Προαιρετικά</h2>
-      <ul class="checklist checklist--plus">{{#each retreat.optional}}<li>{{this}}</li>{{/each}}</ul>
+    {{#if optional}}
+    <div class="includes__col">
+      <h2 class="h3">Προαιρετικά</h2>
+      <ul class="checklist checklist--plus">{{#each optional}}<li>{{this}}</li>{{/each}}</ul>
     </div>
     {{/if}}
   </section>
   {{/if}}
 
-  <section class="retreat-gallery" data-section-theme="henna" aria-labelledby="gal-title">
-    <div class="retreat-gallery__head">
-      <p class="eyebrow" data-reveal>Στιγμές</p>
-      <h2 class="section-title" id="gal-title" data-split>{{#if retreat.isUpcoming}}Μια <em>πρώτη ματιά.</em>{{else}}Όπως <em>το ζήσαμε.</em>{{/if}}</h2>
-    </div>
-    <ul class="masonry" data-lightbox-group>
-      {{#each retreat.galleryItems}}
-      <li class="masonry__item" data-reveal><button type="button" class="masonry__btn" data-lightbox aria-label="Μεγέθυνση φωτογραφίας">{{img slug "(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw"}}</button></li>
+  <section class="block" aria-labelledby="gal-title">
+    <header class="section-head"><p class="eyebrow">Στιγμές</p><h2 class="h2" id="gal-title" data-split>{{#if isUpcoming}}Μια <em>πρώτη ματιά.</em>{{else}}Όπως <em>το ζήσαμε.</em>{{/if}}</h2></header>
+    <ul class="masonry">
+      {{#each galleryItems}}
+      <li class="masonry__item"><button type="button" class="masonry__btn" data-lightbox aria-label="Μεγέθυνση φωτογραφίας">{{img slug "(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw"}}</button></li>
       {{/each}}
     </ul>
-    {{#if retreat.video}}<div class="retreat-gallery__video" data-mask>{{video retreat.video "retreat-gallery__vid"}}</div>{{/if}}
-    {{#if retreat.credit}}<p class="chapter__credit">{{retreat.credit}}</p>{{/if}}
+    {{#if video}}<div class="retreat-video">{{video video "retreat-video__vid"}}</div>{{/if}}
+    {{#if credit}}<p class="small credit">{{credit}}</p>{{/if}}
   </section>
 
-  {{#if retreat.isUpcoming}}
-  <section class="contact contact--inline" id="kratisi" data-section-theme="{{retreat.theme}}" aria-labelledby="contact-title">
+  {{#if isUpcoming}}
+  <section class="contact" id="kratisi" aria-labelledby="contact-title">
     <div class="contact__intro">
-      <p class="eyebrow" data-reveal>Κράτηση</p>
-      <h2 class="section-title" id="contact-title" data-split>Κράτησε <em>τη θέση σου.</em></h2>
-      <p class="section-lead" data-reveal>Συμπλήρωσε τη φόρμα και θα σου στείλουμε πρόγραμμα, τιμή και διαθεσιμότητα. Η δήλωση ενδιαφέροντος δεν σε δεσμεύει.</p>
+      <p class="eyebrow">Κράτηση</p>
+      <h2 class="h2" id="contact-title" data-split>Κράτησε <em>τη θέση σου.</em></h2>
+      <p class="section-lead" data-reveal>Θα σου στείλουμε πρόγραμμα, τιμή και διαθεσιμότητα. Η δήλωση ενδιαφέροντος δεν σε δεσμεύει.</p>
     </div>
     {{> template-parts/global/form.html}}
   </section>
-  {{else}}
-  {{> template-parts/global/invite.html}}
   {{/if}}
+  {{/with}}
 
-  <nav class="pager" data-section-theme="henna" aria-label="Άλλα κεφάλαια">
-    {{#if prev}}<a class="pager__link pager__link--prev" href="{{prev.url}}"><small>Προηγούμενο κεφάλαιο</small><span>{{prev.title}}</span></a>{{else}}<span></span>{{/if}}
-    <a class="pager__all" href="/retreats/">Όλα τα ταξίδια</a>
-    {{#if nextChapter}}<a class="pager__link pager__link--next" href="{{nextChapter.url}}"><small>Επόμενο κεφάλαιο</small><span>{{nextChapter.title}}</span></a>{{else}}<span></span>{{/if}}
+  {{#unless retreat.isUpcoming}}{{> template-parts/global/invite.html}}{{/unless}}
+
+  <nav class="pager" aria-label="Άλλα κεφάλαια">
+    {{#if prev}}<a class="pager__link" href="{{prev.url}}"><small class="small">Προηγούμενο κεφάλαιο</small><span class="h3">{{prev.title}}</span></a>{{else}}<span></span>{{/if}}
+    <a class="link pager__all" href="/retreats/">Όλα τα ταξίδια</a>
+    {{#if nextChapter}}<a class="pager__link pager__link--next" href="{{nextChapter.url}}"><small class="small">Επόμενο κεφάλαιο</small><span class="h3">{{nextChapter.title}}</span></a>{{else}}<span></span>{{/if}}
   </nav>
 </main>
 

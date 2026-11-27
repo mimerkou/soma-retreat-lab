@@ -1,30 +1,35 @@
-<section class="hero" data-section-theme="henna" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero__copy">
-    <p class="eyebrow" data-reveal>Retreats ευεξίας · pilates · yoga · surf</p>
-    <h1 class="hero__title" id="hero-title">
-      <span class="line" data-split>{{site.tagline.0}}</span>
-      <span class="line line--soft" data-split>{{site.tagline.1}}</span>
-      <span class="line line--soft" data-split><em>{{site.tagline.2}}</em></span>
-    </h1>
+    <p class="eyebrow" data-reveal>{{site.eyebrow}}</p>
+    <h1 class="h1 hero__title" id="hero-title" data-split>{{site.tagline.0}}</h1>
+    <p class="h3 hero__sub" data-reveal><em>{{site.tagline.1}} {{site.tagline.2}}</em></p>
     <div class="hero__actions" data-reveal>
-      {{#if next}}<a class="btn" href="{{next.url}}">Το επόμενο ταξίδι</a>{{/if}}
-      <a class="link-arrow" href="/retreats/">Όλα τα ταξίδια</a>
+      <a class="btn" href="/retreats/">Δες τα ταξίδια</a>
+      {{#if next}}
+      <a class="next-note" href="{{next.url}}">
+        <span class="next-note__dot" aria-hidden="true"></span>
+        <span class="link">Επόμενο: {{next.title}}, {{next.dates}}</span>
+        <span class="next-note__days" data-days-to="{{next.start}}"></span>
+      </a>
+      {{else}}
+      <a class="link link--arrow" href="/epikoinonia/?retreat=next">Ενημέρωσέ με για το επόμενο ταξίδι</a>
+      {{/if}}
     </div>
   </div>
-
-  <!-- The official logo draws itself on load; the journey line continues from its last stroke -->
+  <!-- The official logo draws itself; the journey line continues from its last stroke -->
   <div class="hero__mark">{{logo "hero__logo" "draw"}}</div>
+</section>
 
-  <figure class="arch hero__arch" data-arch>
-    {{video "essaouira-beach" "arch__video"}}
-    <figcaption>Εσαουίρα, Μαρόκο · Οκτώβριος 2026</figcaption>
-  </figure>
-
-  {{#if next}}
-  <a class="next-chip" href="{{next.url}}" data-reveal>
-    <span class="next-chip__dot" aria-hidden="true"></span>
-    <span><b>Επόμενο: {{next.title}}</b> {{next.dates}}</span>
-    <span class="next-chip__days" data-days-to="{{next.start}}"></span>
-  </a>
-  {{/if}}
+<!-- Photo strip: one moment from every retreat, in travel order -->
+<section class="strip" aria-label="Στιγμές από τα ταξίδια μας">
+  <ul class="strip__list">
+    {{#each strip}}
+    <li class="strip__item strip__item--{{@index}}">
+      <a href="{{url}}" class="strip__link" data-mask data-parallax="{{@index}}">
+        {{img image "(min-width: 900px) 24vw, 46vw"}}
+      </a>
+      <p class="strip__caption"><span>{{title}}</span> {{when}}</p>
+    </li>
+    {{/each}}
+  </ul>
 </section>

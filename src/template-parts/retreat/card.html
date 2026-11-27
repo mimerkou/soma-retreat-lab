@@ -1,11 +1,9 @@
-<li class="card" data-activities="{{activityKeys}}" data-reveal>
+<li class="card" data-activities="{{activityKeys}}">
   <a class="card__link" href="{{url}}">
     <span class="card__media">{{img images.0 "(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw"}}</span>
-    <span class="card__status{{#if isUpcoming}} card__status--next{{/if}}">{{statusLabel}}</span>
-    <span class="card__num" aria-hidden="true">{{chapter}}</span>
-    <span class="card__title">{{title}}</span>
-    <span class="card__meta">{{kicker}}</span>
-    <span class="card__meta">{{dates}}</span>
-    <span class="card__acts">{{#each activityLabels}}<span>{{this}}</span>{{/each}}</span>
+    <span class="small card__status{{#if isUpcoming}} card__status--next{{/if}}">{{statusLabel}}</span>
+    <span class="small card__meta">Κεφάλαιο {{chapter}} · {{dates}}</span>
+    <span class="h3 card__title">{{title}}</span>
+    <span class="card__kicker">{{kicker}}</span>
   </a>
 </li>

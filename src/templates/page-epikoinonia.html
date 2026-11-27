@@ -1,44 +1,30 @@
 {{> partials/header.html}}
 
 <main id="main" class="site-main">
-  <section class="page-hero" data-section-theme="henna" aria-labelledby="page-title">
-    <nav class="crumbs" aria-label="Διαδρομή"><a href="/">Αρχική</a> <span aria-hidden="true">/</span> <span aria-current="page">Επικοινωνία</span></nav>
+  <section class="page-hero" aria-labelledby="page-title">
+    <nav class="crumbs small" aria-label="Διαδρομή"><a class="link" href="/">Αρχική</a> <span aria-hidden="true">/</span> <span aria-current="page">Επικοινωνία</span></nav>
     <p class="eyebrow" data-reveal>Επικοινωνία</p>
-    <h1 class="page-hero__title" id="page-title" data-split>Ας μιλήσουμε <em>για το ταξίδι σου.</em></h1>
-    <p class="page-hero__lead" data-reveal>Δήλωσε ενδιαφέρον για το επόμενο retreat ή ρώτησέ μας ό,τι θέλεις. Απαντάμε μέσα σε μία μέρα, με πρόγραμμα, τιμή και διαθεσιμότητα.</p>
+    <h1 class="h1 page-hero__title" id="page-title" data-split>Ας μιλήσουμε <em>για το ταξίδι σου.</em></h1>
+    <p class="h3 page-hero__lead" data-reveal>Απαντάμε μέσα σε μία μέρα, με πρόγραμμα, τιμή και διαθεσιμότητα.</p>
   </section>
 
-  <section class="contact" id="forma" data-section-theme="henna" aria-label="Φόρμα επικοινωνίας">
+  <section class="contact" aria-label="Φόρμα επικοινωνίας">
     <div class="contact__intro">
-      <h2 class="contact__h">Απευθείας</h2>
-      <ul class="contact__links" data-reveal>
-        <li><a href="{{site.instagram}}" rel="noopener" target="_blank">Instagram</a></li>
-        <li><a href="{{site.whatsapp}}">WhatsApp</a></li>
-        <li><a href="mailto:{{site.email}}">{{site.email}}</a></li>
+      <p class="eyebrow">Απευθείας</p>
+      <ul class="contact__links">
+        <li><a class="link h3" href="{{site.instagram}}" rel="noopener" target="_blank">Instagram</a></li>
+        <li><a class="link h3" href="{{site.whatsapp}}">WhatsApp</a></li>
+        <li><a class="link h3" href="mailto:{{site.email}}">{{site.email}}</a></li>
       </ul>
       {{#if next}}
-      <a class="mini-next" href="{{next.url}}" data-reveal>
-        <span class="mini-next__img">{{img next.images.0 "120px"}}</span>
-        <span><small>Επόμενο ταξίδι</small><b>{{next.title}}</b><span data-days-to="{{next.start}}"></span></span>
+      <a class="mini-next" href="{{next.url}}">
+        <span class="mini-next__img">{{img next.images.0 "96px"}}</span>
+        <span><span class="small">Επόμενο ταξίδι</span><span class="h3 mini-next__title">{{next.title}}</span><span class="small mini-next__days" data-days-to="{{next.start}}"></span></span>
       </a>
       {{/if}}
+      <p class="contact__faq"><a class="link link--arrow" href="/praktika/">Συχνές ερωτήσεις</a></p>
     </div>
     {{> template-parts/global/form.html}}
-  </section>
-
-  <section class="faq" data-section-theme="henna" aria-labelledby="faq-title">
-    <div class="faq__head">
-      <p class="eyebrow" data-reveal>Συχνές ερωτήσεις</p>
-      <h2 class="section-title" id="faq-title" data-split>Πριν <em>κλείσεις θέση.</em></h2>
-    </div>
-    <div class="faq__list">
-      {{#each faq}}
-      <details class="faq__item" data-reveal{{#if @first}} open{{/if}}>
-        <summary>{{q}}</summary>
-        <p>{{a}}</p>
-      </details>
-      {{/each}}
-    </div>
   </section>
 </main>
 

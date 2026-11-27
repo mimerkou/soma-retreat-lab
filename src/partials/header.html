@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="{{site.name}}">
 <meta property="og:title" content="{{page.title}}">
 <meta property="og:description" content="{{page.description}}">
-<meta property="og:image" content="{{site.url}}/assets/media/morocco-sunset-quad-1600.webp">
+<meta property="og:image" content="{{site.url}}/assets/media/slovenia-pilates-1440.webp">
 <meta property="og:locale" content="el_GR">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script>(function(d){d.className='js js-anim-pending';setTimeout(function(){d.classList.remove('js-anim-pending')},3500)})(document.documentElement)</script>
@@ -19,26 +19,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..600&family=Noto+Serif+Display:ital,wght@0,300..500;1,300..400&display=swap">
 <link rel="stylesheet" href="/assets/css/main.css">
-{{#if page.isHome}}<link rel="preload" as="image" href="/assets/media/essaouira-beach-poster.webp">{{/if}}
 </head>
-<body data-theme="{{page.theme}}" class="page-{{page.nav}}">
+<body class="page-{{page.nav}}">
 <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
-
 <div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span></span></div>
 
 <header class="site-header" data-header>
-  <a class="brand" href="/" aria-label="{{site.name}}, αρχική">
-    {{logo "brand__logo"}}
-    <span class="brand__lab">Retreat Lab</span>
-  </a>
+  <a class="brand" href="/" aria-label="{{site.name}}, αρχική">{{logo "brand__logo"}}</a>
   <nav class="site-nav" aria-label="Κύρια πλοήγηση">
     <ul>
-      {{#each nav}}<li><a href="{{href}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>
+      {{#each nav}}<li><a class="link" href="{{href}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>
       {{/each}}
     </ul>
   </nav>
-  {{#if next}}<a class="btn btn--small site-header__cta" href="/epikoinonia/?retreat={{next.slug}}">Κράτησε θέση</a>{{/if}}
+  <a class="btn btn--small site-header__cta" href="{{cta.href}}"{{#if cta.active}} aria-current="page"{{/if}}>{{cta.label}}</a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
     <span class="menu-toggle__lines" aria-hidden="true"></span><span class="sr-only">Μενού</span>
   </button>
@@ -47,9 +41,10 @@
 <div class="mobile-menu" id="mobile-menu" hidden data-mobile-menu>
   <nav aria-label="Πλοήγηση κινητού">
     <ol>
-      <li><a href="/"><span>00</span>Αρχική</a></li>
-      {{#each nav}}<li><a href="{{href}}"{{#if active}} aria-current="page"{{/if}}><span>{{@num}}</span>{{label}}</a></li>
+      <li><a href="/">Αρχική</a></li>
+      {{#each nav}}<li><a href="{{href}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>
       {{/each}}
+      <li><a href="{{cta.href}}"{{#if cta.active}} aria-current="page"{{/if}}>{{cta.label}}</a></li>
     </ol>
   </nav>
   <p class="mobile-menu__foot">{{site.invite}}</p>

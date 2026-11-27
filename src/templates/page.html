@@ -1,11 +1,11 @@
 {{> partials/header.html}}
 
 <main id="main" class="site-main">
-  <section class="page-hero page-hero--small" data-section-theme="henna" aria-labelledby="page-title">
-    <nav class="crumbs" aria-label="Διαδρομή"><a href="/">Αρχική</a> <span aria-hidden="true">/</span> <span aria-current="page">{{page.heading}}</span></nav>
-    <h1 class="page-hero__title" id="page-title">{{page.heading}}</h1>
+  <section class="page-hero page-hero--small" aria-labelledby="page-title">
+    <nav class="crumbs small" aria-label="Διαδρομή"><a class="link" href="/">Αρχική</a> <span aria-hidden="true">/</span> <span aria-current="page">{{page.heading}}</span></nav>
+    <h1 class="h1 page-hero__title" id="page-title">{{page.heading}}</h1>
   </section>
-  <article class="prose" data-section-theme="henna">
+  <article class="prose">
     {{{content}}}
   </article>
 </main>

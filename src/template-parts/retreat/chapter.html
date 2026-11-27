@@ -1,24 +1,14 @@
-<article class="chapter chapter--{{slug}}" data-section-theme="{{theme}}" aria-labelledby="ch-{{slug}}">
-  <div class="chapter__meta">
-    <p class="chapter__num" aria-hidden="true">{{chapter}}</p>
-    <p class="eyebrow" data-reveal>Κεφάλαιο {{chapter}} · {{dates}}</p>
-    <h3 class="chapter__title" id="ch-{{slug}}" data-split>{{title}}</h3>
-    <p class="chapter__kicker" data-reveal>{{kicker}}</p>
-    <p class="chapter__lead" data-reveal>{{lead}}</p>
-    <ul class="tags" aria-label="Τι κάναμε">
-      {{#each tags}}<li data-reveal>{{this}}</li>{{/each}}
-    </ul>
-    {{#if quote}}<blockquote class="chapter__quote" data-reveal><p>«{{quote}}»</p></blockquote>{{/if}}
-    <a class="link-arrow chapter__link" href="{{url}}" data-reveal>Διάβασε το κεφάλαιο</a>
-  </div>
-
+<article class="chapter" aria-labelledby="ch-{{slug}}">
   <div class="chapter__media">
-    {{#each images}}
-    <div class="chapter__img chapter__img--{{@index}}" data-mask data-parallax="{{@index}}">{{img this "(min-width: 900px) 30vw, 85vw"}}</div>
-    {{/each}}
-    {{#if video}}
-    <div class="chapter__img chapter__img--video" data-mask>{{video video "chapter__video"}}</div>
-    {{/if}}
-    {{#if credit}}<p class="chapter__credit">{{credit}}</p>{{/if}}
+    <a href="{{url}}" class="chapter__img chapter__img--main" data-mask tabindex="-1" aria-hidden="true">{{img images.0 "(min-width: 900px) 40vw, 92vw"}}</a>
+    {{#if images.1}}<div class="chapter__img chapter__img--side" data-mask data-parallax="1">{{img images.1 "(min-width: 900px) 18vw, 44vw"}}</div>{{/if}}
+  </div>
+  <div class="chapter__copy">
+    <p class="eyebrow" data-reveal>Κεφάλαιο {{chapter}} · {{dates}}</p>
+    <h3 class="h2 chapter__title" id="ch-{{slug}}" data-split><a href="{{url}}">{{title}}</a></h3>
+    <p class="h3 chapter__kicker" data-reveal><em>{{kicker}}</em></p>
+    <p class="chapter__lead" data-reveal>{{lead}}</p>
+    {{#if quote}}<blockquote class="quote" data-reveal><p>«{{quote}}»</p></blockquote>{{/if}}
+    <p data-reveal><a class="link link--arrow" href="{{url}}">Διάβασε το κεφάλαιο</a></p>
   </div>
 </article>

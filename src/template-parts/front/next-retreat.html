@@ -1,26 +1,22 @@
-{{#each upcoming}}{{#if @first}}
-<section class="next" id="epomeno" data-section-theme="{{theme}}" aria-labelledby="next-{{slug}}">
-  <div class="next__head">
-    <p class="eyebrow" data-reveal>Κεφάλαιο {{chapter}} · Επόμενο ταξίδι</p>
-    <h2 class="next__title" id="next-{{slug}}" data-split>{{title}}</h2>
-    <p class="next__meta" data-reveal><span>{{kicker}}</span><span>{{dates}}</span><span>{{seats}}</span></p>
-  </div>
-
-  {{> template-parts/retreat/countdown.html}}
-
-  <div class="next__body">
-    <div class="next__media">
-      <div class="next__img next__img--a" data-mask>{{img images.0 "(min-width: 900px) 34vw, 80vw"}}</div>
-      <div class="next__img next__img--b" data-mask data-parallax="-12">{{img images.1 "(min-width: 900px) 24vw, 60vw"}}</div>
-    </div>
-    <div class="next__copy">
-      <p class="next__lead" data-reveal>{{lead}}</p>
-      {{> template-parts/retreat/highlights.html}}
-      <div class="next__actions" data-reveal>
-        <a class="btn btn--accent" href="/epikoinonia/?retreat={{slug}}">Δήλωσε ενδιαφέρον</a>
-        <a class="link-arrow" href="{{url}}">Όλες οι λεπτομέρειες</a>
-      </div>
+{{#if next}}{{#with next}}
+<section class="next" aria-labelledby="next-title">
+  <div class="next__media" data-mask>{{img images.0 "(min-width: 900px) 42vw, 92vw"}}</div>
+  <div class="next__copy">
+    <p class="eyebrow" data-reveal>Επόμενο ταξίδι · Κεφάλαιο {{chapter}}</p>
+    <h2 class="h1 next__title" id="next-title" data-split><em>{{title}}</em></h2>
+    <p class="h3 next__when" data-reveal>{{dates}}</p>
+    <p class="next__lead" data-reveal>{{lead}}</p>
+    {{> template-parts/retreat/countdown.html}}
+    <div class="next__actions" data-reveal>
+      <a class="btn" href="{{url}}">Δες το πρόγραμμα</a>
+      <span class="small next__seats">{{seats}}</span>
     </div>
   </div>
 </section>
-{{/if}}{{/each}}
+{{/with}}{{else}}
+<section class="next next--none" aria-labelledby="next-title">
+  <p class="eyebrow">Επόμενο ταξίδι</p>
+  <h2 class="h2" id="next-title">Το επόμενο κεφάλαιο <em>γράφεται.</em></h2>
+  <p><a class="link link--arrow" href="/epikoinonia/?retreat=next">Ενημέρωσέ με πρώτο</a></p>
+</section>
+{{/if}}

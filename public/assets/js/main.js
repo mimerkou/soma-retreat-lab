@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Soma Retreat Lab · main.js (v1.1)
+   Soma Retreat Lab · main.js (v2.0)
    GSAP + ScrollTrigger + Lenis. Everything degrades: without these libraries
    (or with reduced motion) every page is fully readable and usable.
    In WordPress: wp_enqueue_script( 'soma-main', ..., [ 'gsap', 'scrolltrigger', 'lenis' ] ).
@@ -144,55 +144,6 @@
     $$('video[data-autoplay]').forEach(v => io.observe(v));
   }
 
-  /* ---------- Breathing cursor ------------------------------------------- */
-  if (finePointer && !reduce) {
-    const cur = $('.cursor');
-    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; cur.classList.toggle('is-media', !!e.target.closest('.media, video, .arch, [data-orb]')); }, { passive: true });
-    const loop = () => { cx += (x - cx) * .18; cy += (y - cy) * .18; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); };
-    loop();
-  }
-
-  /* ======================================================================
-     Colour blending: the page colours melt from one section's palette to the
-     next as you scroll (no hard switch). Palettes are read from the CSS.
-     ====================================================================== */
-  const KEYS = ['--bg', '--bg-2', '--ink', '--ink-2', '--accent', '--accent-ink', '--line', '--line-strong'];
-  const sections = $$('[data-section-theme]');
-  const probe = document.createElement('div'); probe.style.cssText = 'position:absolute;width:0;height:0;visibility:hidden';
-  document.body.append(probe);
-  const toRGBA = str => { probe.style.color = ''; probe.style.color = str; const m = getComputedStyle(probe).color.match(/[\d.]+/g).map(Number); return [m[0], m[1], m[2], m[3] ?? 1]; };
-  const palettes = {};
-  const paletteOf = name => {
-    if (palettes[name]) return palettes[name];
-    probe.dataset.theme = name; const cs = getComputedStyle(probe);
-    return (palettes[name] = KEYS.map(k => toRGBA(cs.getPropertyValue(k).trim())));
-  };
-  let tops = [];
-  const measure = () => { tops = sections.map(s => s.getBoundingClientRect().top + scrollY); };
-  const ease = t => t * t * (3 - 2 * t);
-  let lastKey = '';
-  const metaTheme = $('meta[name="theme-color"]');
-  const blend = () => {
-    if (!sections.length) return;
-    const probeY = scrollY + innerHeight * 0.6;
-    let i = 0; for (let k = 0; k < tops.length; k++) if (tops[k] <= probeY) i = k;
-    const a = paletteOf(sections[Math.max(0, i - 1)].dataset.sectionTheme);
-    const b = paletteOf(sections[i].dataset.sectionTheme);
-    const t = ease(Math.min(1, Math.max(0, (probeY - tops[i]) / (innerHeight * 0.55))));
-    const key = i + ':' + t.toFixed(3);
-    if (key === lastKey) return; lastKey = key;
-    KEYS.forEach((k, n) => {
-      const c = a[n].map((v, j) => v + (b[n][j] - v) * t);
-      document.body.style.setProperty(k, `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c[3].toFixed(3)})`);
-    });
-    if (t === 1 || t === 0) metaTheme.setAttribute('content', getComputedStyle(document.body).getPropertyValue('--bg').trim());
-  };
-  measure(); blend();
-  addEventListener('scroll', blend, { passive: true });
-  addEventListener('resize', () => { measure(); blend(); });
-  addEventListener('load', () => { measure(); blend(); });
-
   /* ---------- Count-up numbers ------------------------------------------- */
   const countUp = el => {
     const end = +el.dataset.count; const t0 = performance.now();
@@ -229,7 +180,6 @@
       if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -40, duration: 1.6 }); }
     }));
   }
-  ScrollTrigger.addEventListener('refresh', () => { measure(); lastKey = ''; blend(); });
 
   /* ---------- Split text into words (keeps <em>) ------------------------- */
   const splitWords = el => {
@@ -256,7 +206,7 @@
   const intro = () => {
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     const first = $('#main > section, #main > article');
-    gsap.set('.hero__title, .hero [data-reveal], .hero__arch, .hero__mark', { opacity: 1 });
+    gsap.set('.hero__copy, .hero__mark', { opacity: 1 });
     done();
     const heroLogo = $('.hero [data-logo-draw]');
     if (heroLogo) {
@@ -265,10 +215,6 @@
       gsap.set(L.paths, { strokeDashoffset: 1 }); gsap.set(L.oma, { scaleX: 0 });
       tl.to(L.paths, { strokeDashoffset: 0, duration: 2.1, stagger: 0.5, ease: 'power2.inOut' }, 0.3)
         .to(L.oma, { scaleX: 1, duration: 1.4, ease: 'power2.inOut', onComplete: () => maskOff(L) }, 1.6);
-    }
-    if ($('.hero__arch')) {
-      tl.fromTo('.hero__arch', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.8, ease: 'expo.inOut' }, 0)
-        .from('.hero__arch video', { scale: 1.25, duration: 2.6 }, 0.2);
     }
     if (first) {
       const words = $$('[data-split]', first).flatMap(splitWords);
@@ -304,7 +250,7 @@
     gsap.from(splitWords(el), { yPercent: 115, duration: 1.3, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: el, start: 'top 85%' } });
   });
   $$('[data-reveal]').filter(notFirst).forEach(el => {
-    gsap.from(el, { y: 28, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
+    gsap.from(el, { y: 16, opacity: 0, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
   });
   $$('[data-count]').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => countUp(el) }));
   $$('[data-words]').forEach(el => {
@@ -321,7 +267,8 @@
     const amount = v < 0 ? v : (v % 2 ? -8 : 6);
     gsap.fromTo(el, { yPercent: -amount / 2 }, { yPercent: amount, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  $$('.chapter__num').forEach(el => gsap.fromTo(el, { yPercent: 30 }, { yPercent: -30, ease: 'none', scrollTrigger: { trigger: el.closest('.chapter'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+  // Archive cards arrive in a gentle cascade, row by row
+  ScrollTrigger.batch('.card', { start: 'top 90%', once: true, onEnter: els => gsap.from(els, { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12 }) });
 
   // Invite: the logo draws itself with the scroll, then the mask is removed
   $$('[data-draw-on-scroll] [data-logo-draw]').forEach(svg => {

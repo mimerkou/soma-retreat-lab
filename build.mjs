@@ -194,10 +194,17 @@ const upcoming = all.filter(r => r.isUpcoming).sort((a, b) => a.start.localeComp
 const past = byDateDesc.filter(r => !r.isUpcoming);
 const next = upcoming[0];
 
+const ordered = [...all].sort((a, b) => a.start.localeCompare(b.start));
 const base = {
   site, upcoming, next, past,
   latest: past.slice(0, 3),
   retreats: [...upcoming, ...past],
+  // hero photo strip: one photo per retreat, in travel order
+  strip: ordered.map(r => ({ image: r.images[0], title: r.title, when: r.dates, url: r.url })),
+  stats: {
+    retreats: all.length,
+    countries: new Set(all.map(r => r.country)).size,
+  },
   activityTypes: data.activityTypes,
   activities: data.activities,
   gallery: data.gallery,
@@ -206,13 +213,9 @@ const base = {
 };
 
 function page(tpl, out, pageCtx, extra = {}) {
-  const nav = site.nav.map(n => ({
-    ...n,
-    label: n.key === 'next' && next ? `Επόμενο: ${next.title}` : n.label,
-    href: n.key === 'next' && next ? next.url : n.href,
-    active: n.key === pageCtx.nav,
-  }));
-  const ctx = { ...base, ...extra, nav, page: { theme: 'henna', ...pageCtx } };
+  const nav = site.nav.map(n => ({ ...n, active: n.key === pageCtx.nav }));
+  const cta = { ...site.cta, active: site.cta.key === pageCtx.nav };
+  const ctx = { ...base, ...extra, nav, cta, page: pageCtx };
   logoId = 0;
   const html = renderFile(tpl, [ctx]);
   const file = path.join(PUB, out);
@@ -223,17 +226,18 @@ function page(tpl, out, pageCtx, extra = {}) {
 
 console.log('Building pages:');
 page('templates/front-page.html', 'index.html',
-  { title: `${site.name} · Retreats ευεξίας με pilates, yoga και surf`, description: site.description, nav: 'home', isHome: true, url: '/' });
+  { title: `${site.name} · Wellness retreats`, description: site.description, nav: 'home', isHome: true, url: '/' });
 page('templates/archive-retreat.html', 'retreats/index.html',
   { title: `Ταξίδια · ${site.name}`, description: 'Όλα τα retreats του Soma Retreat Lab: τα επόμενα ταξίδια και το ημερολόγιο όσων ζήσαμε.', nav: 'retreats', url: '/retreats/' });
-const ordered = [...all].sort((a, b) => a.start.localeCompare(b.start));
 ordered.forEach((r, i) => {
   page('templates/single-retreat.html', `retreats/${r.slug}/index.html`,
-    { title: `${r.title} · ${r.dates} · ${site.name}`, description: r.lead, nav: r.isUpcoming && r === next ? 'next' : 'retreats', theme: r.theme, url: r.url, image: r.images[0] },
+    { title: `${r.title} · ${r.dates} · ${site.name}`, description: r.lead, nav: 'retreats', url: r.url },
     { retreat: r, prev: ordered[i - 1], nextChapter: ordered[i + 1] });
 });
 page('templates/page-omada.html', 'omada/index.html',
   { title: `Η ομάδα · ${site.name}`, description: 'Ποιοι είμαστε, τι πιστεύουμε και πώς ταξιδεύουμε.', nav: 'team', url: '/omada/' });
+page('templates/page-praktika.html', 'praktika/index.html',
+  { title: `Πρακτικά · ${site.name}`, description: 'Τι περιλαμβάνεται, πώς γίνεται η κράτηση και η πληρωμή, συχνές ερωτήσεις.', nav: 'practical', url: '/praktika/' });
 page('templates/page-epikoinonia.html', 'epikoinonia/index.html',
   { title: `Επικοινωνία · ${site.name}`, description: 'Δήλωσε ενδιαφέρον για το επόμενο retreat ή ρώτησέ μας ό,τι θέλεις.', nav: 'contact', url: '/epikoinonia/' });
 for (const [slug, title] of [['politiki-aporritou', 'Πολιτική απορρήτου'], ['oroi-symmetochis', 'Όροι συμμετοχής']]) {

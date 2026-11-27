@@ -1,38 +1,18 @@
 {{> partials/header.html}}
 
 <main id="main" class="site-main">
-  <section class="page-hero" data-section-theme="henna" aria-labelledby="page-title">
-    <nav class="crumbs" aria-label="Διαδρομή"><a href="/">Αρχική</a> <span aria-hidden="true">/</span> <span aria-current="page">Ταξίδια</span></nav>
-    <p class="eyebrow" data-reveal>Retreats</p>
-    <h1 class="page-hero__title" id="page-title" data-split>Τα ταξίδια <em>μας.</em></h1>
-    <p class="page-hero__lead" data-reveal>Κάθε retreat είναι ένα κεφάλαιο με τόπο, ρυθμό και ανθρώπους. Ξεκίνα από το επόμενο ή ξεφύλλισε όσα ζήσαμε.</p>
+  <section class="page-hero" aria-labelledby="page-title">
+    <nav class="crumbs small" aria-label="Διαδρομή"><a class="link" href="/">Αρχική</a> <span aria-hidden="true">/</span> <span aria-current="page">Ταξίδια</span></nav>
+    <p class="eyebrow" data-reveal>Ταξίδια</p>
+    <h1 class="h1 page-hero__title" id="page-title" data-split>Κάθε retreat, <em>ένα κεφάλαιο.</em></h1>
+    <p class="h3 page-hero__lead" data-reveal>Ξεκίνα από το επόμενο ταξίδι ή ξεφύλλισε όσα ζήσαμε ως τώρα.</p>
   </section>
 
-  {{#if upcoming}}
-  <section class="archive-upcoming" aria-labelledby="upcoming-title">
-    <h2 class="archive-label" id="upcoming-title">Επερχόμενα</h2>
-    {{#each upcoming}}
-    <article class="feature" data-section-theme="{{theme}}">
-      <a class="feature__media" href="{{url}}" data-mask tabindex="-1" aria-hidden="true">{{img images.0 "(min-width: 900px) 46vw, 92vw"}}</a>
-      <div class="feature__copy">
-        <p class="eyebrow">Κεφάλαιο {{chapter}} · {{statusLabel}}</p>
-        <h3 class="feature__title"><a href="{{url}}">{{title}}</a></h3>
-        <p class="feature__meta">{{kicker}} · {{dates}}</p>
-        <p class="feature__lead">{{lead}}</p>
-        {{> template-parts/retreat/countdown.html}}
-        <div class="feature__actions">
-          <a class="btn btn--accent" href="{{url}}">Δες το πρόγραμμα</a>
-          <a class="link-arrow" href="/epikoinonia/?retreat={{slug}}">Δήλωσε ενδιαφέρον</a>
-        </div>
-      </div>
-    </article>
-    {{/each}}
-  </section>
-  {{/if}}
+  {{> template-parts/front/next-retreat.html}}
 
-  <section class="archive" id="imerologio" data-section-theme="henna" aria-labelledby="archive-title">
+  <section class="archive" id="imerologio" aria-labelledby="archive-title">
     <div class="archive__head">
-      <h2 class="archive-label" id="archive-title">Ημερολόγιο</h2>
+      <h2 class="h2" id="archive-title">Ημερολόγιο</h2>
       <div class="filters" role="group" aria-label="Φίλτρο δραστηριότητας" data-filters>
         <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Όλα</button>
         {{#each activityTypes}}<button type="button" class="chip" data-filter="{{key}}" aria-pressed="false">{{label}}</button>{{/each}}
@@ -43,8 +23,8 @@
       {{> template-parts/retreat/card.html}}
       {{/each}}
     </ul>
-    <p class="archive__empty" hidden data-empty>Δεν υπάρχει ακόμα ταξίδι με αυτή τη δραστηριότητα. Σύντομα!</p>
-    <!-- In WordPress: the_posts_pagination() once there are more than 12 retreats -->
+    <p class="archive__empty" hidden data-empty>Δεν υπάρχει ακόμα ταξίδι με αυτή τη δραστηριότητα.</p>
+    <!-- WordPress: the_posts_pagination() once there are more than 12 retreats -->
   </section>
 
   {{> template-parts/global/invite.html}}

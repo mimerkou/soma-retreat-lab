@@ -1,15 +1,12 @@
-<section class="journal" id="imerologio" aria-labelledby="journal-title">
-  <header class="journal__intro" data-section-theme="henna">
-    <p class="eyebrow" data-reveal>Ημερολόγιο ταξιδιών</p>
-    <h2 class="section-title" id="journal-title" data-split>Κάθε ταξίδι, <em>ένα κεφάλαιο.</em></h2>
-    <p class="section-lead" data-reveal>Τα πιο πρόσφατα κεφάλαια, με τα λόγια και τις φωτογραφίες της ομάδας. Όλα τα ταξίδια μας θα τα βρεις στο ημερολόγιο.</p>
+<section class="journal" aria-labelledby="journal-title">
+  <header class="section-head">
+    <p class="eyebrow" data-reveal>Ημερολόγιο</p>
+    <h2 class="h2" id="journal-title" data-split>Κάθε ταξίδι, <em>ένα κεφάλαιο.</em></h2>
   </header>
 
   {{#each latest}}
     {{> template-parts/retreat/chapter.html}}
   {{/each}}
 
-  <div class="journal__more" data-section-theme="henna">
-    <a class="btn" href="/retreats/">Όλα τα ταξίδια</a>
-  </div>
+  <p class="journal__more"><a class="link link--arrow" href="/retreats/">Όλο το ημερολόγιο</a></p>
 </section>

@@ -1,48 +1,46 @@
 {{> partials/header.html}}
 
 <main id="main" class="site-main">
-  <section class="page-hero" data-section-theme="henna" aria-labelledby="page-title">
-    <nav class="crumbs" aria-label="Διαδρομή"><a href="/">Αρχική</a> <span aria-hidden="true">/</span> <span aria-current="page">Η ομάδα</span></nav>
+  <section class="page-hero" aria-labelledby="page-title">
+    <nav class="crumbs small" aria-label="Διαδρομή"><a class="link" href="/">Αρχική</a> <span aria-hidden="true">/</span> <span aria-current="page">Η ομάδα</span></nav>
     <p class="eyebrow" data-reveal>Η ομάδα</p>
-    <h1 class="page-hero__title" id="page-title" data-split>Soma σημαίνει <em>σώμα.</em></h1>
-    <p class="page-hero__lead" data-reveal>Ξεκινήσαμε το 2026 με μια απλή ιδέα: να ταξιδεύουμε σε μικρές ομάδες, σε τόπους που αξίζει να ζήσεις, και να δίνουμε κάθε μέρα χώρο στο σώμα και στο μυαλό.</p>
+    <h1 class="h1 page-hero__title" id="page-title" data-split>Soma σημαίνει <em>σώμα.</em></h1>
+    <p class="h3 page-hero__lead" data-reveal>Ταξιδεύουμε σε μικρές ομάδες, σε τόπους που αξίζει να ζήσεις, και δίνουμε κάθε μέρα χώρο στο σώμα και στο μυαλό.</p>
   </section>
 
-  <section class="about" data-section-theme="henna">
+  <section class="about" aria-label="Η ιστορία μας">
     <div class="about__media" data-mask>{{img "slovenia-meadow" "(min-width: 900px) 40vw, 92vw"}}</div>
     <div class="about__copy">
-      <p class="about__big" data-words>Το σώμα γίνεται η γέφυρα. Ο νους ησυχάζει. Η ψυχή θυμάται. Κάθε ταξίδι μας ξεκινά από εκεί: κίνηση το πρωί, εξερεύνηση τη μέρα, ένα τραπέζι με καλή παρέα το βράδυ.</p>
+      <p class="h2 about__big" data-words>Κίνηση το πρωί, εξερεύνηση τη μέρα, ένα τραπέζι με καλή παρέα το βράδυ.</p>
       <p data-reveal>Οι περισσότεροι που ταξιδεύουν μαζί μας έρχονται μόνοι τους και φεύγουν με μια παρέα. Φροντίζουμε για όλα τα πρακτικά, ώστε να μένει χώρος να απολαύσεις πραγματικά κάθε στιγμή.</p>
     </div>
   </section>
 
-  <section class="people" data-section-theme="sea" aria-labelledby="people-title">
-    <p class="eyebrow" data-reveal>Οι άνθρωποι</p>
-    <h2 class="section-title" id="people-title" data-split>Ποιοι θα είναι <em>μαζί σου.</em></h2>
-    <ul class="people__list">
-      <li class="person" data-reveal>
+  <section class="block" aria-labelledby="people-title">
+    <header class="section-head"><p class="eyebrow">Οι άνθρωποι</p><h2 class="h2" id="people-title" data-split>Ποιοι θα είναι <em>μαζί σου.</em></h2></header>
+    <ul class="people">
+      <li class="person">
         <div class="person__portrait" aria-hidden="true">{{logo "person__logo"}}</div>
-        <h3>Κωνσταντίνος</h3>
-        <p class="person__role">Ιδρυτής · Yoga & pilates instructor</p>
+        <h3 class="h3">Κωνσταντίνος</h3>
+        <p class="small person__role">Yoga & pilates instructor</p>
         <p>Οργανώνει κάθε ταξίδι από την πρώτη ιδέα μέχρι το τελευταίο πρωινό. Κείμενο και φωτογραφία σύντομα.</p>
       </li>
-      <li class="person" data-reveal>
+      <li class="person">
         <div class="person__portrait" aria-hidden="true">{{logo "person__logo"}}</div>
-        <h3>Δέσποινα</h3>
-        <p class="person__role">Yoga & pilates instructor</p>
+        <h3 class="h3">Δέσποινα</h3>
+        <p class="small person__role">Yoga & pilates instructor</p>
         <p>Οδήγησε το Full Moon SUP Yoga στη Φοινικούντα. Κείμενο και φωτογραφία σύντομα.</p>
       </li>
     </ul>
   </section>
 
-  <section class="values" data-section-theme="henna" aria-labelledby="values-title">
-    <p class="eyebrow" data-reveal>Πώς ταξιδεύουμε</p>
-    <h2 class="section-title" id="values-title" data-split>Τέσσερα πράγματα <em>που δεν αλλάζουν.</em></h2>
-    <ol class="values__list">
-      <li data-reveal><span>01</span><h3>Μικρές ομάδες</h3><p>Συνήθως έως 16 άτομα, ώστε να γνωριστούμε όλοι.</p></li>
-      <li data-reveal><span>02</span><h3>Ελληνική συνοδεία</h3><p>Από την αναχώρηση μέχρι την επιστροφή, πάντα κάποιος δίπλα σου.</p></li>
-      <li data-reveal><span>03</span><h3>Για κάθε επίπεδο</h3><p>Δεν χρειάζεται εμπειρία. Το σώμα σου ορίζει τον ρυθμό.</p></li>
-      <li data-reveal><span>04</span><h3>Solo, αλλά όχι μόνος</h3><p>Έρχεσαι μόνος ή μόνη σου, φεύγεις με μια παρέα.</p></li>
+  <section class="block" aria-labelledby="values-title">
+    <header class="section-head"><p class="eyebrow">Πώς ταξιδεύουμε</p><h2 class="h2" id="values-title" data-split>Τέσσερα πράγματα <em>που δεν αλλάζουν.</em></h2></header>
+    <ol class="numbered numbered--4">
+      <li><span class="small numbered__n">01</span><h3 class="h3">Μικρές ομάδες</h3><p>Συνήθως έως 16 άτομα, ώστε να γνωριστούμε όλοι.</p></li>
+      <li><span class="small numbered__n">02</span><h3 class="h3">Ελληνική συνοδεία</h3><p>Από την αναχώρηση μέχρι την επιστροφή, πάντα κάποιος δίπλα σου.</p></li>
+      <li><span class="small numbered__n">03</span><h3 class="h3">Για κάθε επίπεδο</h3><p>Δεν χρειάζεται εμπειρία. Το σώμα σου ορίζει τον ρυθμό.</p></li>
+      <li><span class="small numbered__n">04</span><h3 class="h3">Solo, αλλά όχι μόνος</h3><p>Έρχεσαι μόνος ή μόνη σου, φεύγεις με μια παρέα.</p></li>
     </ol>
   </section>
 
