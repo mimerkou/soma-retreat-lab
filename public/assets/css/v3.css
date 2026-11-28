@@ -152,39 +152,43 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .nav-link--icon { width: 44px; justify-content: center; }
 .nav-link--icon svg { width: 19px; height: 19px; display: block; }
 
-/* Editorial Arrow CTA · Soma signature component
-   Label + 40px outlined circle with an arrow-up-right. The whole link reacts:
-   the circle fills with Clay, the arrow turns white and nudges 2.5px ↗,
-   the label turns Clay. Sizes never change → no layout shift.
-   Tokens make it reusable on dark surfaces (.arrow-cta--on-dark). */
-.arrow-cta {
-  --cta-fg: var(--color-text);
-  --cta-fg-hover: var(--color-accent);
-  --cta-accent: var(--color-accent);
-  --cta-on-accent: #fff;
-  --cta-size: 40px;
-  --cta-dur: 300ms;
-  display: inline-flex; align-items: center; gap: 14px; min-height: 48px;
-  font: 500 .9375rem / 1.2 var(--font-body); letter-spacing: .01em; color: var(--cta-fg);
+/* Editorial text link · Soma signature component
+   Label + horizontal arrow, one 1px underline under the whole composition
+   (::before, always visible). On hover the arrow slides 6px right and an
+   underline extension (::after, scaleX 0 → 1) grows with it, so the line
+   "follows" the arrow; label, arrow and line turn Clay together. Only
+   transform / colour animate → no layout shift; reverses smoothly.
+   Variants via tokens: default (light) and .editorial-link--on-dark. */
+.editorial-link {
+  --el-fg: var(--color-text);
+  --el-accent: var(--color-accent);
+  --el-line: color-mix(in srgb, var(--el-fg) 38%, transparent);
+  --el-shift: 6px;
+  --el-dur: 320ms;
+  --el-ease: cubic-bezier(.22, 1, .36, 1);
+  position: relative; display: inline-flex; align-items: center; gap: 12px;
+  padding-block: 18px 8px; /* 8px text → underline; 18 + 18 + 8 = 44px touch target */
+  font: 500 .9375rem / 1.2 var(--font-body); letter-spacing: .01em; color: var(--el-fg);
   text-decoration: none; -webkit-tap-highlight-color: transparent;
-  transition: color var(--cta-dur) var(--ease-out);
+  transition: color var(--el-dur) var(--el-ease);
 }
-.arrow-cta__circle {
-  position: relative; flex: none; width: var(--cta-size); height: var(--cta-size); border-radius: 50%;
-  display: grid; place-items: center; overflow: hidden;
-  border: 1px solid var(--cta-accent); color: var(--cta-accent); background-color: transparent;
-  transition: background-color var(--cta-dur) var(--ease-out), color var(--cta-dur) var(--ease-out);
+.editorial-link::before, .editorial-link::after {
+  content: ""; position: absolute; bottom: 0; height: 1px; pointer-events: none;
+  transition: transform var(--el-dur) var(--el-ease), background-color var(--el-dur) var(--el-ease);
 }
-.arrow-cta__icon { width: 16px; height: 16px; display: block; transition: transform var(--cta-dur) var(--ease-out); }
-.arrow-cta:hover, .arrow-cta:focus-visible { color: var(--cta-fg-hover); }
-.arrow-cta:hover .arrow-cta__circle, .arrow-cta:focus-visible .arrow-cta__circle,
-.arrow-cta:active .arrow-cta__circle { background-color: var(--cta-accent); color: var(--cta-on-accent); }
-.arrow-cta:hover .arrow-cta__icon, .arrow-cta:focus-visible .arrow-cta__icon { transform: translate(2.5px, -2.5px); }
-.arrow-cta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; border-radius: 2px; }
-.arrow-cta--on-dark { --cta-fg: var(--color-on-immersive); --cta-fg-hover: var(--warm-sand); --cta-accent: var(--warm-sand); --cta-on-accent: var(--color-immersive); }
+.editorial-link::before { left: 0; right: 0; background: var(--el-line); }
+.editorial-link::after { left: 100%; width: var(--el-shift); background: var(--el-accent); transform: scaleX(0); transform-origin: left center; }
+.editorial-link__arrow { width: 20px; height: 12px; flex: none; display: block; transition: transform var(--el-dur) var(--el-ease); }
+.editorial-link:hover, .editorial-link:focus-visible { color: var(--el-accent); }
+.editorial-link:hover::before, .editorial-link:focus-visible::before { background: var(--el-accent); }
+.editorial-link:hover::after, .editorial-link:focus-visible::after { transform: scaleX(1); }
+.editorial-link:hover .editorial-link__arrow, .editorial-link:focus-visible .editorial-link__arrow { transform: translateX(var(--el-shift)); }
+.editorial-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; border-radius: 2px; }
+.editorial-link--on-dark { --el-fg: var(--color-on-immersive); --el-accent: var(--warm-sand); }
 @media (prefers-reduced-motion: reduce) {
-  .arrow-cta, .arrow-cta__circle { transition-duration: 1ms; }
-  .arrow-cta:hover .arrow-cta__icon, .arrow-cta:focus-visible .arrow-cta__icon { transform: none; }
+  .editorial-link { --el-shift: 0px; }
+  .editorial-link, .editorial-link::before, .editorial-link__arrow { transition-duration: 1ms; }
+  .editorial-link::after { display: none; }
 }
 
 /* ---------- 7. Header (compact, always sticky) -------------------------- */
