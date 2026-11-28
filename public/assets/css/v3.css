@@ -262,17 +262,18 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 }
 
 /* Cinematic frame: full-bleed box whose sides are clipped to the container.
-   "The Expanding Frame" animates --frame-inset to 0 while scrolling, so the
-   frame opens to the edges without any layout shift. */
+   "The Expanding Frame" animates --open 0 → 1 while scrolling, so the frame
+   opens to the edges without any layout shift. Overlays inside the frame use
+   the same --side value, so they travel with the clipped edges. */
 .hero-film { margin: var(--space-4) 0 0; }
 @media (min-width: 48em) { .hero-film { margin-top: var(--space-5); } }
 .hero-film__frame {
   --frame-inset: max(var(--margin), calc((100% - var(--container)) / 2 + var(--margin)));
-  position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden;
-  background: var(--hero-lqip, none) center / cover no-repeat var(--color-immersive);
   --open: 0;      /* 0 = container width, 1 = full bleed (set by hero.js on scroll) */
   --reveal: 0;    /* 0–1, top inset used by the entrance reveal */
   --side: calc(var(--frame-inset) * (1 - var(--open)));
+  position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; margin: 0;
+  background: var(--hero-lqip, none) center / cover no-repeat var(--color-immersive);
   clip-path: inset(calc(var(--reveal) * 100%) var(--side) 0 var(--side));
 }
 .hero-film__video, .hero-film__poster, .hero-film__poster img {
@@ -280,25 +281,53 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 }
 .hero-film__poster { z-index: 0; }
 .hero-film__video { z-index: 1; }
-.hero-film__caption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2) 0; }
-.hero-film__label { margin: 0; color: var(--color-text-muted); }
+
+/* Legibility on any frame: a soft, low bottom shade (no visible band) + text shadow */
+.hero-film__scrim {
+  position: absolute; inset: auto 0 0; z-index: 2; height: min(42%, 240px); pointer-events: none;
+  background: linear-gradient(to top, rgb(16 22 20 / .42), rgb(16 22 20 / .16) 45%, rgb(16 22 20 / 0));
+}
+.hero-film__overlay {
+  --pad: clamp(20px, 1.4vw, 24px);
+  position: absolute; z-index: 3; bottom: var(--pad);
+  left: calc(var(--side) + var(--pad)); right: calc(var(--side) + var(--pad));
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-2);
+  color: #fff; text-shadow: 0 1px 12px rgb(0 0 0 / .45);
+}
+.hero-film__label { margin: 0; justify-self: start; color: inherit; }
+
+.scroll-cue { justify-self: center; display: grid; place-items: center; width: 44px; height: 44px; color: inherit; }
+.scroll-cue__line { position: relative; width: 1px; height: 34px; overflow: hidden; background: rgb(255 255 255 / .35); box-shadow: 0 0 8px rgb(0 0 0 / .3); }
+.scroll-cue__line::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 45%; background: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue__line::after { animation: cue 2.2s var(--ease-in-out) infinite; }
+}
+@keyframes cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(230%); } }
+.scroll-cue:focus-visible, .film-toggle:focus-visible { outline-color: #fff; }
+
 .film-toggle {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 2px;
-  border: 0; background: none; color: var(--color-text); cursor: pointer;
+  justify-self: end; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 2px;
+  border: 0; background: none; color: inherit; cursor: pointer; text-shadow: inherit;
   font: 600 var(--fs-meta) / 1 var(--font-body); letter-spacing: var(--tracking-meta); text-transform: uppercase;
 }
-.film-toggle__icon { position: relative; width: 28px; height: 28px; border: 1px solid var(--color-line-strong); border-radius: 50%; display: grid; place-items: center; transition: border-color var(--dur-fast); }
-.film-toggle:hover .film-toggle__icon { border-color: var(--color-text); }
-.film-toggle__icon svg { width: 10px; height: 10px; fill: currentColor; }
+.film-toggle__icon { width: 30px; height: 30px; border: 1px solid rgb(255 255 255 / .7); border-radius: 50%; display: grid; place-items: center; transition: background-color var(--dur-fast), border-color var(--dur-fast); }
+.film-toggle:hover .film-toggle__icon { background: rgb(255 255 255 / .16); border-color: #fff; }
+.film-toggle__icon svg { width: 10px; height: 10px; fill: currentColor; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .4)); }
 .film-toggle .i-play { display: none; }
 .film-toggle[aria-pressed="false"] .i-pause { display: none; }
 .film-toggle[aria-pressed="false"] .i-play { display: block; }
-.no-js .film-toggle { display: none; }
+.no-js .film-toggle { visibility: hidden; }
+@media (max-width: 47.99em) { .film-toggle__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 @media (min-width: 48em) { .hero-film__frame { aspect-ratio: 3 / 2; } }
-@media (min-width: 64em) { .hero-film__frame { aspect-ratio: 2 / 1; } }
-@media (min-width: 80em) { .hero-film { margin-top: var(--space-6); } }
-@media (min-width: 64em) and (max-height: 820px) { .hero-film__frame { aspect-ratio: 21 / 9; } }
 
+/* Desktop: header + hero form one composition inside 100svh; the frame takes
+   all the remaining height (min 320px so very short screens still get a film). */
+@media (min-width: 64em) {
+  .hero-v3 { min-height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; padding-bottom: var(--space-3); }
+  .hero-film { flex: 1 1 auto; display: flex; min-height: 320px; }
+  .hero-film__frame { flex: 1 1 auto; aspect-ratio: auto; height: auto; }
+}
+@media (min-width: 80em) { .hero-film { margin-top: var(--space-5); } }
 /* Hide the animated parts only while JS prepares the entrance (fails open) */
 .js-anim-pending [data-hero] { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .js-anim-pending [data-hero] { opacity: 1; } }

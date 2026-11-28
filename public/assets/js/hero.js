@@ -51,7 +51,7 @@
   const lines = section.querySelectorAll('[data-hero="line"]');
   const aside = section.querySelector('[data-hero="aside"]');
   const media = frame.querySelectorAll('.hero-film__poster, .hero-film__video');
-  const caption = section.querySelector('.hero-film__caption');
+  const caption = section.querySelector('[data-film-overlay]');
 
   gsap.set([eyebrow, aside, ...lines], { opacity: 1 });
   document.documentElement.classList.remove('js-anim-pending');

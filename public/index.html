@@ -78,8 +78,8 @@
 
   <!-- Hero brand film. TEMPORARY: montage of generic placeholder photos (see tools/make-hero-film.cjs);
        replace with the real Soma brand film. In WordPress: hero video + poster fields in the Customizer. -->
-  <figure class="hero-film" data-hero-film>
-    <div class="hero-film__frame" data-frame style="--hero-lqip:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoYAA4APu1kqk2ppaQiMAgBMB2JaACdMoMYNc0AnBiJ3J4cVDrpxgAA/mWTIM2cvNwnErKWLS+vjX6ixhApDtVKa9LAHqJNl96njz2TT3Po2ogOTY6xGdGEs9T2JiokFqVTg4wbo9GWGqQgAAA=)">
+  <div class="hero-film" data-hero-film>
+    <figure class="hero-film__frame" data-frame style="--hero-lqip:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoYAA4APu1kqk2ppaQiMAgBMB2JaACdMoMYNc0AnBiJ3J4cVDrpxgAA/mWTIM2cvNwnErKWLS+vjX6ixhApDtVKa9LAHqJNl96njz2TT3Po2ogOTY6xGdGEs9T2JiokFqVTg4wbo9GWGqQgAAA=)">
       <picture class="hero-film__poster">
         <source type="image/avif" srcset="/assets/media/hero-film-poster-960.avif 960w, /assets/media/hero-film-poster-1920.avif 1920w" sizes="100vw">
         <img src="/assets/media/hero-film-poster-1920.webp" srcset="/assets/media/hero-film-poster-960.webp 960w, /assets/media/hero-film-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
@@ -89,19 +89,23 @@
         <source src="/assets/media/hero-film-1920.mp4" type="video/mp4" media="(min-width: 1100px)">
         <source src="/assets/media/hero-film-1280.mp4" type="video/mp4">
       </video>
-    </div>
-    <figcaption class="hero-film__caption container">
-      <p class="hero-film__label t-meta">The Soma Experience</p>
-      <button class="film-toggle" type="button" aria-pressed="true" data-film-toggle>
-        <span class="film-toggle__text" data-film-label>Παύση</span>
-        <span class="film-toggle__icon" aria-hidden="true">
-          <svg class="i-pause" viewBox="0 0 10 10"><rect x="1.5" y="1" width="2.2" height="8"/><rect x="6.3" y="1" width="2.2" height="8"/></svg>
-          <svg class="i-play" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>
-        </span>
-      </button>
-    </figcaption>
-  </figure>
+      <span class="hero-film__scrim" aria-hidden="true"></span>
+      <!-- Overlays sit inside the frame and follow its clipped edges (var(--side)) during the Expanding Frame -->
+      <div class="hero-film__overlay" data-film-overlay>
+        <figcaption class="hero-film__label t-meta">The Soma Experience</figcaption>
+        <a class="scroll-cue" href="#after-hero" aria-label="Κύλισε στο περιεχόμενο"><span class="scroll-cue__line" aria-hidden="true"></span></a>
+        <button class="film-toggle" type="button" aria-pressed="true" data-film-toggle>
+          <span class="film-toggle__text" data-film-label>Παύση</span>
+          <span class="film-toggle__icon" aria-hidden="true">
+            <svg class="i-pause" viewBox="0 0 10 10"><rect x="1.5" y="1" width="2.2" height="8"/><rect x="6.3" y="1" width="2.2" height="8"/></svg>
+            <svg class="i-play" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>
+          </span>
+        </button>
+      </div>
+    </figure>
+  </div>
 </section>
+<span id="after-hero" tabindex="-1"></span>
 
 
   <!-- Below: v2.0 sections, kept temporarily until their own v3 stage -->
