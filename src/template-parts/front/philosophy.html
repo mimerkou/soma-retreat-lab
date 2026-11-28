@@ -1,0 +1,46 @@
+<!-- template-parts/front/philosophy.php · v3 Stage 02 · More Than a Journey
+     Editorial collage on Natural Linen: title top-left, ambient water loop top-right,
+     large landscape photo bottom-left (7/12), body + CTA bottom-right; one Flow Line
+     ties the small frame to the text. Content: site.json → home.philosophy.
+     Ambient loop: real Soma footage (Lake Bled, Slovenia retreat), tools/make-ambient-loop.cjs.
+     Large photo: TEMPORARY generic asset (images-generic/Concept A-13.jpg). -->
+{{#with site.home.philosophy}}
+<section class="phil" aria-labelledby="phil-title" data-phil>
+  <div class="phil__grid">
+    <header class="phil__head">
+      <p class="phil__eyebrow t-meta" data-phil-fade>{{eyebrow}}</p>
+      <h2 class="phil__title" id="phil-title">
+        <span class="phil__line"><span class="phil__line-i" data-phil-line>{{title}}</span></span>
+        <span class="phil__line"><em class="phil__line-i" data-phil-line>{{titleEm}}</em></span>
+      </h2>
+    </header>
+
+    <div class="phil__side">
+      <figure class="phil__ambient" data-phil-ambient>
+        <div class="phil__ambient-inner" data-phil-ambient-inner>
+          {{ambient ambient "phil__video" ambientLabel}}
+        </div>
+        <button class="film-toggle film-toggle--compact" type="button" aria-pressed="false" aria-label="Αναπαραγωγή βίντεο" data-ambient-toggle>
+          <span class="film-toggle__icon" aria-hidden="true">
+            <svg class="i-pause" viewBox="0 0 10 10"><rect x="1.5" y="1" width="2.2" height="8"/><rect x="6.3" y="1" width="2.2" height="8"/></svg>
+            <svg class="i-play" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>
+          </span>
+        </button>
+      </figure>
+
+      <svg class="phil__flow" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path data-phil-flow pathLength="1" d="M128 0 C 130 34, 96 44, 62 58 C 30 71, 12 84, 6 100"/>
+      </svg>
+
+      <div class="phil__body" data-phil-body>
+        {{#each body}}<p>{{this}}</p>{{/each}}
+        {{#with cta}}{{> template-parts/global/travelling-line.html}}{{/with}}
+      </div>
+    </div>
+
+    <figure class="phil__photo" data-phil-photo>
+      <div class="phil__photo-inner" data-phil-photo-inner>{{img photo "(min-width: 64em) 56vw, (min-width: 48em) 62vw, 100vw" "phil__img"}}</div>
+    </figure>
+  </div>
+</section>
+{{/with}}

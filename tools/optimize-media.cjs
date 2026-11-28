@@ -50,6 +50,13 @@ const IMAGES = {
   'slovenia-forest':       ['images/1795813858277.publer.com.jpg', 'Δάσος και ποτάμι στη Σλοβενία'],
   'slovenia-meadow':       ['images/1795813870271.publer.com.jpg', 'Η ομάδα στο λιβάδι πριν την πρακτική'],
   'slovenia-crew':         ['images/1795814019220.publer.com.jpg', 'Selfie της ομάδας στη Σλοβενία'],
+  // v3 · Stage 02. TEMPORARY creative assets from /images-generic (unknown provenance,
+  // not Soma retreats): to be replaced by real Soma photography before launch.
+  'tenerife-teide-cover':  ['images-generic/Concept C-04.jpg', 'Το ηφαίστειο Teide πάνω από τα πευκοδάση της Τενερίφης, κάτω από δραματικό ουρανό', { widths: [640, 1024, 1600, 2048] }],
+  'phil-lake-jump':        ['images-generic/Concept A-13.jpg', 'Τρεις φίλοι πηδούν ταυτόχρονα στα νερά μιας λίμνης', { widths: [640, 1024, 1600] }],
+  'chapter-move':          ['images-generic/Concept A-02.jpg', 'Γυναίκα σε διάταση πάνω σε βράχια δίπλα στη θάλασσα, στο ηλιοβασίλεμα', { widths: [640, 1024, 1600, 2048] }],
+  'chapter-explore':       ['images-generic/Concept C-08.jpg', 'Δύο πεζοπόροι σε κορυφογραμμή ανάμεσα σε ψηλά βουνά, με τον ήλιο απέναντί τους', { widths: [640, 1024, 1600, 1800] }],
+  'chapter-share':         ['images-generic/Photography & Video Direction_03-The People.jpg', 'Φίλοι γελούν γύρω από ένα τραπέζι στο ζεστό φως του σούρουπου', { widths: [640, 1024, 1400], right: 4 }],
 };
 
 // slug: [source, start s, duration s, height]
@@ -72,17 +79,18 @@ async function doImage(slug, [src, alt, crop = {}]) {
   const m = await img.metadata();
   const top = Math.round(m.height * (crop.top || 0));
   const h = Math.round(m.height * (1 - (crop.top || 0) - (crop.bottom || 0)));
-  img = img.extract({ left: 0, top, width: m.width, height: h });
+  const left = crop.left || 0, width = m.width - left - (crop.right || 0); // px trims for edge artefacts
+  img = img.extract({ left, top, width, height: h });
   const buf = await img.toBuffer();
-  const widths = WIDTHS.filter(w => w < m.width);
-  if (m.width < WIDTHS[WIDTHS.length - 1]) widths.push(m.width);
+  const widths = crop.widths ? crop.widths.filter(w => w <= width) : WIDTHS.filter(w => w < m.width);
+  if (!crop.widths && m.width < WIDTHS[WIDTHS.length - 1]) widths.push(m.width);
   for (const w of widths) {
     await sharp(buf).resize({ width: w }).avif({ quality: 52, effort: 4 }).toFile(path.join(OUT, `${slug}-${w}.avif`));
     await sharp(buf).resize({ width: w }).webp({ quality: 74 }).toFile(path.join(OUT, `${slug}-${w}.webp`));
   }
   const lqip = await sharp(buf).resize({ width: 16 }).blur(1).webp({ quality: 40 }).toBuffer();
   if (tmp) fs.unlinkSync(tmp);
-  return { alt, width: m.width, height: h, widths, lqip: 'data:image/webp;base64,' + lqip.toString('base64') };
+  return { alt, width, height: h, widths, lqip: 'data:image/webp;base64,' + lqip.toString('base64') };
 }
 
 function doVideo(slug, [src, ss, dur, h]) {

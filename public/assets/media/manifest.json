@@ -311,6 +311,64 @@
         1440
       ],
       "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JQBdgBBeNarMkpjYAAP5z3Kcx20ayF7aIQf2KQ6mcH4qRadsQZwC6pOhEJpYRBFtEOsuFWZ1SPRdwAAA="
+    },
+    "tenerife-teide-cover": {
+      "alt": "Το ηφαίστειο Teide πάνω από τα πευκοδάση της Τενερίφης, κάτω από δραματικό ουρανό",
+      "width": 2048,
+      "height": 1151,
+      "widths": [
+        640,
+        1024,
+        1600,
+        2048
+      ],
+      "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkAA4BaJQBOgCL23nVIAP7Bo7hXO/Ke6W8imON3Uab02kOjiNBVWnMug4awUAA="
+    },
+    "phil-lake-jump": {
+      "alt": "Τρεις φίλοι πηδούν ταυτόχρονα στα νερά μιας λίμνης",
+      "width": 1738,
+      "height": 1152,
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "lqip": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAsAA4BaJQBOgCHclTGUAAD+7X0amM30A75axS78RMBdXucSYDI0mENgAAAA"
+    },
+    "chapter-move": {
+      "alt": "Γυναίκα σε διάταση πάνω σε βράχια δίπλα στη θάλασσα, στο ηλιοβασίλεμα",
+      "width": 2048,
+      "height": 1365,
+      "widths": [
+        640,
+        1024,
+        1600,
+        2048
+      ],
+      "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAsAA4BaJbACdAEPEITxfBAAAP7XNVa04X9cN6/YdGjKti9uhW2c852co/Fo5WntYH1Es38RIAAA"
+    },
+    "chapter-explore": {
+      "alt": "Δύο πεζοπόροι σε κορυφογραμμή ανάμεσα σε ψηλά βουνά, με τον ήλιο απέναντί τους",
+      "width": 1800,
+      "height": 1200,
+      "widths": [
+        640,
+        1024,
+        1600,
+        1800
+      ],
+      "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAsAA4BaJbACdH8IwABZHqvfUAD2C5NMj7DJLFrWbj7Qu9cYjSxpFMaXJ2rX9s0Xvq1j05Pqlu2h1WI+j8zNmNEDaAAA"
+    },
+    "chapter-share": {
+      "alt": "Φίλοι γελούν γύρω από ένα τραπέζι στο ζεστό φως του σούρουπου",
+      "width": 1406,
+      "height": 940,
+      "widths": [
+        640,
+        1024,
+        1400
+      ],
+      "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAsAA4BaJbACdAC1Asiq3gAA/r5/lnMBztV7rnRr7YlcFcw7LLHEs+O8IC/qiS3Bq8XJRQ4OBOdCxCAAAA=="
     }
   },
   "videos": {
@@ -323,6 +381,13 @@
       "src": "vintgar-water.mp4",
       "poster": "vintgar-water-poster.webp",
       "kb": 1072
+    },
+    "ambient-water": {
+      "src": "ambient-water.mp4",
+      "poster": "ambient-water-poster.webp",
+      "width": 576,
+      "height": 720,
+      "kb": 537
     }
   }
 }

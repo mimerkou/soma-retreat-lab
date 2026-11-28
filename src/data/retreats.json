@@ -4,6 +4,16 @@
     {
       "slug": "tenerife-2026",
       "status": "upcoming",
+      "published": true,
+      "cover": {
+        "_comment": "Destination Takeover στην αρχική. Η φωτογραφία είναι ΠΡΟΣΩΡΙΝΗ (images-generic/Concept C-04.jpg).",
+        "image": "tenerife-teide-cover",
+        "focus": "50% 46%",
+        "focusMobile": "68% 50%",
+        "region": "Ισπανία · Κανάριες Νήσοι",
+        "subtitle": "Ένα καλοκαίρι μέσα στον χειμώνα.",
+        "text": "Έξι ημέρες μακριά από τα συνηθισμένα, σε ένα νησί γεμάτο αντιθέσεις."
+      },
       "chapter": "04",
       "title": "Τενερίφη",
       "kicker": "Κανάρια Νησιά · Ισπανία",

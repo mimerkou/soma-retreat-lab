@@ -1,0 +1,41 @@
+<!-- template-parts/front/destination.php · v3 Stage 02 · Destination Takeover
+     The next published retreat as a panoramic campaign cover. Data: retreats.json
+     (published + cover + start). Every not-yet-started retreat is rendered (soonest
+     first, all but the first `hidden`); the inline script right after the section
+     re-checks the dates against the visitor's clock before first paint, so an old
+     build never advertises a retreat that has already begun. No upcoming retreat →
+     the section is removed entirely (no empty space, no ScrollTrigger). -->
+{{#if nextCovers}}
+<section class="dest" aria-label="Η επόμενη απόδραση" data-dest>
+  {{#each nextCovers}}
+  <article class="dest__item" aria-labelledby="dest-title-{{slug}}" data-dest-item data-starts="{{startsAt}}"{{#unless @first}} hidden{{/unless}}>
+    <div class="dest__media" data-dest-media style="--focus:{{cover.focus}};--focus-m:{{cover.focusMobile}}">
+      {{img cover.image "(min-width: 64em) calc(100vw - 64px), 100vw" "dest__img"}}
+    </div>
+    <span class="dest__shade" aria-hidden="true"></span>
+    <div class="dest__content">
+      <div class="dest__top" data-dest-fade>
+        <p class="dest__eyebrow t-meta">{{site.home.destination.eyebrow}}</p>
+        <p class="dest__meta t-meta"><span>{{cover.region}}</span> <span>{{dates}}</span></p>
+      </div>
+      <h2 class="dest__title" id="dest-title-{{slug}}"><span class="dest__mask"><span class="dest__title-i" data-dest-title>{{title}}</span></span></h2>
+      <div class="dest__aside" data-dest-fade>
+        <p class="dest__subtitle">{{cover.subtitle}}</p>
+        <p class="dest__text">{{cover.text}}</p>
+        {{#with site.home.destination.cta}}{{> template-parts/global/travelling-line.html}}{{/with}}
+      </div>
+    </div>
+  </article>
+  {{/each}}
+</section>
+<script>
+  (function (s) {
+    var now = Date.now(), shown = null;
+    s.querySelectorAll('[data-dest-item]').forEach(function (el) {
+      var ok = !shown && Date.parse(el.getAttribute('data-starts')) > now;
+      el.hidden = !ok; if (ok) shown = el;
+    });
+    if (!shown) s.remove();
+  })(document.currentScript.previousElementSibling);
+</script>
+{{/if}}

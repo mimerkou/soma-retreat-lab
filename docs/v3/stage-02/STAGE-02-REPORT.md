@@ -1,0 +1,171 @@
+# Soma Retreat Lab v3.0 · Stage 02
+## Destination, Philosophy & Cinematic Chapters
+
+*28 Νοεμβρίου 2026 · branch `main` · review: https://soma-retreat-lab.netlify.app/*
+
+---
+
+## 0. Πώς δουλέψαμε
+- Ενεργοποιήθηκε το skill «Advanced Web Design & Development» και διαβάστηκαν όλα τα modules: SKILL, 01-discovery, 02-creative-direction, 03-ui-ux, 04-frontend, 05-qa, anti-generic, platforms/custom.
+- Ροή: Creative Director → Art Director → UI/UX → Motion → Frontend → QA.
+- Κατάταξη: **M / CREATE μέσα σε εγκεκριμένο σύστημα**. Το header, το hero, η παλέτα, οι γραμματοσειρές, το logo και το Travelling Line CTA δεν άλλαξαν.
+
+---
+
+## 1. Ρυθμός σελίδας (τρεις διαφορετικές τυπολογίες)
+
+| # | Ενότητα | Τυπολογία | Ένταση |
+| --- | --- | --- | --- |
+| 1 | Hero (Stage 01) | Asymmetric split, video first | Υψηλή |
+| 2 | **Destination Takeover** | Full-bleed panoramic cover, τυπογραφία μέσα στη φωτογραφία | Υψηλή, στατική |
+| 3 | **More Than a Journey** | Editorial collage πάνω σε Natural Linen | Ήρεμη, ανθρώπινη |
+| 4 | **Living Canvas** | Immersive cinematic chapters, pin + μία timeline | Κορύφωση |
+
+- Κανένα split κειμένου/εικόνας δεν επαναλαμβάνεται.
+- Εναλλαγή: ένταση (hero) → εξώφυλλο → ανάσα (collage) → κορύφωση (canvas).
+- Συνοχή από κοινά στοιχεία: GFS Didot/Manrope, παλέτα, grid, το ίδιο perimeter (`--edge`) σε hero/cover/canvas, το ίδιο CTA, η ίδια motion language (masked τίτλοι, αργό βάθος εικόνας, expo/power2 easing).
+- **Μετάβαση hero → Τενερίφη:** μια λεπτή λωρίδα Linen ίση με το perimeter του hero (16–32px). Το cover έχει ύψος 72% του διαθέσιμου viewport και πλαίσιο, ώστε να διαβάζεται ως «επόμενο καρέ» και όχι ως δεύτερο fullscreen intro. Δεν προστέθηκε κανένα animation μόνο για τη μετάβαση.
+
+---
+
+## 2. Destination Takeover
+- **Σύνθεση:** eyebrow πάνω αριστερά, χώρα/νησιά και ημερομηνίες πάνω δεξιά, «Τενερίφη» χαμηλά αριστερά (στις σκιερές πλαγιές), subtitle, κείμενο και CTA χαμηλά δεξιά. Το Teide και ο ήλιος μένουν ελεύθερα.
+- **Σκίαση:** μόνο τοπική (λεπτή ζώνη πάνω, δύο radial washes κάτω αριστερά/δεξιά). Η φωτογραφία δεν σκοτεινιάζει συνολικά.
+- **Ύψος:** 72% του `100svh − header` στο desktop (500–820px), 84% στο mobile (520–720px).
+- **Motion:** zoom-out 1.08 → 1.0 με scrub, internal parallax ±4%, masked reveal του τίτλου, τα υπόλοιπα λεκτικά ως ενιαίο block. Χωρίς pin.
+- **Mobile:** κάθετη σύνθεση, άλλο crop (`focusMobile`) ώστε να φαίνεται το Teide.
+
+### Δυναμική λειτουργία
+- Πηγή: `src/data/retreats.json`. Ένα retreat εμφανίζεται όταν έχει `published: true`, `cover` και `start` στο μέλλον.
+- Το `start` είναι ISO με ζώνη ώρας (`2026-12-10T08:00:00+02:00`), άρα η σύγκριση γίνεται σε πραγματικό χρόνο, ανεξάρτητα από τη ζώνη ώρας του επισκέπτη.
+- Το build αποδίδει **όλα** τα retreats που δεν έχουν ξεκινήσει, με σειρά ημερομηνίας. Ένα μικρό inline script αμέσως μετά την ενότητα ελέγχει την ώρα του επισκέπτη **πριν από το πρώτο paint**:
+  - δείχνει το πλησιέστερο retreat που δεν έχει ξεκινήσει,
+  - αν δεν υπάρχει κανένα, **αφαιρεί την ενότητα από το DOM**: δεν μένει κενό, δεν δημιουργείται ScrollTrigger και η φιλοσοφία ακολουθεί αμέσως το hero.
+- Έτσι ένα παλιό Netlify build δεν προβάλλει ποτέ retreat που έχει ήδη ξεκινήσει.
+- Δεν υπάρχει countdown, τιμή, διαθέσιμες θέσεις ή claims κρατήσεων. Το CTA οδηγεί στη single σελίδα (`/retreats/tenerife-2026/`).
+- **Έλεγχος:** με ρολόι browser ρυθμισμένο στις 11/12/2026 η ενότητα αφαιρείται και η σελίδα συνεχίζει κανονικά (βλ. QA).
+
+---
+
+## 3. More Than a Journey
+- **Σύνθεση (12 στήλες):** eyebrow + H2 πάνω αριστερά (στ. 1–6), ambient frame 4:5 πάνω δεξιά, μεγάλη landscape φωτογραφία κάτω αριστερά (στ. 1–7), κείμενο + CTA κάτω δεξιά. Το frame, η Flow Line και το κείμενο σχηματίζουν μία κάθετη κίνηση στις στήλες 9–12.
+- **Διαφορετικές αναλογίες και ύψη:** 4:5 πάνω δεξιά, 3:2 πιο χαμηλά αριστερά.
+- **Flow Line:** μία λεπτή οργανική καμπύλη σε Clay (1.25px), από τη γωνία του frame ως την αρχή του κειμένου. Ζωγραφίζεται με το scroll. Δεν διασχίζει τη σελίδα και δεν καλύπτει περιεχόμενο. Υπάρχει μόνο στο desktop.
+- **Ambient video:** 6 δευτερόλεπτα, seamless loop (το τελευταίο δευτερόλεπτο κάνει cross-fade στο πρώτο), 576×720, 537 KB, muted, playsinline, poster, `preload="none"`. Παίζει μόνο όταν είναι ορατό, έχει διακριτικό pause/play μέσα στο frame και σέβεται τη χειροκίνητη παύση και το reduced motion.
+- **Motion:** parallax σε δύο επίπεδα (frames και εικόνες μέσα τους, με διαφορετικές ταχύτητες), masked reveal των δύο γραμμών του τίτλου, σχεδίαση της Flow Line. Χωρίς pin.
+- **Mobile:** η φωτογραφία ανοίγει ως το άκρο της οθόνης και το ambient frame την επικαλύπτει κάτω δεξιά με passe-partout Linen.
+
+---
+
+## 4. Living Canvas · Cinematic Chapters
+- **Canvas:** καλύπτει όλο το viewport κάτω από το sticky header, με το ίδιο perimeter. Eyebrow, δείκτης `01 / 03` και τρία segments βρίσκονται μέσα στο canvas.
+- **Τρεις σκηνές, τρεις διαφορετικές συνθέσεις:**
+  - **01 Κινήσου:** χαμηλά αριστερά, πάνω στον σκοτεινό βράχο.
+  - **02 Ανακάλυψε:** κεντρικά και μεγαλύτερος τίτλος, κάτω από τους πεζοπόρους της κορυφογραμμής. Το crop ανέβηκε ώστε ο τίτλος να μην τους καλύπτει.
+  - **03 Μοιράσου:** χαμηλά δεξιά, σε italic serif, κάτω από τα πρόσωπα.
+- **Μία scrubbed timeline:**
+  - **01 → 02:** ο τίτλος φεύγει μέσα στη μάσκα του. Η σκηνή 2 ανοίγει σαν widescreen διάφραγμα από τη γραμμή του ορίζοντα (`clip-path inset 50% → 0`), με βάθος (scale 1.28 → 1). Η σκηνή 1 υποχωρεί.
+  - **02 → 03:** η ζεστή σκηνή ανεβαίνει από κάτω σαν αυλαία, με parallax.
+  - Στο τέλος υπάρχει μικρή ανάπαυση και μετά η σελίδα συνεχίζει κανονικά.
+- **Pin:** μόνο σε desktop (≥1024px), 1.3 επιπλέον viewport heights, ξεκινά κάτω από το header (που δεν καλύπτεται ποτέ). Λειτουργεί και προς τις δύο κατευθύνσεις.
+- **Πλοήγηση:** τα segments είναι πραγματικά links (`#chapter-…`). Με JS κάνουν scroll στο σημείο της timeline όπου ολοκληρώνεται κάθε κεφάλαιο και δείχνουν `aria-current="step"`. Χωρίς JS λειτουργούν ως απλά anchors.
+- **Video:** στις σκηνές δεν μπήκε video. Τα διαθέσιμα αυθεντικά βίντεο είναι κάθετα 9:16, 720p και με κείμενα Instagram, άρα ακατάλληλα για οριζόντιο canvas. Οι φωτογραφίες εξυπηρετούν καλύτερα την art direction. Η υποδομή (poster, play μόνο του ενεργού) υπάρχει ήδη στο ambient loop και μπορεί να εφαρμοστεί όταν έρθει πραγματικό footage.
+- **Mobile/tablet:** ξεχωριστή κάθετη ροή, χωρίς pin. Κάθε κεφάλαιο είναι compact media (4:5 στο mobile, 16:10 στο tablet) με τον τίτλο πάνω στη φωτογραφία και το supporting text σε μικρή ζώνη από κάτω. Η ασυμμετρία μεταφράζεται σε στοίχιση αριστερά, κέντρο, δεξιά.
+- **Reduced motion / χωρίς JS:** η ίδια κάθετη ροή, με όλα τα λεκτικά ορατά.
+
+---
+
+## 5. Τεχνική αρχιτεκτονική
+| Αρχείο | Ρόλος | WordPress |
+| --- | --- | --- |
+| `src/template-parts/front/destination.html` | Destination Takeover + date check | `template-parts/front/destination.php` (WP_Query στο CPT retreat, meta `start`, `cover`) |
+| `src/template-parts/front/philosophy.html` | Editorial collage | `template-parts/front/philosophy.php` (meta boxes σελίδας αρχικής) |
+| `src/template-parts/front/experience.html` | Living Canvas | `template-parts/front/experience.php` (repeater-like native meta, 3 κεφάλαια) |
+| `src/template-parts/global/travelling-line.html` | Travelling Line με δεδομένα (label, url, variant) | `template-parts/global/travelling-line.php` |
+| `public/assets/js/front-sections.js` | Motion, ambient video, pin | enqueue μόνο στην αρχική |
+| `public/assets/css/v3.css` §10–12 | Styles | ίδιο αρχείο |
+| `tools/make-ambient-loop.cjs` | Δημιουργία seamless loop | — |
+
+- Μόνο οι υπάρχουσες βιβλιοθήκες (GSAP 3.12.5 + ScrollTrigger). Καμία νέα dependency, κανένα πληρωμένο plugin.
+- Όλα τα ScrollTriggers δημιουργούνται μέσα σε `gsap.matchMedia()`. Σε αλλαγή breakpoint ή ρύθμισης reduced motion γίνεται revert (pin, inline styles, κλάση `.is-pinned`, listeners).
+- Καταργήθηκαν από την αρχική οι v2 ενότητες **manifesto**, **next-retreat** και **activities**, που αντικαθίστανται από τις νέες. Τα αρχεία τους μένουν για τις άλλες σελίδες/ιστορικό. Οι ενότητες journal, gallery και invite μένουν ως έχουν για επόμενο stage.
+
+---
+
+## 6. Προσωρινά media assets
+
+| Slug | Πηγή | Χρήση | Κατάσταση |
+| --- | --- | --- | --- |
+| `tenerife-teide-cover` | `images-generic/Concept C-04.jpg` (Teide, Τενερίφη) | Destination Takeover | **Generic, προέλευση άγνωστη.** Αντικατάσταση από πραγματική φωτογραφία Τενερίφης |
+| `phil-lake-jump` | `images-generic/Concept A-13.jpg` | Μεγάλη φωτογραφία collage | **Generic.** Δεν παρουσιάζεται ως συμμετέχοντες του Soma |
+| `ambient-water` | `videos/1795813269786.publer.com.mp4` (λίμνη Bled, Instagram Soma) | Ambient loop | **Αυθεντικό Soma** (retreat Σλοβενίας). Κρατήθηκε μόνο το κάτω μέρος, χωρίς τη λεζάντα Instagram |
+| `chapter-move` | `images-generic/Concept A-02.jpg` | Κεφάλαιο 01 | **Generic.** Αντικατάσταση από πραγματικό yoga/pilates/surf υλικό |
+| `chapter-explore` | `images-generic/Concept C-08.jpg` | Κεφάλαιο 02 | **Generic** |
+| `chapter-share` | `images-generic/Photography & Video Direction_03-The People.jpg` | Κεφάλαιο 03 | **Generic.** Trim 4px δεξιά λόγω φωτεινής γραμμής στην άκρη του αρχείου |
+
+- Καμία φωτογραφία δεν επαναλαμβάνεται σε άλλη ενότητα της αρχικής. Οι 8 φωτογραφίες του hero film εξαιρέθηκαν.
+- Τα originals δεν άλλαξαν. Τα web αντίγραφα (AVIF + WebP, 640–2048px, LQIP) παράγονται με `node tools/optimize-media.cjs` και `node tools/make-ambient-loop.cjs`.
+- Πριν από δημόσια κυκλοφορία χρειάζεται επιβεβαίωση άδειας για κάθε generic εικόνα, ή αντικατάσταση.
+
+---
+
+## 7. QA
+**Επίπεδο επαλήθευσης:** Browser tested σε Chrome (Chromium, headless, Playwright-core) τοπικά, και στο live URL μετά το deploy.
+
+### Viewports
+Όλα ελέγχθηκαν σε πραγματικό rendering: 1920×1080, 1440×900, 1366×768, 1366×650, 1280×720, 1024×768, 768×1024, 390×844, 360×640.
+- **Horizontal overflow:** κανένα, σε κανένα viewport (scrollWidth = clientWidth).
+- **Pin:** ενεργό σε 1920 / 1440 / 1366 / 1280 / 1024 (1.3 viewport heights). Σε 768 / 390 / 360 υπάρχει κάθετη ροή, χωρίς pin.
+- **Pin spacers:** μόνο η απαιτούμενη απόσταση των pins. Δεν μένει κενό μετά το τέλος του canvas και η σελίδα συνεχίζει αμέσως.
+- **Console:** κανένα error και κανένα σπασμένο asset από τις νέες ενότητες. Παραμένουν δύο προϋπάρχουσες προειδοποιήσεις: GSAP «target .hero__copy not found» από το legacy `main.js` και ένα preload notice του hero poster από το Stage 01. Δεν προέρχονται από το Stage 02.
+
+### Interaction
+| Έλεγχος | Αποτέλεσμα |
+| --- | --- |
+| Sticky header | Δεν καλύπτεται ποτέ: τα pins ξεκινούν κάτω από αυτό |
+| Αντίστροφη κύλιση | Όλες οι μεταβάσεις είναι scrubbed και αντιστρέφονται ομαλά (βλ. recording) |
+| Chapter segments | Το click στο 03 φέρνει την timeline στο κεφάλαιο 3. Ο δείκτης γίνεται «03» και το `aria-current="step"` πηγαίνει στο τρίτο |
+| Ambient video | Παίζει μόνο όταν είναι ορατό. Η παύση από τον χρήστη διατηρείται όταν επιστρέφει στην ενότητα. Εκτός οθόνης κάνει pause |
+| Breakpoint change | Desktop → 390px: `.is-pinned` αφαιρείται, 0 pin-spacers του canvas, χωρίς inline styles. Επιστροφή σε desktop: το pin επανέρχεται |
+| Keyboard | Σειρά Tab: CTA Τενερίφης → pause/play → «Γνώρισε το Soma» → Κεφάλαιο 01 / 02 / 03. Όλα με ορατό focus |
+| Reduced motion | Καμία κίνηση, κανένα pin, χωρίς autoplay. Όλα τα λεκτικά είναι ορατά (screenshots `reduced-motion-*`) |
+| Χωρίς JavaScript | Όλο το περιεχόμενο είναι ορατό στην κάθετη ροή |
+| Ημερομηνίες | Ρολόι 10/12/2026 05:59 UTC: η Τενερίφη εμφανίζεται. Ρολόι 10/12/2026 07:00 UTC: η ενότητα αφαιρείται, η φιλοσοφία ακολουθεί αμέσως το hero και δεν υπάρχει κανένα ScrollTrigger στην ενότητα |
+
+### Creative QA (αξιολόγηση Creative Director)
+- **Διαφορετικές τυπολογίες:** split → εξώφυλλο → collage → canvas. Κανένα επαναλαμβανόμενο split.
+- **Framing:** κανένας τίτλος πάνω σε πρόσωπα ή στο Teide.
+- **Διορθώσεις μετά τον έλεγχο:**
+  - Ο τίτλος του κεφ. 02 κάλυπτε τα πόδια των πεζοπόρων: ανέβηκε το crop και μίκρυνε ο τίτλος.
+  - Στο 1366×650 τα χέρια της γυναίκας του κεφ. 01 κόβονταν: άλλαξε το object-position.
+  - Στο mobile το Teide δεν φαινόταν: προστέθηκε ξεχωριστό crop.
+  - Το ambient frame στο mobile ήταν σχεδόν ίσο με τη φωτογραφία: μίκρυνε στο 62%, ώστε να υπάρχει ιεραρχία.
+  - Στις μεταβάσεις κεφαλαίων έμεναν ορατά υπολείμματα από τα κάτω σκέλη των γραμμάτων: οι μάσκες άλλαξαν και το πρόβλημα λύθηκε.
+  - Φωτεινή γραμμή στην άκρη του αρχείου της σκηνής 03: έγινε trim.
+- **Αναγνωσιμότητα πάνω στις εικόνες:** ελέγχθηκε οπτικά σε κάθε viewport, με τοπική σκίαση και ελαφρύ text-shadow. Δεν μετρήθηκε contrast pixel προς pixel πάνω στις φωτογραφίες.
+- **Contrast σε σταθερές επιφάνειες** (υπολογισμένο από hex): Deep Earth/Linen 12.9:1, Wild Sage/Linen 5.5:1, Clay/Linen 4.8:1.
+
+### Performance
+- **Αρχική φόρτωση:**
+  - Όλες οι νέες εικόνες είναι `loading="lazy"` με AVIF/WebP srcset και explicit διαστάσεις.
+  - Το ambient video έχει `preload="none"` (537 KB) και φορτώνει μόνο όταν γίνει ορατό.
+  - Δεν προστέθηκε κανένα preload στο hero.
+- **Νέο JS:** `front-sections.js` ~10 KB (μη minified), `defer`. Νέο CSS: ~13 KB.
+- **Layout shift:** δεν παρατηρήθηκε. Τα media έχουν σταθερές διαστάσεις (aspect-ratio ή ύψος) και τα animations χρησιμοποιούν μόνο transforms, opacity και clip-path.
+- **Lighthouse / Core Web Vitals:** δεν μετρήθηκαν. Προτείνεται PageSpeed Insights στο live URL.
+
+### Δεν ελέγχθηκαν
+- Safari/WebKit και Firefox, ιδιαίτερα clip-path με scrub και Greek uppercase.
+- Πραγματικές συσκευές iOS/Android (touch scroll, safe areas).
+- Screen reader (NVDA/VoiceOver).
+
+---
+
+## 8. Παραδοτέα
+- Screenshots: `docs/v3/stage-02/screenshots/`. Περιλαμβάνουν full-page 1440 και 390, κάθε ενότητα σε desktop και mobile, τις τρεις καταστάσεις και τις δύο μεταβάσεις των chapters, και όλα τα viewports.
+- Screen recording: `docs/v3/stage-02/stage-02-motion-1440.mp4` (51″). Περιλαμβάνει κύλιση από το hero ως το τέλος των chapters και επιστροφή προς τα πάνω.
+- Static σύνθεση χωρίς animations: `screenshots/full-page-1440-static.jpg` και `full-page-390-static.jpg` (reduced motion).
+- Deployment: βλ. ενότητα 9.
+
+## 9. Deployment
+DEPLOY_RESULTS

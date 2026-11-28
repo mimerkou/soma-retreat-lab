@@ -110,42 +110,182 @@
 </section>
 <span id="after-hero" tabindex="-1"></span>
 
+  <!-- template-parts/front/destination.php · v3 Stage 02 · Destination Takeover
+     The next published retreat as a panoramic campaign cover. Data: retreats.json
+     (published + cover + start). Every not-yet-started retreat is rendered (soonest
+     first, all but the first `hidden`); the inline script right after the section
+     re-checks the dates against the visitor's clock before first paint, so an old
+     build never advertises a retreat that has already begun. No upcoming retreat →
+     the section is removed entirely (no empty space, no ScrollTrigger). -->
 
-  <!-- Below: v2.0 sections, kept temporarily until their own v3 stage -->
-  <section class="manifesto" aria-labelledby="manifesto-title">
-  <p class="eyebrow" data-reveal>Soma σημαίνει σώμα</p>
-  <h2 class="h2 manifesto__text" id="manifesto-title" data-words>Ταξιδεύουμε σε μικρές ομάδες, σε τόπους που αξίζει να ζήσεις. Κινούμε το σώμα κάθε πρωί, αφήνουμε το μυαλό να ησυχάσει και γυρίζουμε πίσω <em>πιο γεμάτοι απ’ ό,τι φύγαμε.</em></h2>
-  <dl class="facts">
-    <div><dt>Retreats ως τώρα</dt><dd class="h2"><span data-count="4">4</span></dd></div>
-    <div><dt>Χώρες</dt><dd class="h2"><span data-count="4">4</span></dd></div>
-    <div><dt>Άτομα ανά ομάδα</dt><dd class="h2">έως <span data-count="16">16</span></dd></div>
-    <div><dt>Ελληνική συνοδεία</dt><dd class="h2">Πάντα</dd></div>
-  </dl>
-</section>
-
+<section class="dest" aria-label="Η επόμενη απόδραση" data-dest>
   
-<section class="next" aria-labelledby="next-title">
-  <div class="next__media" data-mask><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAwCdASoQABMAPu1mqk4ppaOiMAgBMB2JZQC7AALws2EnQAD+VWUrv/WULtnKmnZAgLjBQUK8I8OVUNSRnxn7tagPZKOGG8btcJ1ludL1pcAA);aspect-ratio:720/845"><source type="image/avif" srcset="/assets/media/tenerife-gigantes-480.avif 480w, /assets/media/tenerife-gigantes-720.avif 720w" sizes="(min-width: 900px) 42vw, 92vw"><source type="image/webp" srcset="/assets/media/tenerife-gigantes-480.webp 480w, /assets/media/tenerife-gigantes-720.webp 720w" sizes="(min-width: 900px) 42vw, 92vw"><img src="/assets/media/tenerife-gigantes-720.webp" alt="Οι βράχοι Los Gigantes πάνω από τον Ατλαντικό στην Τενερίφη" width="720" height="845" loading="lazy" decoding="async" data-full="/assets/media/tenerife-gigantes-720.webp"></picture></div>
-  <div class="next__copy">
-    <p class="eyebrow" data-reveal>Επόμενο ταξίδι · Κεφάλαιο 04</p>
-    <h2 class="h1 next__title" id="next-title" data-split><em>Τενερίφη</em></h2>
-    <p class="h3 next__when" data-reveal>10–15 Δεκεμβρίου 2026</p>
-    <p class="next__lead" data-reveal>Ένα νησί γεμάτο αντιθέσεις, από το ηφαιστειακό τοπίο του Teide μέχρι τα κρυστάλλινα νερά του Ατλαντικού. Καλοκαιρινή διάθεση, μέσα στον χειμώνα.</p>
-    <div class="countdown" data-countdown="2026-12-10T08:00:00+02:00" aria-label="Αντίστροφη μέτρηση μέχρι την αναχώρηση">
-  <div><span class="h2" data-cd="d">00</span><small>ημέρες</small></div>
-  <div><span class="h2" data-cd="h">00</span><small>ώρες</small></div>
-  <div><span class="h2" data-cd="m">00</span><small>λεπτά</small></div>
-  <div><span class="h2" data-cd="s">00</span><small>δευτ.</small></div>
-</div>
-
-    <div class="next__actions" data-reveal>
-      <a class="btn" href="/retreats/tenerife-2026/">Δες το πρόγραμμα</a>
-      <span class="small next__seats">Περιορισμένες θέσεις</span>
+  <article class="dest__item" aria-labelledby="dest-title-tenerife-2026" data-dest-item data-starts="2026-12-10T06:00:00.000Z">
+    <div class="dest__media" data-dest-media style="--focus:50% 46%;--focus-m:68% 50%">
+      <picture class="media dest__img" style="--lqip:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkAA4BaJQBOgCL23nVIAP7Bo7hXO/Ke6W8imON3Uab02kOjiNBVWnMug4awUAA=);aspect-ratio:2048/1151"><source type="image/avif" srcset="/assets/media/tenerife-teide-cover-640.avif 640w, /assets/media/tenerife-teide-cover-1024.avif 1024w, /assets/media/tenerife-teide-cover-1600.avif 1600w, /assets/media/tenerife-teide-cover-2048.avif 2048w" sizes="(min-width: 64em) calc(100vw - 64px), 100vw"><source type="image/webp" srcset="/assets/media/tenerife-teide-cover-640.webp 640w, /assets/media/tenerife-teide-cover-1024.webp 1024w, /assets/media/tenerife-teide-cover-1600.webp 1600w, /assets/media/tenerife-teide-cover-2048.webp 2048w" sizes="(min-width: 64em) calc(100vw - 64px), 100vw"><img src="/assets/media/tenerife-teide-cover-1024.webp" alt="Το ηφαίστειο Teide πάνω από τα πευκοδάση της Τενερίφης, κάτω από δραματικό ουρανό" width="2048" height="1151" loading="lazy" decoding="async" data-full="/assets/media/tenerife-teide-cover-2048.webp"></picture>
     </div>
+    <span class="dest__shade" aria-hidden="true"></span>
+    <div class="dest__content">
+      <div class="dest__top" data-dest-fade>
+        <p class="dest__eyebrow t-meta">Η ΕΠΟΜΕΝΗ ΑΠΟΔΡΑΣΗ</p>
+        <p class="dest__meta t-meta"><span>Ισπανία · Κανάριες Νήσοι</span> <span>10–15 Δεκεμβρίου 2026</span></p>
+      </div>
+      <h2 class="dest__title" id="dest-title-tenerife-2026"><span class="dest__mask"><span class="dest__title-i" data-dest-title>Τενερίφη</span></span></h2>
+      <div class="dest__aside" data-dest-fade>
+        <p class="dest__subtitle">Ένα καλοκαίρι μέσα στον χειμώνα.</p>
+        <p class="dest__text">Έξι ημέρες μακριά από τα συνηθισμένα, σε ένα νησί γεμάτο αντιθέσεις.</p>
+        <!-- The Travelling Line CTA with data (template-parts/global/travelling-line.php).
+     Context: label, url, optional variant ("on-dark"). Same markup and CSS as soma-link.html. -->
+<a class="soma-link soma-link--on-dark" href="/retreats/tenerife-2026/">
+  <span class="soma-link__label">Ανακάλυψε το retreat</span>
+  <svg class="soma-link__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="soma-link__track" aria-hidden="true"><span class="soma-link__traveller"></span></span>
+</a>
+
+      </div>
+    </div>
+  </article>
+  
+</section>
+<script>
+  (function (s) {
+    var now = Date.now(), shown = null;
+    s.querySelectorAll('[data-dest-item]').forEach(function (el) {
+      var ok = !shown && Date.parse(el.getAttribute('data-starts')) > now;
+      el.hidden = !ok; if (ok) shown = el;
+    });
+    if (!shown) s.remove();
+  })(document.currentScript.previousElementSibling);
+</script>
+
+
+  <!-- template-parts/front/philosophy.php · v3 Stage 02 · More Than a Journey
+     Editorial collage on Natural Linen: title top-left, ambient water loop top-right,
+     large landscape photo bottom-left (7/12), body + CTA bottom-right; one Flow Line
+     ties the small frame to the text. Content: site.json → home.philosophy.
+     Ambient loop: real Soma footage (Lake Bled, Slovenia retreat), tools/make-ambient-loop.cjs.
+     Large photo: TEMPORARY generic asset (images-generic/Concept A-13.jpg). -->
+
+<section class="phil" aria-labelledby="phil-title" data-phil>
+  <div class="phil__grid">
+    <header class="phil__head">
+      <p class="phil__eyebrow t-meta" data-phil-fade>Η ΦΙΛΟΣΟΦΙΑ ΜΑΣ</p>
+      <h2 class="phil__title" id="phil-title">
+        <span class="phil__line"><span class="phil__line-i" data-phil-line>Δεν είναι μόνο</span></span>
+        <span class="phil__line"><em class="phil__line-i" data-phil-line>ο προορισμός.</em></span>
+      </h2>
+    </header>
+
+    <div class="phil__side">
+      <figure class="phil__ambient" data-phil-ambient>
+        <div class="phil__ambient-inner" data-phil-ambient-inner>
+          <video class="phil__video" muted loop playsinline preload="none" width="576" height="720" poster="/assets/media/ambient-water-poster.webp" aria-label="Βίντεο χωρίς ήχο: νερό λίμνης που κυματίζει απαλά" data-ambient-video><source src="/assets/media/ambient-water.mp4" type="video/mp4"></video>
+        </div>
+        <button class="film-toggle film-toggle--compact" type="button" aria-pressed="false" aria-label="Αναπαραγωγή βίντεο" data-ambient-toggle>
+          <span class="film-toggle__icon" aria-hidden="true">
+            <svg class="i-pause" viewBox="0 0 10 10"><rect x="1.5" y="1" width="2.2" height="8"/><rect x="6.3" y="1" width="2.2" height="8"/></svg>
+            <svg class="i-play" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>
+          </span>
+        </button>
+      </figure>
+
+      <svg class="phil__flow" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path data-phil-flow pathLength="1" d="M128 0 C 130 34, 96 44, 62 58 C 30 71, 12 84, 6 100"/>
+      </svg>
+
+      <div class="phil__body" data-phil-body>
+        <p>Στο Soma συνδυάζουμε το ταξίδι με την κίνηση, την επαφή με τη φύση και τη χαρά της συνύπαρξης.</p><p>Δημιουργούμε εμπειρίες που μας βγάζουν από τη ρουτίνα και μας φέρνουν πιο κοντά σε όσα μας κάνουν να νιώθουμε όμορφα.</p>
+        <!-- The Travelling Line CTA with data (template-parts/global/travelling-line.php).
+     Context: label, url, optional variant ("on-dark"). Same markup and CSS as soma-link.html. -->
+<a class="soma-link" href="/omada/">
+  <span class="soma-link__label">Γνώρισε το Soma</span>
+  <svg class="soma-link__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="soma-link__track" aria-hidden="true"><span class="soma-link__traveller"></span></span>
+</a>
+
+      </div>
+    </div>
+
+    <figure class="phil__photo" data-phil-photo>
+      <div class="phil__photo-inner" data-phil-photo-inner><picture class="media phil__img" style="--lqip:url(data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAsAA4BaJQBOgCHclTGUAAD+7X0amM30A75axS78RMBdXucSYDI0mENgAAAA);aspect-ratio:1738/1152"><source type="image/avif" srcset="/assets/media/phil-lake-jump-640.avif 640w, /assets/media/phil-lake-jump-1024.avif 1024w, /assets/media/phil-lake-jump-1600.avif 1600w" sizes="(min-width: 64em) 56vw, (min-width: 48em) 62vw, 100vw"><source type="image/webp" srcset="/assets/media/phil-lake-jump-640.webp 640w, /assets/media/phil-lake-jump-1024.webp 1024w, /assets/media/phil-lake-jump-1600.webp 1600w" sizes="(min-width: 64em) 56vw, (min-width: 48em) 62vw, 100vw"><img src="/assets/media/phil-lake-jump-1024.webp" alt="Τρεις φίλοι πηδούν ταυτόχρονα στα νερά μιας λίμνης" width="1738" height="1152" loading="lazy" decoding="async" data-full="/assets/media/phil-lake-jump-1600.webp"></picture></div>
+    </figure>
   </div>
 </section>
 
 
+  <!-- template-parts/front/experience.php · v3 Stage 02 · Living Canvas, cinematic chapters
+     Three scenes on one immersive canvas. Base markup = a calm vertical flow (mobile,
+     tablet, reduced motion, no JS). On desktop experience.js pins the canvas under the
+     sticky header and one scroll-driven timeline layers the scenes with cinematic masks.
+     Content: site.json → home.experience. Photos are TEMPORARY generic assets. -->
+
+<section class="canvas" aria-labelledby="canvas-title" data-canvas>
+  <div class="canvas__stage" data-canvas-stage>
+    <div class="canvas__hud">
+      <h2 class="canvas__eyebrow t-meta" id="canvas-title">Η ΕΜΠΕΙΡΙΑ SOMA</h2>
+      <div class="canvas__nav">
+        <p class="canvas__count t-meta" aria-hidden="true"><span data-canvas-num>01</span> / 03</p>
+        <nav aria-label="Κεφάλαια">
+          <ol class="canvas__segs">
+            <li><a class="canvas__seg" href="#chapter-move" data-canvas-seg><span class="sr-only">Κεφάλαιο 01: Κινήσου.</span><span class="canvas__seg-track" aria-hidden="true"><span class="canvas__seg-fill"></span></span></a></li><li><a class="canvas__seg" href="#chapter-explore" data-canvas-seg><span class="sr-only">Κεφάλαιο 02: Ανακάλυψε.</span><span class="canvas__seg-track" aria-hidden="true"><span class="canvas__seg-fill"></span></span></a></li><li><a class="canvas__seg" href="#chapter-share" data-canvas-seg><span class="sr-only">Κεφάλαιο 03: Μοιράσου.</span><span class="canvas__seg-track" aria-hidden="true"><span class="canvas__seg-fill"></span></span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    
+    <article class="scene scene--move" id="chapter-move" aria-labelledby="scene-move-title" data-scene>
+      <div class="scene__layer" data-scene-layer>
+        <div class="scene__media" data-scene-media><picture class="media scene__img" style="--lqip:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAsAA4BaJbACdAEPEITxfBAAAP7XNVa04X9cN6/YdGjKti9uhW2c852co/Fo5WntYH1Es38RIAAA);aspect-ratio:2048/1365"><source type="image/avif" srcset="/assets/media/chapter-move-640.avif 640w, /assets/media/chapter-move-1024.avif 1024w, /assets/media/chapter-move-1600.avif 1600w, /assets/media/chapter-move-2048.avif 2048w" sizes="(min-width: 64em) calc(100vw - 64px), 100vw"><source type="image/webp" srcset="/assets/media/chapter-move-640.webp 640w, /assets/media/chapter-move-1024.webp 1024w, /assets/media/chapter-move-1600.webp 1600w, /assets/media/chapter-move-2048.webp 2048w" sizes="(min-width: 64em) calc(100vw - 64px), 100vw"><img src="/assets/media/chapter-move-1024.webp" alt="Γυναίκα σε διάταση πάνω σε βράχια δίπλα στη θάλασσα, στο ηλιοβασίλεμα" width="2048" height="1365" loading="lazy" decoding="async" data-full="/assets/media/chapter-move-2048.webp"></picture></div>
+        <span class="scene__shade" aria-hidden="true"></span>
+      </div>
+      <div class="scene__copy" data-scene-copy>
+        <p class="scene__num t-meta" aria-hidden="true">01 / 03</p>
+        <h3 class="scene__title" id="scene-move-title"><span class="scene__mask"><span class="scene__title-i" data-scene-title>Κινήσου.</span></span></h3>
+        <div class="scene__support" data-scene-support>
+          <p class="scene__text">Βρες τη χαρά της κίνησης.</p>
+          <p class="scene__meta t-meta">Yoga · Pilates · Surf · SUP</p>
+        </div>
+      </div>
+    </article>
+    
+    <article class="scene scene--explore" id="chapter-explore" aria-labelledby="scene-explore-title" data-scene>
+      <div class="scene__layer" data-scene-layer>
+        <div class="scene__media" data-scene-media><picture class="media scene__img" style="--lqip:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAsAA4BaJbACdH8IwABZHqvfUAD2C5NMj7DJLFrWbj7Qu9cYjSxpFMaXJ2rX9s0Xvq1j05Pqlu2h1WI+j8zNmNEDaAAA);aspect-ratio:1800/1200"><source type="image/avif" srcset="/assets/media/chapter-explore-640.avif 640w, /assets/media/chapter-explore-1024.avif 1024w, /assets/media/chapter-explore-1600.avif 1600w, /assets/media/chapter-explore-1800.avif 1800w" sizes="(min-width: 64em) calc(100vw - 64px), 100vw"><source type="image/webp" srcset="/assets/media/chapter-explore-640.webp 640w, /assets/media/chapter-explore-1024.webp 1024w, /assets/media/chapter-explore-1600.webp 1600w, /assets/media/chapter-explore-1800.webp 1800w" sizes="(min-width: 64em) calc(100vw - 64px), 100vw"><img src="/assets/media/chapter-explore-1024.webp" alt="Δύο πεζοπόροι σε κορυφογραμμή ανάμεσα σε ψηλά βουνά, με τον ήλιο απέναντί τους" width="1800" height="1200" loading="lazy" decoding="async" data-full="/assets/media/chapter-explore-1800.webp"></picture></div>
+        <span class="scene__shade" aria-hidden="true"></span>
+      </div>
+      <div class="scene__copy" data-scene-copy>
+        <p class="scene__num t-meta" aria-hidden="true">02 / 03</p>
+        <h3 class="scene__title" id="scene-explore-title"><span class="scene__mask"><span class="scene__title-i" data-scene-title>Ανακάλυψε.</span></span></h3>
+        <div class="scene__support" data-scene-support>
+          <p class="scene__text">Δες τον κόσμο με διαφορετικά μάτια.</p>
+          <p class="scene__meta t-meta">Φύση · Πεζοπορία · Πολιτισμός</p>
+        </div>
+      </div>
+    </article>
+    
+    <article class="scene scene--share" id="chapter-share" aria-labelledby="scene-share-title" data-scene>
+      <div class="scene__layer" data-scene-layer>
+        <div class="scene__media" data-scene-media><picture class="media scene__img" style="--lqip:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAsAA4BaJbACdAC1Asiq3gAA/r5/lnMBztV7rnRr7YlcFcw7LLHEs+O8IC/qiS3Bq8XJRQ4OBOdCxCAAAA==);aspect-ratio:1406/940"><source type="image/avif" srcset="/assets/media/chapter-share-640.avif 640w, /assets/media/chapter-share-1024.avif 1024w, /assets/media/chapter-share-1400.avif 1400w" sizes="(min-width: 64em) calc(100vw - 64px), 100vw"><source type="image/webp" srcset="/assets/media/chapter-share-640.webp 640w, /assets/media/chapter-share-1024.webp 1024w, /assets/media/chapter-share-1400.webp 1400w" sizes="(min-width: 64em) calc(100vw - 64px), 100vw"><img src="/assets/media/chapter-share-1024.webp" alt="Φίλοι γελούν γύρω από ένα τραπέζι στο ζεστό φως του σούρουπου" width="1406" height="940" loading="lazy" decoding="async" data-full="/assets/media/chapter-share-1400.webp"></picture></div>
+        <span class="scene__shade" aria-hidden="true"></span>
+      </div>
+      <div class="scene__copy" data-scene-copy>
+        <p class="scene__num t-meta" aria-hidden="true">03 / 03</p>
+        <h3 class="scene__title" id="scene-share-title"><span class="scene__mask"><span class="scene__title-i" data-scene-title>Μοιράσου.</span></span></h3>
+        <div class="scene__support" data-scene-support>
+          <p class="scene__text">Ζήσε στιγμές που αποκτούν αξία όταν τις μοιράζεσαι.</p>
+          <p class="scene__meta t-meta">Άνθρωποι · Παρέα · Κοινές εμπειρίες</p>
+        </div>
+      </div>
+    </article>
+    
+  </div>
+</section>
+
+
+
+  <!-- Below: v2.0 sections, kept temporarily until their own v3 stage
+       (past retreats, memories, closing invitation) -->
   <section class="journal" aria-labelledby="journal-title">
   <header class="section-head">
     <p class="eyebrow" data-reveal>Ημερολόγιο</p>
@@ -203,67 +343,6 @@
   
 
   <p class="journal__more"><a class="link link--arrow" href="/retreats/">Όλο το ημερολόγιο</a></p>
-</section>
-
-  <section class="activities" aria-labelledby="activities-title">
-  <header class="section-head">
-    <p class="eyebrow" data-reveal>Δραστηριότητες</p>
-    <h2 class="h2" id="activities-title" data-split>Κίνηση που <em>ταιριάζει στον τόπο.</em></h2>
-    <p class="section-lead" data-reveal>Πρακτικές για κάθε επίπεδο, από την πρώτη σου φορά σε στρωματάκι μέχρι το πρώτο σου κύμα.</p>
-  </header>
-  <div class="activities__body">
-    <ul class="activity-list" data-activity-list>
-      
-      <li class="activity is-active" data-activity="0" tabindex="0">
-        <span class="activity__n small">01</span>
-        <span class="h2 activity__name">Pilates</span>
-        <span class="activity__note">Κάθε πρωί, σε λιβάδια, ταράτσες και παραλίες. Για κάθε επίπεδο.</span>
-        <span class="activity__thumb" aria-hidden="true"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYgCdMoR3ABxAihax7AAA/qIbOoCphhdm6nyp3WvcVvcgy4jm4B5A374Oq4MorLbXdC9VgyAAAA==);aspect-ratio:1440/1918"><source type="image/avif" srcset="/assets/media/slovenia-pilates-sun-480.avif 480w, /assets/media/slovenia-pilates-sun-960.avif 960w, /assets/media/slovenia-pilates-sun-1440.avif 1440w" sizes="64px"><source type="image/webp" srcset="/assets/media/slovenia-pilates-sun-480.webp 480w, /assets/media/slovenia-pilates-sun-960.webp 960w, /assets/media/slovenia-pilates-sun-1440.webp 1440w" sizes="64px"><img src="/assets/media/slovenia-pilates-sun-960.webp" alt="Pilates κάτω από τον ήλιο στη Σλοβενία" width="1440" height="1918" loading="lazy" decoding="async" data-full="/assets/media/slovenia-pilates-sun-1440.webp"></picture></span>
-      </li>
-      
-      <li class="activity" data-activity="1" tabindex="0">
-        <span class="activity__n small">02</span>
-        <span class="h2 activity__name">Yoga</span>
-        <span class="activity__note">Sunset flow και ανάσες στην άμμο.</span>
-        <span class="activity__thumb" aria-hidden="true"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JZgCsOUAAmKt6W33TSzsgAP0fvvmhpc7bZeGWpAMcMkeyjXUFFT6bgUSlHTFi+Zx59HXpcdvwg7o3c4fcEZ9AAAA=);aspect-ratio:1179/1275"><source type="image/avif" srcset="/assets/media/garden-mats-480.avif 480w, /assets/media/garden-mats-960.avif 960w, /assets/media/garden-mats-1179.avif 1179w" sizes="64px"><source type="image/webp" srcset="/assets/media/garden-mats-480.webp 480w, /assets/media/garden-mats-960.webp 960w, /assets/media/garden-mats-1179.webp 1179w" sizes="64px"><img src="/assets/media/garden-mats-960.webp" alt="Στρωματάκια pilates στο γρασίδι ανάμεσα σε φοίνικες" width="1179" height="1275" loading="lazy" decoding="async" data-full="/assets/media/garden-mats-1179.webp"></picture></span>
-      </li>
-      
-      <li class="activity" data-activity="2" tabindex="0">
-        <span class="activity__n small">03</span>
-        <span class="h2 activity__name">Surf</span>
-        <span class="activity__note">Τα πρώτα σου κύματα στον Ατλαντικό, με δασκάλους.</span>
-        <span class="activity__thumb" aria-hidden="true"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAwAA4BaJQBOgCIebN3s5toAAP5muU1s9umTDFUrOAsCAn41EPkuqdPnpnk7sTLO2Nj4KoHAMAAA);aspect-ratio:4096/3103"><source type="image/avif" srcset="/assets/media/morocco-wetsuits-480.avif 480w, /assets/media/morocco-wetsuits-960.avif 960w, /assets/media/morocco-wetsuits-1600.avif 1600w" sizes="64px"><source type="image/webp" srcset="/assets/media/morocco-wetsuits-480.webp 480w, /assets/media/morocco-wetsuits-960.webp 960w, /assets/media/morocco-wetsuits-1600.webp 1600w" sizes="64px"><img src="/assets/media/morocco-wetsuits-960.webp" alt="Συμμετέχοντες με στολές surf πριν βγουν στο νερό" width="4096" height="3103" loading="lazy" decoding="async" data-full="/assets/media/morocco-wetsuits-1600.webp"></picture></span>
-      </li>
-      
-      <li class="activity" data-activity="3" tabindex="0">
-        <span class="activity__n small">04</span>
-        <span class="h2 activity__name">SUP yoga</span>
-        <span class="activity__note">Ισορροπία πάνω στο νερό, κάτω από το φεγγάρι.</span>
-        <span class="activity__thumb" aria-hidden="true"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaACdMoADTqGKKY3skAD+6N0H3gGXbIdCG/OTJxt45DDIXvTBnqqncjab63XMcZ8zW8WO+DRTDlgYoTxftcAA);aspect-ratio:1126/1268"><source type="image/avif" srcset="/assets/media/mavrovouni-sup-480.avif 480w, /assets/media/mavrovouni-sup-960.avif 960w, /assets/media/mavrovouni-sup-1126.avif 1126w" sizes="64px"><source type="image/webp" srcset="/assets/media/mavrovouni-sup-480.webp 480w, /assets/media/mavrovouni-sup-960.webp 960w, /assets/media/mavrovouni-sup-1126.webp 1126w" sizes="64px"><img src="/assets/media/mavrovouni-sup-960.webp" alt="SUP yoga από ψηλά: σανίδες σε σχήμα λουλουδιού στη θάλασσα της Φοινικούντας" width="1126" height="1268" loading="lazy" decoding="async" data-full="/assets/media/mavrovouni-sup-1126.webp"></picture></span>
-      </li>
-      
-      <li class="activity" data-activity="4" tabindex="0">
-        <span class="activity__n small">05</span>
-        <span class="h2 activity__name">Forest bathing</span>
-        <span class="activity__note">Περπάτημα με προσοχή μέσα στο δάσος.</span>
-        <span class="activity__thumb" aria-hidden="true"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JbACdABBsBguohQBg/iX0APjRXUYNx+HxIlow29gxN7oe4vo7QXPHqRqJgzvyeRrSv60swQk0GMZ0L2G2XASBjGtX1/UzgAA=);aspect-ratio:1440/1918"><source type="image/avif" srcset="/assets/media/slovenia-river-480.avif 480w, /assets/media/slovenia-river-960.avif 960w, /assets/media/slovenia-river-1440.avif 1440w" sizes="64px"><source type="image/webp" srcset="/assets/media/slovenia-river-480.webp 480w, /assets/media/slovenia-river-960.webp 960w, /assets/media/slovenia-river-1440.webp 1440w" sizes="64px"><img src="/assets/media/slovenia-river-960.webp" alt="Καθαρό ποτάμι μέσα σε καταπράσινο φαράγγι" width="1440" height="1918" loading="lazy" decoding="async" data-full="/assets/media/slovenia-river-1440.webp"></picture></span>
-      </li>
-      
-      <li class="activity" data-activity="5" tabindex="0">
-        <span class="activity__n small">06</span>
-        <span class="h2 activity__name">Εξερεύνηση</span>
-        <span class="activity__note">Φαράγγια, ηφαίστεια, μεδίνες και τοπικό φαγητό.</span>
-        <span class="activity__thumb" aria-hidden="true"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAwAA4BaJbACdAEOwU97cAD6WkcgxuR4xzWhVfqJ/G3qgiQ7fM49k6mUzj5BQAA=);aspect-ratio:4096/3116"><source type="image/avif" srcset="/assets/media/morocco-horses-beach-480.avif 480w, /assets/media/morocco-horses-beach-960.avif 960w, /assets/media/morocco-horses-beach-1600.avif 1600w" sizes="64px"><source type="image/webp" srcset="/assets/media/morocco-horses-beach-480.webp 480w, /assets/media/morocco-horses-beach-960.webp 960w, /assets/media/morocco-horses-beach-1600.webp 1600w" sizes="64px"><img src="/assets/media/morocco-horses-beach-960.webp" alt="Άλογα και καμήλες στην ακτή της Εσαουίρα" width="4096" height="3116" loading="lazy" decoding="async" data-full="/assets/media/morocco-horses-beach-1600.webp"></picture></span>
-      </li>
-      
-    </ul>
-    <!-- One fixed image column that follows the active row; it never covers text -->
-    <div class="activities__visual" aria-hidden="true">
-      <div class="activities__frame">
-        <div class="activities__img is-active" data-activity-img="0"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYgCdMoR3ABxAihax7AAA/qIbOoCphhdm6nyp3WvcVvcgy4jm4B5A374Oq4MorLbXdC9VgyAAAA==);aspect-ratio:1440/1918"><source type="image/avif" srcset="/assets/media/slovenia-pilates-sun-480.avif 480w, /assets/media/slovenia-pilates-sun-960.avif 960w, /assets/media/slovenia-pilates-sun-1440.avif 1440w" sizes="(min-width: 900px) 30vw, 1px"><source type="image/webp" srcset="/assets/media/slovenia-pilates-sun-480.webp 480w, /assets/media/slovenia-pilates-sun-960.webp 960w, /assets/media/slovenia-pilates-sun-1440.webp 1440w" sizes="(min-width: 900px) 30vw, 1px"><img src="/assets/media/slovenia-pilates-sun-960.webp" alt="Pilates κάτω από τον ήλιο στη Σλοβενία" width="1440" height="1918" loading="lazy" decoding="async" data-full="/assets/media/slovenia-pilates-sun-1440.webp"></picture></div><div class="activities__img" data-activity-img="1"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JZgCsOUAAmKt6W33TSzsgAP0fvvmhpc7bZeGWpAMcMkeyjXUFFT6bgUSlHTFi+Zx59HXpcdvwg7o3c4fcEZ9AAAA=);aspect-ratio:1179/1275"><source type="image/avif" srcset="/assets/media/garden-mats-480.avif 480w, /assets/media/garden-mats-960.avif 960w, /assets/media/garden-mats-1179.avif 1179w" sizes="(min-width: 900px) 30vw, 1px"><source type="image/webp" srcset="/assets/media/garden-mats-480.webp 480w, /assets/media/garden-mats-960.webp 960w, /assets/media/garden-mats-1179.webp 1179w" sizes="(min-width: 900px) 30vw, 1px"><img src="/assets/media/garden-mats-960.webp" alt="Στρωματάκια pilates στο γρασίδι ανάμεσα σε φοίνικες" width="1179" height="1275" loading="lazy" decoding="async" data-full="/assets/media/garden-mats-1179.webp"></picture></div><div class="activities__img" data-activity-img="2"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAwAA4BaJQBOgCIebN3s5toAAP5muU1s9umTDFUrOAsCAn41EPkuqdPnpnk7sTLO2Nj4KoHAMAAA);aspect-ratio:4096/3103"><source type="image/avif" srcset="/assets/media/morocco-wetsuits-480.avif 480w, /assets/media/morocco-wetsuits-960.avif 960w, /assets/media/morocco-wetsuits-1600.avif 1600w" sizes="(min-width: 900px) 30vw, 1px"><source type="image/webp" srcset="/assets/media/morocco-wetsuits-480.webp 480w, /assets/media/morocco-wetsuits-960.webp 960w, /assets/media/morocco-wetsuits-1600.webp 1600w" sizes="(min-width: 900px) 30vw, 1px"><img src="/assets/media/morocco-wetsuits-960.webp" alt="Συμμετέχοντες με στολές surf πριν βγουν στο νερό" width="4096" height="3103" loading="lazy" decoding="async" data-full="/assets/media/morocco-wetsuits-1600.webp"></picture></div><div class="activities__img" data-activity-img="3"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaACdMoADTqGKKY3skAD+6N0H3gGXbIdCG/OTJxt45DDIXvTBnqqncjab63XMcZ8zW8WO+DRTDlgYoTxftcAA);aspect-ratio:1126/1268"><source type="image/avif" srcset="/assets/media/mavrovouni-sup-480.avif 480w, /assets/media/mavrovouni-sup-960.avif 960w, /assets/media/mavrovouni-sup-1126.avif 1126w" sizes="(min-width: 900px) 30vw, 1px"><source type="image/webp" srcset="/assets/media/mavrovouni-sup-480.webp 480w, /assets/media/mavrovouni-sup-960.webp 960w, /assets/media/mavrovouni-sup-1126.webp 1126w" sizes="(min-width: 900px) 30vw, 1px"><img src="/assets/media/mavrovouni-sup-960.webp" alt="SUP yoga από ψηλά: σανίδες σε σχήμα λουλουδιού στη θάλασσα της Φοινικούντας" width="1126" height="1268" loading="lazy" decoding="async" data-full="/assets/media/mavrovouni-sup-1126.webp"></picture></div><div class="activities__img" data-activity-img="4"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JbACdABBsBguohQBg/iX0APjRXUYNx+HxIlow29gxN7oe4vo7QXPHqRqJgzvyeRrSv60swQk0GMZ0L2G2XASBjGtX1/UzgAA=);aspect-ratio:1440/1918"><source type="image/avif" srcset="/assets/media/slovenia-river-480.avif 480w, /assets/media/slovenia-river-960.avif 960w, /assets/media/slovenia-river-1440.avif 1440w" sizes="(min-width: 900px) 30vw, 1px"><source type="image/webp" srcset="/assets/media/slovenia-river-480.webp 480w, /assets/media/slovenia-river-960.webp 960w, /assets/media/slovenia-river-1440.webp 1440w" sizes="(min-width: 900px) 30vw, 1px"><img src="/assets/media/slovenia-river-960.webp" alt="Καθαρό ποτάμι μέσα σε καταπράσινο φαράγγι" width="1440" height="1918" loading="lazy" decoding="async" data-full="/assets/media/slovenia-river-1440.webp"></picture></div><div class="activities__img" data-activity-img="5"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAwAA4BaJbACdAEOwU97cAD6WkcgxuR4xzWhVfqJ/G3qgiQ7fM49k6mUzj5BQAA=);aspect-ratio:4096/3116"><source type="image/avif" srcset="/assets/media/morocco-horses-beach-480.avif 480w, /assets/media/morocco-horses-beach-960.avif 960w, /assets/media/morocco-horses-beach-1600.avif 1600w" sizes="(min-width: 900px) 30vw, 1px"><source type="image/webp" srcset="/assets/media/morocco-horses-beach-480.webp 480w, /assets/media/morocco-horses-beach-960.webp 960w, /assets/media/morocco-horses-beach-1600.webp 1600w" sizes="(min-width: 900px) 30vw, 1px"><img src="/assets/media/morocco-horses-beach-960.webp" alt="Άλογα και καμήλες στην ακτή της Εσαουίρα" width="4096" height="3116" loading="lazy" decoding="async" data-full="/assets/media/morocco-horses-beach-1600.webp"></picture></div>
-      </div>
-    </div>
-  </div>
 </section>
 
   <section class="gallery" aria-labelledby="gallery-title" data-gallery>
@@ -350,6 +429,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="/assets/js/hero.js" defer></script>
+<script src="/assets/js/front-sections.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

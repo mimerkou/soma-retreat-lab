@@ -11,6 +11,31 @@
     "cta": "Ανακάλυψε τα ταξίδια",
     "caption": "The Soma Experience"
   },
+  "home": {
+    "_comment": "Ενότητες αρχικής (v3 Stage 02). WordPress: πεδία της σελίδας αρχικής (native meta boxes).",
+    "destination": { "eyebrow": "Η ΕΠΟΜΕΝΗ ΑΠΟΔΡΑΣΗ", "cta": { "label": "Ανακάλυψε το retreat", "variant": "on-dark" } },
+    "philosophy": {
+      "eyebrow": "Η ΦΙΛΟΣΟΦΙΑ ΜΑΣ",
+      "title": "Δεν είναι μόνο",
+      "titleEm": "ο προορισμός.",
+      "body": [
+        "Στο Soma συνδυάζουμε το ταξίδι με την κίνηση, την επαφή με τη φύση και τη χαρά της συνύπαρξης.",
+        "Δημιουργούμε εμπειρίες που μας βγάζουν από τη ρουτίνα και μας φέρνουν πιο κοντά σε όσα μας κάνουν να νιώθουμε όμορφα."
+      ],
+      "cta": { "label": "Γνώρισε το Soma", "url": "/omada/" },
+      "photo": "phil-lake-jump",
+      "ambient": "ambient-water",
+      "ambientLabel": "Βίντεο χωρίς ήχο: νερό λίμνης που κυματίζει απαλά"
+    },
+    "experience": {
+      "eyebrow": "Η ΕΜΠΕΙΡΙΑ SOMA",
+      "chapters": [
+        { "key": "move", "num": "01", "title": "Κινήσου.", "text": "Βρες τη χαρά της κίνησης.", "meta": "Yoga · Pilates · Surf · SUP", "image": "chapter-move" },
+        { "key": "explore", "num": "02", "title": "Ανακάλυψε.", "text": "Δες τον κόσμο με διαφορετικά μάτια.", "meta": "Φύση · Πεζοπορία · Πολιτισμός", "image": "chapter-explore" },
+        { "key": "share", "num": "03", "title": "Μοιράσου.", "text": "Ζήσε στιγμές που αποκτούν αξία όταν τις μοιράζεσαι.", "meta": "Άνθρωποι · Παρέα · Κοινές εμπειρίες", "image": "chapter-share" }
+      ]
+    }
+  },
   "tagline": ["Το σώμα γίνεται η γέφυρα.", "Ο νους ησυχάζει.", "Η ψυχή θυμάται."],
   "invite": "Σε προσκαλούμε να το ζήσεις μαζί μας.",
   "instagram": "https://www.instagram.com/soma.retreatlab/",

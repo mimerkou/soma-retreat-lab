@@ -1,0 +1,39 @@
+<!-- template-parts/front/experience.php · v3 Stage 02 · Living Canvas, cinematic chapters
+     Three scenes on one immersive canvas. Base markup = a calm vertical flow (mobile,
+     tablet, reduced motion, no JS). On desktop experience.js pins the canvas under the
+     sticky header and one scroll-driven timeline layers the scenes with cinematic masks.
+     Content: site.json → home.experience. Photos are TEMPORARY generic assets. -->
+{{#with site.home.experience}}
+<section class="canvas" aria-labelledby="canvas-title" data-canvas>
+  <div class="canvas__stage" data-canvas-stage>
+    <div class="canvas__hud">
+      <h2 class="canvas__eyebrow t-meta" id="canvas-title">{{eyebrow}}</h2>
+      <div class="canvas__nav">
+        <p class="canvas__count t-meta" aria-hidden="true"><span data-canvas-num>01</span> / 03</p>
+        <nav aria-label="Κεφάλαια">
+          <ol class="canvas__segs">
+            {{#each chapters}}<li><a class="canvas__seg" href="#chapter-{{key}}" data-canvas-seg><span class="sr-only">Κεφάλαιο {{num}}: {{title}}</span><span class="canvas__seg-track" aria-hidden="true"><span class="canvas__seg-fill"></span></span></a></li>{{/each}}
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    {{#each chapters}}
+    <article class="scene scene--{{key}}" id="chapter-{{key}}" aria-labelledby="scene-{{key}}-title" data-scene>
+      <div class="scene__layer" data-scene-layer>
+        <div class="scene__media" data-scene-media>{{img image "(min-width: 64em) calc(100vw - 64px), 100vw" "scene__img"}}</div>
+        <span class="scene__shade" aria-hidden="true"></span>
+      </div>
+      <div class="scene__copy" data-scene-copy>
+        <p class="scene__num t-meta" aria-hidden="true">{{num}} / 03</p>
+        <h3 class="scene__title" id="scene-{{key}}-title"><span class="scene__mask"><span class="scene__title-i" data-scene-title>{{title}}</span></span></h3>
+        <div class="scene__support" data-scene-support>
+          <p class="scene__text">{{text}}</p>
+          <p class="scene__meta t-meta">{{meta}}</p>
+        </div>
+      </div>
+    </article>
+    {{/each}}
+  </div>
+</section>
+{{/with}}

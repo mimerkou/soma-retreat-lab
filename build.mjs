@@ -57,6 +57,16 @@ function img(slug, sizes = '100vw', cls = '', loading = 'lazy') {
     ` data-full="/assets/media/${slug}-${m.widths[m.widths.length - 1]}.webp"></picture>`;
 }
 
+// Ambient loop: lazy (preload none), poster, explicit size; playback is driven by JS
+// (only while visible, respects a manual pause and reduced motion).
+function ambient(slug, cls = '', label = '') {
+  const v = media.videos[slug];
+  if (!v) throw new Error(`Unknown video "${slug}"`);
+  return `<video class="${cls}" muted loop playsinline preload="none" width="${v.width}" height="${v.height}" ` +
+    `poster="/assets/media/${v.poster}" aria-label="${esc(label)}" data-ambient-video>` +
+    `<source src="/assets/media/${v.src}" type="video/mp4"></video>`;
+}
+
 function video(slug, cls = '') {
   const v = media.videos[slug];
   return `<video class="${cls}" muted loop playsinline preload="none" data-autoplay ` +
@@ -149,6 +159,7 @@ function render(nodes, stack) {
       const vals = a.map(x => val(stack, x));
       if (name === 'img') s += img(...vals);
       else if (name === 'video') s += video(...vals);
+      else if (name === 'ambient') s += ambient(...vals);
       else if (name === 'logo') s += logo(...vals);
       else s += esc(lookup(stack, name));
     } else if (n.t === 'open' && n.kw === 'each') {
@@ -195,8 +206,17 @@ const past = byDateDesc.filter(r => !r.isUpcoming);
 const next = upcoming[0];
 
 const ordered = [...all].sort((a, b) => a.start.localeCompare(b.start));
+// Destination Takeover: every published retreat with a cover that has not started yet,
+// soonest first (by real instant: `start` carries its UTC offset). The page re-checks
+// this list against the visitor's clock (inline script in destination.html), so an old
+// build never shows a retreat that has already begun.
+const BUILT_AT = Date.now();
+const nextCovers = ordered
+  .filter(r => r.published !== false && r.cover && Date.parse(r.start) > BUILT_AT)
+  .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
+  .map(r => ({ ...r, startsAt: new Date(Date.parse(r.start)).toISOString() }));
 const base = {
-  site, upcoming, next, past,
+  site, upcoming, next, past, nextCovers,
   latest: past.slice(0, 3),
   retreats: [...upcoming, ...past],
   // hero photo strip: one photo per retreat, in travel order
