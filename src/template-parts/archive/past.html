@@ -1,20 +1,46 @@
-<!-- template-parts/archive/past.php · «The Travel Archive» editorial index (Stage 05)
-     Completed retreats, newest first, no limit. Each entry is ONE link (no nested
-     interactive elements). Ready for grouping by year or pagination later
-     (WP: WP_Query ordered by meta end date, paginate_links() when needed). -->
+<!-- template-parts/archive/past.php · «The Editorial Travel Library» (Stage 05.1)
+     Completed retreats, newest first, as a uniform 3-column grid of 4:5 covers
+     (2 columns on phones, 1 below 360px). 9 per page; crawlable pages
+     /retreats/page/N/ (WP: paginate_links() on the main query). Year filter only
+     when completed retreats span 2+ years (WP: ?year= → meta query on start).
+     Every candidate is in the markup; archive.js applies the visitor's clock, the
+     ?year= filter and the page, and swaps pages in place (history.pushState). -->
 {{#if archive.past}}
 {{#with past}}
-<section class="arc-past" id="proigoumena" aria-labelledby="arc-past-title" data-arc-past>
+<section class="arc-past" id="proigoumena" aria-labelledby="arc-past-title" data-arc-past data-per-page="{{arcPerPage}}" data-page="{{arcPageNum}}">
   <header class="arc-past__head">
-    <p class="arc-past__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
-    <h2 class="arc-past__title" id="arc-past-title">
-      <span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span>
-      <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span>
-    </h2>
+    <div class="arc-past__heading">
+      <p class="arc-past__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
+      <h2 class="arc-past__title" id="arc-past-title" tabindex="-1">
+        <span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span>
+        <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span>
+      </h2>
+    </div>
+    <nav class="arc-years" aria-label="{{yearsLabel}}" data-arc-years data-all="{{yearsAll}}"{{#unless arcYears}} hidden{{/unless}}>
+      <p class="arc-years__label t-meta" aria-hidden="true">{{yearsLabel}}</p>
+      <ul data-arc-years-list>
+        <li><a class="arc-years__link" href="/retreats/#proigoumena" data-filter-year="" aria-current="true">{{yearsAll}}</a></li>
+        {{#each arcYears}}<li><a class="arc-years__link" href="/retreats/?year={{this}}#proigoumena" data-filter-year="{{this}}">{{this}}</a></li>{{/each}}
+      </ul>
+    </nav>
   </header>
-  <ol class="arc-index">
-    {{#each archive.past}}{{> template-parts/archive/entry.html}}{{/each}}
-  </ol>
+  <div class="arc-library" data-arc-library>
+    <ol class="arc-grid" data-arc-grid>
+      {{#each archive.past}}{{> template-parts/archive/entry.html}}{{/each}}
+    </ol>
+  </div>
+  <div class="arc-pager-wrap" data-arc-pager-wrap data-label="{{pagerLabel}}" data-pagelabel="{{pageLabel}}" data-of="{{ofLabel}}" data-countlabel="{{countLabel}}" data-prev="{{prevLabel}}" data-next="{{nextLabel}}"{{#unless arcPager}} hidden{{/unless}}>
+    <p class="arc-pager__status t-meta" aria-live="polite" data-arc-status>{{#if arcPager}}{{pageLabel}} {{arcPageNum}} {{ofLabel}} {{arcPager.total}} · {{arcCount}} {{countLabel}}{{/if}}</p>
+    {{#with arcPager}}
+    <nav class="arc-pager" aria-label="{{site.archive.past.pagerLabel}}" data-arc-pager>
+      {{#if prev}}<a class="arc-pager__step" href="{{prev}}" rel="prev" aria-label="{{site.archive.past.prevLabel}}" data-dir="-1"><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M19 6H1.5M7 1 1.5 6 7 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{{/if}}
+      <ol class="arc-pager__list">
+        {{#each items}}{{#if ellipsis}}<li class="arc-pager__gap" aria-hidden="true">…</li>{{else}}<li><a class="arc-pager__num" href="{{url}}"{{#if current}} aria-current="page"{{/if}} data-page="{{num}}"><span class="sr-only">{{site.archive.past.pageLabel}} </span>{{num}}</a></li>{{/if}}{{/each}}
+      </ol>
+      {{#if next}}<a class="arc-pager__step" href="{{next}}" rel="next" aria-label="{{site.archive.past.nextLabel}}" data-dir="1"><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{{/if}}
+    </nav>
+    {{/with}}
+  </div>
 </section>
 {{/with}}
 {{/if}}

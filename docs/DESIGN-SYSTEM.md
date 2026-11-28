@@ -1,6 +1,6 @@
 # Soma Retreat Lab · Design System
 
-*Πηγή αλήθειας: `public/assets/css/v3.css` (+ `hero.js`, `front-sections.js`, `archive.js`, `main.js`) · Κλείδωμα: **Stage 04, 28/11/2026** · Επέκταση: **Stage 05** (σελίδα Ταξίδια, §10.15–10.20)*
+*Πηγή αλήθειας: `public/assets/css/v3.css` (+ `hero.js`, `front-sections.js`, `archive.js`, `main.js`) · Κλείδωμα: **Stage 04, 28/11/2026** · Επέκταση: **Stage 05 / 05.1** (σελίδα Ταξίδια §10.15–10.20, Motion Language §14)*
 
 Το έγγραφο περιγράφει την **πραγματική, εγκεκριμένη υλοποίηση** της αρχικής σελίδας. Είναι η βασική αναφορά για τις εσωτερικές σελίδες και για το custom WordPress theme.
 - Οι τιμές τυπογραφίας της §4 είναι **μετρημένες** (computed styles σε Chrome, 320 → 1920px).
@@ -324,16 +324,35 @@
 - **3+ επερχόμενα:** compact index rows (ημερομηνίες │ τίτλος │ τοποθεσία │ βέλος). Το link του τίτλου καλύπτει όλη τη γραμμή με `::after`. Βέλος +6px στο hover και focus.
 - Ο ίδιος markup για όλες τις παραλλαγές. Το `data-variant` μπαίνει από το date-state script.
 
-### 10.18 Archive entry · «The Travel Archive» (`.arc-entry`)
-- **HTML:** `li.arc-entry[data-past][data-ends] > a.arc-entry__link`, που περιέχει αριθμό (`aria-hidden`), media, κείμενο (ημερομηνίες `<time>`, `h3`, τοποθεσία) και διαγώνιο βέλος. **Ένα** link, χωρίς nested interactive στοιχεία.
-- **Desktop:** 12 στήλες: αριθμός (1) · φωτογραφία 4:3 (2–5) · κείμενο (7–11) · βέλος (12). Padding 48px, hairlines.
-- **Tablet:** `3rem · 4fr · 6fr · auto`.
-- **Mobile:** αριθμός και βέλος στην πάνω γραμμή · τετράγωνη φωτογραφία `clamp(88px, 27vw, 160px)` · κείμενο δεξιά (τίτλος 24px+).
-- **The Editorial Shift** (hover σε fine pointer και `:focus-visible`):
-  - img `scale(1.07)` σε 900ms;
-  - τίτλος +6px και Clay, βέλος (4px, −4px) και Clay, σε 600ms;
-  - easing `cubic-bezier(.22,1,.36,1)`.
-  Μόνο transform και color, χωρίς layout shift.
+### 10.18 Library entry · «The Editorial Travel Library» (`.arc-entry`) · Stage 05.1
+*(Αντικατέστησε την κατακόρυφη λίστα του Stage 05, που απορρίφθηκε.)*
+- **HTML:** `li.arc-entry[data-past][data-ends][data-retreat-year] > a.arc-entry__link`, που περιέχει media 4:5, μια γραμμή meta (ημερομηνίες `<time>` και διαγώνιο βέλος), `h3` και τοποθεσία. **Ένα** link, χωρίς nested interactive στοιχεία, χωρίς φόντο, σκιές, γωνίες, badges ή περιγραφές.
+- **Grid** (`ol.arc-grid`):
+  - 1 στήλη < 360px;
+  - 2 στήλες 360–767px (gap 12–16px, τίτλος 20–24px, ημερομηνίες με tracking .1em);
+  - 3 στήλες ≥ 768px (gap `--gutter`, row gap 64 / 96px).
+
+  Με 1–2 εγγραφές το grid μένει 3 στηλών (καμία μεγέθυνση).
+- **The Editorial Shift** (hover σε fine pointer και `:focus-visible`, transitions στα default states):
+  - img `scale(1.075)` σε 760ms;
+  - τίτλος +5px και Clay σε 560ms;
+  - βέλος (3px, −3px) και Clay σε 460ms;
+  - easing `--ease-soma`.
+
+  Σταθερό frame και σταθερό ύψος εγγραφής.
+- **Reduced motion:** μόνο χρώμα, βέλος 2px, χωρίς zoom και χωρίς μετατόπιση τίτλου.
+- **Gotcha:** το legacy `.js .media img` (main.css) ορίζει transition opacity. Χρειάζεται selector `.arc-entry__media .media img` για να μη χαθεί το transform transition.
+
+### 10.18a Pagination (`.arc-pager`) και φίλτρο έτους (`.arc-years`) · Stage 05.1
+- **Pagination:** 9 ανά σελίδα, crawlable `/retreats/page/N/` (στατικά αρχεία · WP `paginate_links()`).
+  - Prev · αριθμοί condensed (1 … n−1 n n+1 … last) · next.
+  - `aria-current="page"` με γραμμή Clay 1px. Ανενεργά βέλη στα άκρα.
+  - «Σελίδα X από Y · N ταξίδια» (`aria-live`).
+  - Manrope 15/500, targets 44×44, χωρίς φόντο.
+  - Αλλαγή στη θέση της: fade 320ms → εναλλαγή → fade in 400ms (power3.out, y 10px), `pushState`, back / forward, ομαλή επιστροφή στον τίτλο και focus σε αυτόν. Τα entry animations δεν ξαναπαίζουν.
+- **Φίλτρο έτους:** μόνο όταν υπάρχουν 2+ έτη έναρξης. «Όλα τα έτη» + έτη σε φθίνουσα σειρά, ως links με `?year=` και `aria-current`, με υπογράμμιση Clay που «ανοίγει» (scaleX, 450ms).
+  - Η αλλαγή έτους γυρίζει πάντα στη σελίδα 1.
+- **Data attributes:** `data-retreat-year` / `data-filter-year` / `data-countlabel`. **Όχι** `data-year` ή `data-count`: το footer script και το legacy main.js γράφουν πάνω τους.
 
 ### 10.19 Empty state (`.arc-empty`)
 - Warm Sand, compact: eyebrow (Deep Earth), H2 `--fs-h2` με italic Clay (AA large), κείμενο `--fs-lead`, Travelling Line.
@@ -393,22 +412,32 @@
 
 | Οικογένεια | Easing | Διάρκεια | Πού |
 | --- | --- | --- | --- |
-| **Reveal τίτλου** (mask γραμμής) | `expo.out` | 1.2–1.4s, stagger .1–.12 | Section titles, destination title |
+| **Reveal τίτλου** (mask γραμμής) | `expo.out` (αρχική) · **`power3.out` (εσωτερικές σελίδες, από Stage 05.1)** | 1.2–1.4s (αρχική) · **0.9s, stagger .09** (εσωτερικές) | Section titles, destination title |
 | **Fade-up υποστηρικτικών** | `power2.out` | .8–1.1s, y 10–18px, stagger .08–.12 | Eyebrows, κείμενο, CTA |
-| **Clip reveal media** | `expo.inOut` | 1.3s | Hero frame (από κάτω), Moments, People |
+| **Clip reveal media** | `expo.inOut` (αρχική) · **`power2.inOut` + scale 1.06 → 1 (εσωτερικές)** | 1.3s · **1.05s** | Hero frame (από κάτω), Moments, People · featured retreat |
 | **Scrubbed** (ακολουθεί το scroll) | `none`, scrub .6–1 | Μήκος σε vh | Expanding Frame (0.7vh), Living Canvas (1.3vh), parallax |
 | **Living Canvas transitions** | `power3.inOut` (clip), `power2.in/out` (κείμενα), `power1.in` (dim) | Timeline 2.7 μονάδες | Κεφάλαια 01 → 03 |
-| **UI** | `--ease-out` `cubic-bezier(.16,1,.3,1)`, `--ease-in-out` `cubic-bezier(.65,0,.35,1)`, CTA `cubic-bezier(.22,1,.36,1)` | 180 / 220 / 320 / 400 / 500–550ms | Nav hover, burger, menu, CTA |
+| **UI** | `--ease-out` `cubic-bezier(.16,1,.3,1)`, `--ease-in-out` `cubic-bezier(.65,0,.35,1)`, **`--ease-soma` `cubic-bezier(.22,1,.36,1)`** (CTA και όλα τα νέα components) | χρώμα 250–300ms · βέλη 400–500ms · CTA 550ms · zoom 650–800ms · pagination 300–400ms | Nav hover, burger, menu, CTA, archive |
 
 **Κανόνες:**
 1. **Pins μόνο στο desktop** (≥ 64em): hero Expanding Frame και Living Canvas. Κανένα άλλο pin.
 2. **`gsap.matchMedia()`** για κάθε responsive animation. Στην αλλαγή breakpoint καθαρίζουν triggers και inline styles. Επαληθεύτηκε με desktop → mobile → desktop στην ίδια σελίδα.
 3. **Reverse scroll** επιστρέφει ακριβώς στην αρχική κατάσταση (pixel-compared, εκτός του frame του video).
 4. **Reveals `once: true`** για κείμενα. Τα scrubbed εφέ είναι αμφίδρομα.
-5. **Reduced motion:** 0 ScrollTriggers, 0 pins, κανένα autoplay, όλα τα κείμενα ορατά, CTA transitions 1ms.
+5. **Reduced motion, ανά interaction (Stage 05.1, όχι γενικός διακόπτης):**
+   - Μένουν: χρώμα, opacity, υπογραμμίσεις, **The Travelling Line**, μικρά βέλη, fade του menu (260ms).
+   - Γίνονται ηπιότερα: τα reveals γίνονται fades χωρίς μετατόπιση. Κανένα zoom, κανένα clip, κανένα pin, κανένα autoplay, κανένα parallax.
+   - Οι cinematic ενότητες της αρχικής μένουν στατικές με reduce, όπως εγκρίθηκαν.
+   - **Απαγορεύεται** γενικός κανόνας τύπου `* { transition-duration: .01ms !important }`.
 6. **Χωρίς JS / χωρίς GSAP:** το περιεχόμενο είναι ορατό (fail-open). Τα αρχικά κρυφά states μπαίνουν μόνο από JS.
 7. **Layout stability:** animations σε `transform`, `opacity`, `clip-path`. Όχι σε `top/left/width/height` (Stage 04: το scrim του hero πέρασε σε transform).
 8. **Video:** παίζει μόνο όταν είναι ορατό. Η χειροκίνητη παύση κερδίζει.
+9. **Καμία αρχική κατάσταση μετά το πρώτο paint** (Stage 05.1). Ό,τι είναι ορατό στην πρώτη οθόνη το κρύβει ένα pre-paint guard (CSS + inline class, fail-open). Τα υπόλοιπα κρύβονται εκτός οθόνης και αποκαλύπτονται με `gsap.to`. **Όχι** `gsap.from()` σε deferred script για στοιχεία της πρώτης οθόνης, **όχι** `batch` + `from`.
+10. **Transitions στα default states**, ποτέ μόνο στο `:hover`. Μόνο custom properties που ορίζονται στο `:root` (όχι component-scoped όπως το `--sl-ease`).
+11. **Motion Quality Pass, υποχρεωτικό για κάθε σελίδα:**
+    - δείγματα computed τιμών για enter / leave / rapid hover / reverse scroll / reduced motion;
+    - recording;
+    - 0 console messages.
 
 ## 15. Media treatment
 - **Formats:**
@@ -494,4 +523,5 @@
 9. **Δεδομένα από `retreats.json` / `site.json`** (WP: CPT `retreat` + meta, Customizer). Τα draft, cancelled και unpublished δεν αποδίδονται πουθενά (Stage 04).
 9. **Placeholders αναγνωρίσιμα:** email και πορτρέτα όπως στην αρχική (το τηλέφωνο είναι πλέον επιβεβαιωμένο, `site.json → footer.phone / phoneHref`). Καμία λειτουργική `tel:` / `mailto:` πριν από επιβεβαίωση.
 10. **Φόρμες** (Επικοινωνία): labels, μηνύματα σφάλματος στα ελληνικά, honeypot, χωρίς paid plugin. Το `?retreat=next` προεπιλέγει «μελλοντικά ταξίδια».
-11. **Πριν από κάθε σελίδα:** reference screenshots, QA στα 15 viewports, reduced motion, keyboard.
+11. **Πριν από κάθε σελίδα:** reference screenshots, QA στα 15 viewports, reduced motion, keyboard και **Motion Quality Pass** (§14.11).
+12. **Λίστες που μεγαλώνουν** (archive, journal): grid ίδιου component, 9 ανά σελίδα, crawlable `/…/page/N/`, φίλτρα μόνο όταν βοηθούν πραγματικά (π.χ. έτος με 2+ έτη). Όχι infinite scroll, όχι slider για ολόκληρο το archive.

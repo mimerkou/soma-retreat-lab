@@ -1,6 +1,6 @@
 # Soma Retreat Lab · Project Report
 
-*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 05*
+*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 05.1*
 *Repo: https://github.com/mimerkou/soma-retreat-lab (branch `main`) · Review URL: https://soma-retreat-lab.netlify.app/*
 
 Αυτό είναι το κεντρικό έγγραφο του project. Τα υπόλοιπα αρχεία του φακέλου `docs/` το συμπληρώνουν (βλ. §8). Θα χρησιμοποιηθεί ως βάση για το τελικό Project Design & Development Report προς τον πελάτη.
@@ -40,6 +40,7 @@
 | 28/11 | v3.0 Stage 03.1 | Desktop refinements (people, invitation, footer) και πλήρες mobile rebuild της αρχικής | βλ. `STAGE-03.1-REPORT.md` |
 | 28/11 | Mobile menu row | Instagram │ τηλέφωνο κάτω από τα links | `7a38663` |
 | 28/11 | Μετά το Stage 04 | Burger bug μετά από κύλιση (fix), χρώμα 2ης παραγράφου φιλοσοφίας, «Soma Retreat Lab» στο footer, πραγματικό τηλέφωνο | βλ. `STAGE-04-REPORT.md` §8 |
+| 28/11 | v3.0 Stage 05.1 | Editorial Travel Library (grid 4:5, 9/σελίδα, crawlable pagination, φίλτρο έτους) + Motion Quality Pass σε όλη τη σελίδα Ταξίδια + reduced motion ανά interaction | `STAGE-05.1-REPORT.md` |
 | 28/11 | v3.0 Stage 05 | Σελίδα «Ταξίδια» (Beyond the Destination) + επίσημο κείμενο Τενερίφης στην αρχική | `STAGE-05-REPORT.md` |
 | 28/11 | v3.0 Stage 04 | Homepage lock, design system (19 ενότητες), QA σε 15 viewports, σενάρια A–G, a11y, performance, noindex | `2adaed6` + checkpoint 2 · `STAGE-04-REPORT.md` |
 
@@ -184,11 +185,12 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 | `STAGE-03.1-REPORT.md` | Desktop refinements και mobile rebuild |
 | `STAGE-04-REPORT.md` | Homepage lock, design system, διορθώσεις Stage 04 |
 | `STAGE-05-REPORT.md` | Σελίδα Ταξίδια: concept, layouts, Editorial Shift, data architecture, σενάρια, QA |
+| `STAGE-05.1-REPORT.md` | Editorial Travel Library, pagination, φίλτρο έτους, Motion Quality Pass, reduced motion, Motion QA με μετρήσεις και recordings |
 | `HOMEPAGE-QA-REPORT.md` | Πλήρες QA της αρχικής: visual, responsive, motion, σενάρια A–G, a11y, performance, SEO, αρχιτεκτονική |
 | `CLIENT-ASSETS-REQUIREMENTS.md` | Τι χρειάζεται από τον πελάτη πριν από το launch (assets, κείμενα, δικαιώματα, αναλογίες) |
 | `MOBILE-AUDIT-REPORT.md` | Mobile audit: προβλήματα, αιτίες, μετρήσεις πριν και μετά |
 | `ASSET-INVENTORY.md` | Όλα τα media, προέλευση, χρήση, τι πρέπει να αντικατασταθεί |
-| `screenshots/stage-01/`, `stage-02/`, `stage-02.1/`, `stage-03/`, `stage-03.1/`, `stage-04/`, `stage-05/` | Screenshots και recordings ανά stage |
+| `screenshots/stage-01/`, `stage-02/`, `stage-02.1/`, `stage-03/`, `stage-03.1/`, `stage-04/`, `stage-05/`, `stage-05.1/` (+ recordings) | Screenshots και recordings ανά stage |
 | `archive/` | Οι αρχικές αναφορές του Stage 01 και η αναφορά της v2.0, όπως παραδόθηκαν τότε |
 
 ---

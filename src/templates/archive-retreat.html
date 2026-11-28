@@ -7,6 +7,13 @@
      site.json → archive. The inline script at the end applies the shared date-state
      rule with the visitor's clock (see build.mjs → archive). -->
 <main id="main" class="site-main arc" data-archive>
+  <script>
+    /* Motion guard (Stage 05.1): the first-view reveal states are applied by CSS before the
+       first paint (v3.css §20.9), so nothing flashes; archive.js takes over and removes the
+       class. Fail-open: without archive.js the class is removed after 2.5s. */
+    document.documentElement.classList.add('arc-pre');
+    setTimeout(function () { if (!window.__arcMotion) document.documentElement.classList.remove('arc-pre'); }, 2500);
+  </script>
   {{#with site.archive}}
   {{> template-parts/archive/intro.html}}
   {{> template-parts/archive/ongoing.html}}
@@ -18,6 +25,66 @@
   <script>
     /* Shared date-state rule (same as the homepage): upcoming = start > now,
        in progress = start <= now <= end, completed = end < now. Runs before first paint. */
+    /* The Editorial Travel Library (Stage 05.1): 9 per page, year filter when 2+ years.
+       State lives in the URL: /retreats/page/N/?year=YYYY (crawlable, shareable, history).
+       render() is also used by archive.js for in-place page changes. */
+    function library(sec, items) {
+      var per = parseInt(sec.getAttribute('data-per-page'), 10) || 9;
+      var L = { sec: sec, items: items, per: per };
+      var years = [];
+      items.forEach(function (el) { var y = el.getAttribute('data-retreat-year'); if (years.indexOf(y) < 0) years.push(y); });
+      years.sort(function (a, b) { return b - a; });
+      L.years = years;
+      L.url = function (page, year) {
+        return (page > 1 ? '/retreats/page/' + page + '/' : '/retreats/') + (year ? '?year=' + year : '');
+      };
+      L.read = function () {
+        var p = /\/page\/(\d+)\/?$/.exec(location.pathname), q = /[?&]year=(\d{4})/.exec(location.search);
+        var year = q && years.indexOf(q[1]) > -1 ? q[1] : '';
+        return { page: p ? parseInt(p[1], 10) : 1, year: year };
+      };
+      L.render = function (st) {
+        var list = items.filter(function (el) { return !st.year || el.getAttribute('data-retreat-year') === st.year; });
+        var pages = Math.max(1, Math.ceil(list.length / per));
+        var page = Math.min(Math.max(1, st.page), pages);
+        items.forEach(function (el) { el.hidden = true; });
+        list.slice((page - 1) * per, page * per).forEach(function (el) { el.hidden = false; });
+        // year filter: only with completed retreats in 2+ calendar years
+        var yn = sec.querySelector('[data-arc-years]');
+        if (years.length > 1) {
+          yn.hidden = false;
+          var ul = yn.querySelector('[data-arc-years-list]'), html = '';
+          [''].concat(years).forEach(function (y) {
+            html += '<li><a class="arc-years__link" href="' + L.url(1, y) + '#proigoumena" data-filter-year="' + y + '"' + (y === st.year ? ' aria-current="true"' : '') + '>' + (y || yn.getAttribute('data-all')) + '</a></li>';
+          });
+          ul.innerHTML = html;
+        } else yn.hidden = true;
+        // pager: prev · 1 … n-1 n n+1 … last · next (none with 9 or fewer)
+        var wrap = sec.querySelector('[data-arc-pager-wrap]'), lab = wrap.dataset;
+        var status = wrap.querySelector('[data-arc-status]'), nav = wrap.querySelector('[data-arc-pager]');
+        if (pages < 2) { if (nav) nav.remove(); status.textContent = ''; wrap.hidden = true; }
+        else {
+          wrap.hidden = false;
+          var nums = [1, pages, page - 1, page, page + 1].filter(function (n, i, a) { return n >= 1 && n <= pages && a.indexOf(n) === i; }).sort(function (a, b) { return a - b; });
+          var arrow = function (d) { return '<svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="' + (d < 0 ? 'M19 6H1.5M7 1 1.5 6 7 11' : 'M1 6h17.5M13 1l5.5 5-5.5 5') + '" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+          var h = page > 1 ? '<a class="arc-pager__step" href="' + L.url(page - 1, st.year) + '#proigoumena" rel="prev" aria-label="' + lab.prev + '" data-page="' + (page - 1) + '">' + arrow(-1) + '</a>' : '<span class="arc-pager__step is-off" aria-hidden="true">' + arrow(-1) + '</span>';
+          h += '<ol class="arc-pager__list">';
+          nums.forEach(function (n, i) {
+            if (i && n - nums[i - 1] > 1) h += '<li class="arc-pager__gap" aria-hidden="true">…</li>';
+            h += '<li><a class="arc-pager__num" href="' + L.url(n, st.year) + '#proigoumena" data-page="' + n + '"' + (n === page ? ' aria-current="page"' : '') + '><span class="sr-only">' + lab.pagelabel + ' </span>' + n + '</a></li>';
+          });
+          h += '</ol>';
+          h += page < pages ? '<a class="arc-pager__step" href="' + L.url(page + 1, st.year) + '#proigoumena" rel="next" aria-label="' + lab.next + '" data-page="' + (page + 1) + '">' + arrow(1) + '</a>' : '<span class="arc-pager__step is-off" aria-hidden="true">' + arrow(1) + '</span>';
+          if (!nav) { nav = document.createElement('nav'); nav.className = 'arc-pager'; nav.setAttribute('data-arc-pager', ''); nav.setAttribute('aria-label', lab.label); wrap.appendChild(nav); }
+          nav.innerHTML = h;
+          status.textContent = lab.pagelabel + ' ' + page + ' ' + lab.of + ' ' + pages + ' · ' + list.length + ' ' + lab.countlabel;
+        }
+        L.state = { page: page, year: st.year, pages: pages };
+        return L.state;
+      };
+      L.render(L.read());
+      return L;
+    }
     (function (m) {
       var now = Date.now();
       var t = function (el, a) { return Date.parse(el.getAttribute(a)); };
@@ -38,11 +105,12 @@
         if (t(el, 'data-starts') <= now && t(el, 'data-ends') >= now) return true; el.remove(); return false;
       });
       if (!live.length) rm('[data-arc-ongoing]');
-      // completed: reverse chronological (sorted by the build), no limit
+      // completed: reverse chronological (sorted by the build) → The Editorial Travel Library
       var past = all('[data-past]').filter(function (el) {
         if (t(el, 'data-ends') < now) return true; el.remove(); return false;
       });
       if (!past.length) rm('[data-arc-past]');
+      else window.somaLibrary = library(m.querySelector('[data-arc-past]'), past);
       // the anchor navigation follows the content
       if (!up.length) rm('[data-anchor="upcoming"]');
       if (!past.length) rm('[data-anchor="past"]');

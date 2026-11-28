@@ -1,15 +1,15 @@
-<!-- template-parts/archive/entry.php · Archive entry (Stage 05)
-     One accessible link: number · landscape photo · dates · title · location · arrow.
-     «The Editorial Shift» on hover / keyboard focus (CSS only). -->
-<li class="arc-entry" data-past data-ends="{{endsAt}}">
+<!-- template-parts/archive/entry.php · Library entry (Stage 05.1)
+     One accessible link: 4:5 cover · dates + arrow · title · location, with a hairline.
+     «The Editorial Shift» on hover (fine pointers) and keyboard focus, CSS only.
+     data-ends / data-retreat-year feed (not data-year: the footer script rewrites every [data-year]) the visitor-clock, year and page logic in archive.js. -->
+<li class="arc-entry" data-past data-ends="{{endsAt}}" data-retreat-year="{{year}}"{{#if pgHidden}} hidden{{/if}}>
   <a class="arc-entry__link" href="{{url}}">
-    <span class="arc-entry__num t-meta" aria-hidden="true">{{chapter}}</span>
-    <span class="arc-entry__media">{{img archiveImage "(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw" "arc-entry__img"}}</span>
-    <span class="arc-entry__text">
+    <span class="arc-entry__media">{{img archiveImage "(min-width: 64em) min(30vw, 440px), (min-width: 48em) 31vw, (min-width: 22.5em) 46vw, 100vw" "arc-entry__img"}}</span>
+    <span class="arc-entry__meta">
       <span class="arc-entry__dates t-meta"><time datetime="{{start}}">{{dates}}</time></span>
-      <h3 class="arc-entry__title">{{title}}</h3>
-      {{#if location}}<span class="arc-entry__loc">{{location}}</span>{{/if}}
+      <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
-    <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3 class="arc-entry__title">{{title}}</h3>
+    {{#if location}}<span class="arc-entry__loc">{{location}}</span>{{/if}}
   </a>
 </li>

@@ -25,6 +25,19 @@ const fake = (d, slug, title, start, end, extra = {}) => {
   d.retreats.push(r); return r;
 };
 
+// Stage 05.1: n completed retreats, one per month back from Nov 2026 (so 13+ span two years)
+const IMGS = ['morocco-horses-beach', 'mavrovouni-sup', 'slovenia-lake', 'morocco-surf-crew', 'slovenia-river', 'morocco-sunset-quad', 'slovenia-bridge', 'slovenia-dinner'];
+const LOCS = ['Εσαουίρα & Μαρακές', 'Παραλία Μαυροβούνι · Μεσσηνία', 'Λίμνη Bled & Λιουμπλιάνα', undefined];
+const library = n => d => {
+  d.retreats = d.retreats.filter(r => r.slug === 'tenerife-2026');
+  for (let i = 0; i < n; i++) {
+    const m = new Date(Date.UTC(2026, 9 - i, 3)), e = new Date(m.getTime() + 4 * 864e5);
+    const nn = String(i + 1).padStart(2, '0');
+    fake(d, 'test-lib-' + nn, 'ΔΟΚΙΜΗ ' + nn, m.toISOString().slice(0, 10), e.toISOString().slice(0, 10) + 'T23:59:00+02:00',
+      { status: 'past', cover: undefined, subtitle: undefined, highlights: undefined, archiveImage: IMGS[i % IMGS.length], location: LOCS[i % LOCS.length], chapter: nn });
+  }
+  return d;
+};
 const NOW = '2026-11-28T12:00:00+02:00';
 const scenarios = {
   A: { title: 'Ένα επερχόμενο δημοσιευμένο retreat', now: NOW, view: NOW, data: d => d },
@@ -41,6 +54,15 @@ const scenarios = {
     d.retreats = d.retreats.filter(r => r.slug === 'tenerife-2026'); return d; } },
   CH: { title: 'Κανένα επερχόμενο και κανένα ολοκληρωμένο (μόνο σε εξέλιξη)', now: NOW, view: '2026-12-12T12:00:00+00:00', data: d => {
     d.retreats = d.retreats.filter(r => r.slug === 'tenerife-2026'); return d; } },
+  L0: { title: 'Βιβλιοθήκη: 0 ολοκληρωμένα retreats', now: NOW, view: NOW, data: library(0) },
+  L1: { title: 'Βιβλιοθήκη: 1 ολοκληρωμένα retreats', now: NOW, view: NOW, data: library(1) },
+  L2: { title: 'Βιβλιοθήκη: 2 ολοκληρωμένα retreats', now: NOW, view: NOW, data: library(2) },
+  L3: { title: 'Βιβλιοθήκη: 3 ολοκληρωμένα retreats', now: NOW, view: NOW, data: library(3) },
+  L6: { title: 'Βιβλιοθήκη: 6 ολοκληρωμένα retreats', now: NOW, view: NOW, data: library(6) },
+  L9: { title: 'Βιβλιοθήκη: 9 ολοκληρωμένα retreats', now: NOW, view: NOW, data: library(9) },
+  L10: { title: 'Βιβλιοθήκη: 10 ολοκληρωμένα retreats', now: NOW, view: NOW, data: library(10) },
+  L20: { title: 'Βιβλιοθήκη: 20 ολοκληρωμένα retreats', now: NOW, view: NOW, data: library(20) },
+  L50: { title: 'Βιβλιοθήκη: 50 ολοκληρωμένα retreats', now: NOW, view: NOW, data: library(50) },
   C: { title: 'Κανένα επερχόμενο retreat', now: NOW, view: NOW, data: d => {
     d.retreats = d.retreats.filter(r => r.slug !== 'tenerife-2026'); return d; } },
   D: { title: 'Retreat σε εξέλιξη (παλιό build)', now: NOW, view: '2026-12-12T12:00:00+00:00', data: d => {

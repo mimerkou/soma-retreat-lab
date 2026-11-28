@@ -282,9 +282,41 @@ function page(tpl, out, pageCtx, extra = {}) {
 console.log('Building pages:');
 page('templates/front-page.html', 'index.html',
   { title: `${site.name} · Wellness retreats`, description: site.description, nav: 'home', isHome: true, url: '/' });
-page('templates/archive-retreat.html', 'retreats/index.html',
-  { title: `Ταξίδια · ${site.name}`, description: 'Τα retreats του Soma Retreat Lab: τα επόμενα ταξίδια κίνησης, εξερεύνησης και ευεξίας, και όσα έχουμε ήδη ζήσει μαζί.', nav: 'retreats', url: '/retreats/', isArchive: true },
-  { archive });
+// Stage 05.1 · The Editorial Travel Library: 9 completed retreats per page, crawlable
+// paginated URLs (/retreats/page/N/, like WordPress), each page a complete static file.
+// archive.js re-applies the same rule with the visitor's clock (+ ?year=) and swaps
+// pages in place with history.pushState; netlify.toml rewrites unknown /retreats/page/*
+// to /retreats/ so a page that only exists at visit time still opens.
+const PER_PAGE = 9;
+const pastNow = archive.past.filter(r => Date.parse(r.endsAt) < BUILT_AT);
+const pastPages = Math.max(1, Math.ceil(pastNow.length / PER_PAGE));
+const pageUrl = n => (n === 1 ? '/retreats/' : `/retreats/page/${n}/`);
+function pager(cur, total) {
+  if (total < 2) return null;
+  const nums = new Set([1, total, cur - 1, cur, cur + 1].filter(n => n >= 1 && n <= total));
+  const list = [...nums].sort((a, b) => a - b);
+  const items = [];
+  list.forEach((n, i) => {
+    if (i && n - list[i - 1] > 1) items.push({ ellipsis: true });
+    items.push({ num: n, url: pageUrl(n) + '#proigoumena', current: n === cur });
+  });
+  return {
+    items, total, cur,
+    prev: cur > 1 ? pageUrl(cur - 1) + '#proigoumena' : null,
+    next: cur < total ? pageUrl(cur + 1) + '#proigoumena' : null,
+  };
+}
+const years = [...new Set(pastNow.map(r => r.start.slice(0, 4)))].sort((a, b) => b - a);
+for (let n = 1; n <= pastPages; n++) {
+  const shown = new Set(pastNow.slice((n - 1) * PER_PAGE, n * PER_PAGE).map(r => r.slug));
+  const past = archive.past.map(r => ({ ...r, year: r.start.slice(0, 4), pgHidden: !shown.has(r.slug) }));
+  page('templates/archive-retreat.html', n === 1 ? 'retreats/index.html' : `retreats/page/${n}/index.html`,
+    { title: n === 1 ? `Ταξίδια · ${site.name}` : `Ταξίδια · Σελίδα ${n} · ${site.name}`,
+      description: 'Τα retreats του Soma Retreat Lab: τα επόμενα ταξίδια κίνησης, εξερεύνησης και ευεξίας, και όσα έχουμε ήδη ζήσει μαζί.',
+      nav: 'retreats', url: pageUrl(n), isArchive: true },
+    { archive: { ...archive, past }, arcPager: pager(n, pastPages), arcYears: years.length > 1 ? years : null,
+      arcCount: pastNow.length, arcPerPage: PER_PAGE, arcPageNum: n });
+}
 ordered.forEach((r, i) => {
   page('templates/single-retreat.html', `retreats/${r.slug}/index.html`,
     { title: `${r.title} · ${r.dates} · ${site.name}`, description: r.lead, nav: 'retreats', url: r.url },

@@ -19,3 +19,11 @@
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Stage 05.1: archive pages are static (/retreats/page/N/). A page that only exists at visit
+# time (a retreat ended after the last build) falls back to /retreats/, where archive.js
+# reads the page number from the URL. Status 200 = rewrite; real files always win.
+[[redirects]]
+  from = "/retreats/page/*"
+  to = "/retreats/index.html"
+  status = 200

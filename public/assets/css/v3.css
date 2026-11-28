@@ -98,6 +98,7 @@
   /* shape & motion */
   --radius: 2px;
   --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-soma: cubic-bezier(.22, 1, .36, 1); /* Stage 05.1: the shared refined easing (Travelling Line, archive, pager) */
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);
   --dur-fast: 180ms;
   --dur-base: 320ms;
@@ -179,9 +180,8 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .soma-link:hover .soma-link__arrow, .soma-link:focus-visible .soma-link__arrow { transform: translateX(6px); }
 .soma-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; border-radius: 2px; }
 .soma-link--on-dark { --sl-fg: var(--color-on-immersive); --sl-track: rgb(245 243 236 / 0.28); --sl-accent: var(--warm-sand); }
-@media (prefers-reduced-motion: reduce) {
-  .soma-link__traveller, .soma-link__arrow { transition-duration: 1ms; }
-}
+/* Stage 05.1: The Travelling Line keeps its motion with reduced motion too (a 1.5px line and a
+   6px arrow, no large spatial movement). The previous 1ms override was removed. */
 
 /* ---------- 7. Header (compact, always sticky) -------------------------- */
 .masthead {
@@ -896,7 +896,11 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
   .nav-overlay :focus-visible { outline-color: var(--color-focus); }
 }
 @media (max-width: 63.99em) and (prefers-reduced-motion: reduce) {
-  .burger__line, .nav-overlay, .nav-overlay li, .nav-overlay__foot { transition-duration: 1ms !important; transition-delay: 0s !important; } /* overrides the staggered delays above */
+  /* Stage 05.1: a calm 260ms fade instead of an instant cut; no slide, no stagger */
+  .burger__line { transition-duration: 260ms !important; }
+  .nav-overlay { transition: opacity 260ms var(--ease-soma), visibility 0s linear 260ms !important; }
+  .nav-overlay.is-open { transition: opacity 260ms var(--ease-soma), visibility 0s !important; }
+  .nav-overlay li, .nav-overlay__foot { transform: none !important; transition: opacity 260ms var(--ease-soma) !important; transition-delay: 0s !important; }
 }
 
 /* ---------- 18.3 Hero (compact editorial copy + large cinematic frame) ---- */
@@ -1096,9 +1100,9 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .arc-anchor {
   display: inline-flex; align-items: center; gap: 10px; min-height: 52px;
   font: 500 var(--fs-ui) / 1.2 var(--font-body); letter-spacing: .01em; color: var(--color-text); text-decoration: none;
-  transition: color 220ms var(--ease-out);
+  transition: color 280ms var(--ease-soma);
 }
-.arc-anchor svg { width: 10px; height: 14px; flex: none; transition: transform 320ms var(--sl-ease); }
+.arc-anchor svg { width: 10px; height: 14px; flex: none; transition: transform 450ms var(--ease-soma); }
 .arc-anchor:hover { color: var(--color-accent); }
 .arc-anchor:hover svg, .arc-anchor:focus-visible svg { transform: translateY(3px); }
 .arc-anchor:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 2px; }
@@ -1120,7 +1124,7 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .arc-now__dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .arc-now__title { margin: 0; font: 400 var(--fs-h3) / 1.1 var(--font-display); }
 .arc-now__meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; color: var(--color-text-muted); }
-.arc-now__link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text); font: 500 var(--fs-ui) / 1.2 var(--font-body); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.arc-now__link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text); font: 500 var(--fs-ui) / 1.2 var(--font-body); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; transition: color 280ms var(--ease-soma), text-decoration-color 280ms var(--ease-soma); }
 .arc-now__link:hover { color: var(--color-accent); }
 .arc-now__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 2px; }
 @media (min-width: 64em) {
@@ -1135,7 +1139,7 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .arc-ticket__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .arc-ticket__body { display: grid; gap: var(--space-3); padding-top: var(--space-4); }
 .arc-ticket__title { margin: 0; font: 400 var(--fs-display) / .98 var(--font-display); letter-spacing: -.02em; color: var(--color-text); }
-.arc-ticket__link { color: inherit; text-decoration: none; transition: color 320ms var(--ease-out); }
+.arc-ticket__link { color: inherit; text-decoration: none; transition: color 300ms var(--ease-soma); }
 .arc-ticket__link:hover { color: var(--color-accent); }
 .arc-ticket__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 2px; }
 .arc-ticket__when { display: grid; gap: 6px; padding: var(--space-3) 0; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
@@ -1210,7 +1214,7 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .arc-ticket[data-variant="index"] .arc-ticket__when { display: contents; }
 .arc-ticket[data-variant="index"] .arc-ticket__dates { grid-column: 1; grid-row: 1; font: 600 var(--fs-meta) / 1.5 var(--font-body); letter-spacing: var(--tracking-meta); text-transform: uppercase; color: var(--color-text-muted); }
 .arc-ticket[data-variant="index"] .arc-ticket__meta { grid-column: 1; grid-row: 3; margin: 0; }
-.arc-ticket[data-variant="index"] .arc-ticket__arrow { display: block; grid-column: 2; grid-row: 1 / span 3; width: 20px; height: 12px; color: var(--color-text); transition: transform 500ms var(--sl-ease); }
+.arc-ticket[data-variant="index"] .arc-ticket__arrow { display: block; grid-column: 2; grid-row: 1 / span 3; width: 20px; height: 12px; color: var(--color-text); transition: transform 450ms var(--ease-soma); }
 .arc-ticket[data-variant="index"]:hover .arc-ticket__arrow, .arc-ticket[data-variant="index"]:focus-within .arc-ticket__arrow { transform: translateX(6px); }
 @media (min-width: 64em) {
   .arc-ticket[data-variant="index"] .arc-ticket__body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding: var(--space-4) 0; }
@@ -1233,58 +1237,119 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
   .arc-empty__aside { grid-column: 8 / -1; padding-bottom: .4em; }
 }
 
-/* ---------- 20.6 Completed · «The Travel Archive» editorial index -------- */
+/* ---------- 20.6 Completed · «The Editorial Travel Library» (Stage 05.1) ---
+   A uniform grid of 4:5 covers: 1 column < 360px · 2 columns < 768px · 3 columns
+   from 768px. The repetition is deliberate (an organised archive), unlike the
+   asymmetric homepage collection. No cards, shadows, radii or badges. */
 .arc-past { padding-top: clamp(64px, 12vw, 128px); }
-.arc-past__head { display: grid; gap: var(--space-2); margin-bottom: var(--space-5); }
+.arc-past__head { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
+.arc-past__heading { display: grid; gap: var(--space-2); }
 .arc-past__eyebrow { margin: 0; color: var(--color-text-muted); }
 .arc-past__title { margin: 0; font: 400 var(--fs-h2) / var(--lh-heading) var(--font-display); letter-spacing: -.01em; color: var(--color-text); }
-.arc-index { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-line-strong); }
-.arc-entry { border-bottom: 1px solid var(--color-line); }
+.arc-past__title:focus { outline: none; }
+
+/* year filter (only with completed retreats in 2+ years) */
+.arc-years { display: grid; gap: 6px; }
+.arc-years[hidden] { display: none; }
+.arc-years__label { margin: 0; color: var(--color-text-muted); }
+.arc-years ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); margin: 0; padding: 0; list-style: none; }
+.arc-years__link {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  font: 500 var(--fs-ui) / 1.2 var(--font-body); letter-spacing: .01em; color: var(--color-text-muted); text-decoration: none;
+  transition: color 280ms var(--ease-soma);
+}
+.arc-years__link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: var(--color-accent);
+  transform: scaleX(0); transform-origin: left center; transition: transform 450ms var(--ease-soma);
+}
+.arc-years__link:hover { color: var(--color-text); }
+.arc-years__link[aria-current] { color: var(--color-text); }
+.arc-years__link[aria-current]::after { transform: scaleX(1); }
+.arc-years__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 2px; }
+
+/* the grid */
+.arc-library { transition: opacity 320ms var(--ease-soma); }
+.arc-library.is-leaving { opacity: 0; }
+.arc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--gutter); margin: 0; padding: 0; list-style: none; }
+.arc-entry[hidden] { display: none; }
 .arc-entry__link {
   --shift-ease: cubic-bezier(.22, 1, .36, 1);
-  position: relative; display: grid; align-items: center; text-decoration: none; color: var(--color-text);
-  grid-template-columns: clamp(88px, 27vw, 160px) minmax(0, 1fr) auto; column-gap: clamp(16px, 4.5vw, 24px);
-  padding: clamp(18px, 5vw, 24px) 0;
+  display: grid; color: var(--color-text); text-decoration: none;
 }
-.arc-entry__num { grid-column: 1 / 3; grid-row: 1; margin-bottom: 12px; color: var(--color-accent); }
-.arc-entry__media { grid-column: 1; grid-row: 2; position: relative; overflow: hidden; aspect-ratio: 1 / 1; background: var(--color-surface); }
+.arc-entry__media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--color-surface); }
 .arc-entry__media .media { position: absolute; inset: 0; width: 100%; height: 100%; }
-.arc-entry__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--shift-ease); }
-.arc-entry__text { grid-column: 2 / -1; grid-row: 2; display: grid; gap: 6px; min-width: 0; }
+.arc-entry__media .media img { /* .media img: beats the legacy .js .media img transition (main.css) */
+  width: 100%; height: 100%; object-fit: cover; transform: scale(1.001); will-change: transform;
+  transition: opacity .9s var(--ease-soma), transform 760ms var(--shift-ease);
+}
+.arc-entry__meta {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2);
+  margin-top: var(--space-2); padding-top: 14px; border-top: 1px solid var(--color-line);
+}
 .arc-entry__dates { color: var(--color-text-muted); }
+.arc-entry__arrow {
+  flex: none; width: 14px; height: 14px; margin-top: 1px; color: var(--color-text);
+  transition: transform 460ms var(--shift-ease), color 460ms var(--shift-ease);
+}
 .arc-entry__title {
-  margin: 0; font: 400 clamp(1.5rem, 1.2rem + 1.4vw, 2.75rem) / 1.08 var(--font-display); letter-spacing: -.01em;
-  transition: transform 600ms var(--shift-ease), color 600ms var(--shift-ease);
+  margin: 10px 0 0; font: 400 clamp(1.375rem, 1.15rem + .9vw, 2rem) / 1.12 var(--font-display); letter-spacing: -.01em;
+  transition: transform 560ms var(--shift-ease), color 560ms var(--shift-ease);
 }
-.arc-entry__loc { font-size: .9375rem; line-height: 1.4; color: var(--color-text-muted); }
-.arc-entry__arrow { grid-column: 3; grid-row: 1; align-self: start; justify-self: end; width: 16px; height: 16px; margin-bottom: 12px; color: var(--color-text); transition: transform 600ms var(--shift-ease), color 600ms var(--shift-ease); }
+.arc-entry__loc { margin-top: 6px; font-size: .875rem; line-height: 1.45; color: var(--color-text-muted); }
 .arc-entry__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; border-radius: 2px; }
-/* «The Editorial Shift»: hover (fine pointers) and keyboard focus. Transforms only, no layout shift */
+/* «The Editorial Shift»: one synchronised movement on hover (fine pointers) and keyboard
+   focus; transitions live on the default states, so enter and leave are equally smooth.
+   Transforms + colour only: the entry never changes size. */
 @media (hover: hover) and (pointer: fine) {
-  .arc-entry__link:hover .arc-entry__media img { transform: scale(1.07); }
-  .arc-entry__link:hover .arc-entry__title { transform: translateX(6px); color: var(--color-accent); }
-  .arc-entry__link:hover .arc-entry__arrow { transform: translate(4px, -4px); color: var(--color-accent); }
+  .arc-entry__link:hover .arc-entry__media .media img { transform: scale(1.075); }
+  .arc-entry__link:hover .arc-entry__title { transform: translateX(5px); color: var(--color-accent); }
+  .arc-entry__link:hover .arc-entry__arrow { transform: translate(3px, -3px); color: var(--color-accent); }
 }
-.arc-entry__link:focus-visible .arc-entry__media img { transform: scale(1.07); }
-.arc-entry__link:focus-visible .arc-entry__title { transform: translateX(6px); color: var(--color-accent); }
-.arc-entry__link:focus-visible .arc-entry__arrow { transform: translate(4px, -4px); color: var(--color-accent); }
-@media (min-width: 48em) {
-  .arc-entry__link { grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 6fr) auto; column-gap: var(--gutter); padding: var(--space-4) 0; }
-  .arc-entry__num { grid-column: 1; grid-row: 1; align-self: start; margin: 0; padding-top: 4px; }
-  .arc-entry__media { grid-column: 2; grid-row: 1; aspect-ratio: 4 / 3; }
-  .arc-entry__text { grid-column: 3; grid-row: 1; padding-left: var(--space-3); gap: 10px; }
-  .arc-entry__arrow { justify-self: auto; }
-  .arc-entry__arrow { grid-column: 4; grid-row: 1; align-self: center; width: 20px; height: 20px; margin: 0; }
+.arc-entry__link:focus-visible .arc-entry__media .media img { transform: scale(1.075); }
+.arc-entry__link:focus-visible .arc-entry__title { transform: translateX(5px); color: var(--color-accent); }
+.arc-entry__link:focus-visible .arc-entry__arrow { transform: translate(3px, -3px); color: var(--color-accent); }
+
+@media (min-width: 22.5em) { /* 360px+: two columns */
+  .arc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) clamp(12px, 3.6vw, 16px); }
+  .arc-entry__dates { letter-spacing: .1em; } /* narrower tracking so dates wrap at most once in two columns */
+  .arc-entry__title { font-size: clamp(1.25rem, 1rem + 1.2vw, 1.5rem); }
+}
+@media (min-width: 48em) { /* tablet and up: three columns */
+  .arc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-6); }
+  .arc-entry__title { font-size: clamp(1.375rem, 1.15rem + .9vw, 2rem); }
+  .arc-entry__arrow { width: 16px; height: 16px; }
 }
 @media (min-width: 64em) {
-  .arc-past__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .arc-past__head > * { grid-column: 1 / 9; }
-  .arc-entry__link { grid-template-columns: repeat(12, minmax(0, 1fr)); padding: var(--space-5) 0; }
-  .arc-entry__num { grid-column: 1; }
-  .arc-entry__media { grid-column: 2 / 6; }
-  .arc-entry__text { grid-column: 7 / 12; padding-left: 0; }
-  .arc-entry__arrow { grid-column: 12; justify-self: end; }
+  .arc-past__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  .arc-past__heading { grid-column: 1 / 8; }
+  .arc-years { grid-column: 8 / -1; justify-self: end; justify-items: end; }
+  .arc-grid { row-gap: var(--space-7); }
 }
+
+/* pagination: compact, numeric, Linen; condensed with an ellipsis */
+.arc-pager-wrap { display: grid; justify-items: center; gap: var(--space-2); margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-line); }
+.arc-pager-wrap[hidden] { display: none; }
+.arc-pager__status { margin: 0; color: var(--color-text-muted); }
+.arc-pager { display: flex; align-items: center; gap: var(--space-2); }
+.arc-pager__list { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.arc-pager__num, .arc-pager__step {
+  position: relative; display: inline-grid; place-items: center; min-width: 44px; height: 44px;
+  font: 500 var(--fs-ui) / 1 var(--font-body); font-variant-numeric: tabular-nums; color: var(--color-text-muted); text-decoration: none;
+  transition: color 280ms var(--ease-soma);
+}
+.arc-pager__num::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 9px; height: 1px; background: var(--color-accent);
+  transform: scaleX(0); transition: transform 420ms var(--ease-soma);
+}
+.arc-pager__num:hover, .arc-pager__step:hover { color: var(--color-text); }
+.arc-pager__num[aria-current="page"] { color: var(--color-text); }
+.arc-pager__num[aria-current="page"]::after { transform: scaleX(1); }
+.arc-pager__step svg { width: 20px; height: 12px; transition: transform 420ms var(--ease-soma); }
+.arc-pager__step[rel="prev"]:hover svg { transform: translateX(-4px); }
+.arc-pager__step[rel="next"]:hover svg { transform: translateX(4px); }
+.arc-pager__step.is-off { color: var(--color-line-strong); }
+.arc-pager__gap { min-width: 24px; text-align: center; color: var(--color-text-muted); }
+.arc-pager__num:focus-visible, .arc-pager__step:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
 
 /* ---------- 20.7 Closing note (Natural Linen) ----------------------------- */
 .arc-note { padding-block: clamp(64px, 12vw, 128px); }
@@ -1306,6 +1371,24 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 /* ---------- 20.8 Wrapping + reduced motion -------------------------------- */
 .arc-intro__eyebrow, .arc-section-label, .arc-past__eyebrow, .arc-note__eyebrow, .arc-empty__eyebrow,
 .arc-ticket__meta, .arc-intro__title, .arc-past__title, .arc-note__title, .arc-empty__title { text-wrap: balance; }
+/* Reduced motion (Stage 05.1): no blanket switch-off. Colour, opacity, underline and
+   small arrow moves stay (they carry the Soma feel without spatial motion); the cover
+   zoom and the title slide become colour-only. JS reveals switch to opacity-only fades. */
 @media (prefers-reduced-motion: reduce) {
-  .arc-entry__media img, .arc-entry__title, .arc-entry__arrow, .arc-anchor svg, .arc-ticket__arrow { transition-duration: 1ms; }
+  .arc-entry__media .media img { transition: opacity .9s var(--ease-soma); }
+  .arc-entry__link:hover .arc-entry__media .media img, .arc-entry__link:focus-visible .arc-entry__media .media img { transform: scale(1.001); }
+  .arc-entry__link:hover .arc-entry__title, .arc-entry__link:focus-visible .arc-entry__title { transform: none; }
+  .arc-entry__link:hover .arc-entry__arrow, .arc-entry__link:focus-visible .arc-entry__arrow { transform: translate(2px, -2px); }
+  .arc-library { transition-duration: 200ms; }
+}
+
+/* ---------- 20.9 Motion guard (Stage 05.1) --------------------------------
+   Applied before the first paint by the inline script in archive-retreat.html and handed
+   over to archive.js, so the first-view reveals never flash. Fail-open after 2.5s. */
+html.arc-pre [data-arc-intro] .line-mask__i { transform: translateY(110%); }
+html.arc-pre [data-arc-intro] [data-reveal-up], html.arc-pre .arc-intro__anchors { opacity: 0; }
+html.arc-pre [data-variant="featured"] [data-ticket-media] { clip-path: inset(100% 0% 0% 0%); }
+@media (prefers-reduced-motion: reduce) {
+  html.arc-pre [data-arc-intro] .line-mask__i { transform: none; opacity: 0; }
+  html.arc-pre [data-variant="featured"] [data-ticket-media] { clip-path: none; opacity: 0; }
 }

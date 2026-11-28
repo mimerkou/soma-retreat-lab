@@ -47,7 +47,7 @@
       setTimeout(() => { const first = $('a', menu); first && first.focus({ preventScroll: true }); }, reduceMenu.matches ? 0 : 120);
     } else {
       menu.classList.remove('is-open');
-      closeTimer = setTimeout(() => { menu.hidden = true; }, reduceMenu.matches ? 0 : 420);
+      closeTimer = setTimeout(() => { menu.hidden = true; }, reduceMenu.matches ? 280 : 420); // reduced motion: short fade (v3.css §18.2)
       lenis && lenis.start();
       if (focusToggle) toggle.focus();
     }

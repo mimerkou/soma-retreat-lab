@@ -476,6 +476,12 @@ button { font: inherit; color: inherit; }
 .no-js .gallery__track { width: auto; overflow-x: auto; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  /* Stage 05.1: the blanket switch-off (every animation and transition at .01ms) was removed.
+     Colour, opacity and small transitions keep running; only spatial motion is handled here,
+     per interaction (v3.css handles the v3 components the same way). */
+  .next-note__dot { animation: none; }
+  .strip__link:hover .media, .card__link:hover .card__media .media, .masonry__btn:hover .media { transform: none; }
+  .activities__img { transform: none; }
+  .skip-link { transition-duration: 1ms; }
   .js-anim-pending .hero__copy, .js-anim-pending .hero__mark { opacity: 1; }
 }

@@ -195,6 +195,18 @@
 | D-144 | Anchor offset: `scroll-margin-top: 24px` πάνω στο υπάρχον `scroll-padding-top` (header + 16) | `scroll-margin` = header + 24 → **Διορθώθηκε** (διπλό offset, 104px κενό) | Ο στόχος μένει 40px κάτω από το header | Υλοποιήθηκε · Επαληθεύτηκε |
 | D-145 | Σε αριθμούς κεφαλαίων μέσα σε links: `aria-hidden`, ώστε το όνομα να μην διαβάζεται «036–11…» | — | Accessibility | Υλοποιήθηκε |
 
+## F6. Stage 05.1: Scalable Travel Archive και Motion Refinement
+| ID | Απόφαση | Εναλλακτικές / απορρίψεις | Γιατί | Κατάσταση |
+| --- | --- | --- | --- | --- |
+| D-146 | Προηγούμενα retreats ως **Editorial Travel Library**: ενιαίο grid 4:5 (1 / 2 / 3 στήλες) | Κατακόρυφη editorial λίστα (Stage 05) → **Απορρίφθηκε** από τον Μιχάλη (δεν κλιμακώνεται). Asymmetric collection → **Απορρίφθηκε** (επανάληψη της αρχικής) | Brief 05.1 | Εγκρίθηκε (Brief) · Υλοποιήθηκε · Επαληθεύτηκε |
+| D-147 | 9 ανά σελίδα, crawlable `/retreats/page/N/` (στατικά) + in-place αλλαγή με `pushState`. Netlify rewrite για σελίδες που υπάρχουν μόνο τη στιγμή της επίσκεψης | Infinite scroll / slider → **Απορρίφθηκε** (brief). Μόνο client-side → **Απορρίφθηκε** (όχι crawlable) | SEO και WP `paginate_links()` | Υλοποιήθηκε · Επαληθεύτηκε (L0–L50) |
+| D-148 | Φίλτρο έτους (έτος έναρξης) μόνο όταν υπάρχουν 2+ έτη, κατάσταση στο URL (`?year=`), η αλλαγή γυρίζει στη σελίδα 1 | Φίλτρα δραστηριότητας ή προορισμού, search → **Απορρίφθηκε** (brief) | Brief | Υλοποιήθηκε · Επαληθεύτηκε |
+| D-149 | Pre-paint motion guard (`html.arc-pre` + CSS) και `gsap.to` αντί για `gsap.from` μετά το πρώτο paint | — | Flash πριν από κάθε reveal (αιτία του «απότομου») | Υλοποιήθηκε · Επαληθεύτηκε (δείγματα από το πρώτο paint) |
+| D-150 | Κοινό easing token `--ease-soma`. Transitions μόνο στα default states | `var(--sl-ease)` εκτός `.soma-link` → **Διορθώθηκε** (άκυρο, στιγμιαία hovers) | Ομαλό enter και leave | Υλοποιήθηκε · Επαληθεύτηκε |
+| D-151 | Reduced motion **ανά interaction**. Αφαιρέθηκε ο γενικός κανόνας του `main.css`. Το Travelling Line κινείται και με reduce. Το menu κάνει fade 260ms | Γενικό `* { transition-duration: .01ms }` → **Αντικαταστάθηκε** · CTA 1ms → **Αντικαταστάθηκε** | Brief: να μη χάνεται η motion identity | Υλοποιήθηκε · Επαληθεύτηκε (αρχική: 0 αλλαγές στην κανονική λειτουργία) |
+| D-152 | Motion Quality Pass υποχρεωτικό σε κάθε νέα σελίδα (μετρήσεις, recording, reduced motion) | — | Brief 05.1 | Εγκρίθηκε (Brief) · Καταγράφηκε (DS §14) |
+| D-153 | Data attributes: `data-retreat-year` / `data-filter-year` / `data-countlabel` | `data-year` / `data-count` → **Απορρίφθηκε** (το footer script και το legacy main.js γράφουν πάνω τους, βρέθηκε στο QA) | Σταθερότητα | Υλοποιήθηκε |
+
 ## G. Υλικό
 
 | ID | Απόφαση | Εναλλακτικές / απορρίψεις | Γιατί | Κατάσταση |

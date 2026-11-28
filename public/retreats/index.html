@@ -80,6 +80,13 @@
      site.json → archive. The inline script at the end applies the shared date-state
      rule with the visitor's clock (see build.mjs → archive). -->
 <main id="main" class="site-main arc" data-archive>
+  <script>
+    /* Motion guard (Stage 05.1): the first-view reveal states are applied by CSS before the
+       first paint (v3.css §20.9), so nothing flashes; archive.js takes over and removes the
+       class. Fail-open: without archive.js the class is removed after 2.5s. */
+    document.documentElement.classList.add('arc-pre');
+    setTimeout(function () { if (!window.__arcMotion) document.documentElement.classList.remove('arc-pre'); }, 2500);
+  </script>
   
   <!-- template-parts/archive/intro.php · Editorial page introduction (Stage 05)
      Compact, typography-led: eyebrow, H1 (2nd line italic Clay), body, signature,
@@ -200,83 +207,101 @@
 </section>
 
 
-  <!-- template-parts/archive/past.php · «The Travel Archive» editorial index (Stage 05)
-     Completed retreats, newest first, no limit. Each entry is ONE link (no nested
-     interactive elements). Ready for grouping by year or pagination later
-     (WP: WP_Query ordered by meta end date, paginate_links() when needed). -->
+  <!-- template-parts/archive/past.php · «The Editorial Travel Library» (Stage 05.1)
+     Completed retreats, newest first, as a uniform 3-column grid of 4:5 covers
+     (2 columns on phones, 1 below 360px). 9 per page; crawlable pages
+     /retreats/page/N/ (WP: paginate_links() on the main query). Year filter only
+     when completed retreats span 2+ years (WP: ?year= → meta query on start).
+     Every candidate is in the markup; archive.js applies the visitor's clock, the
+     ?year= filter and the page, and swaps pages in place (history.pushState). -->
 
 
-<section class="arc-past" id="proigoumena" aria-labelledby="arc-past-title" data-arc-past>
+<section class="arc-past" id="proigoumena" aria-labelledby="arc-past-title" data-arc-past data-per-page="9" data-page="1">
   <header class="arc-past__head">
-    <p class="arc-past__eyebrow t-meta" data-reveal-up>ΠΡΟΗΓΟΥΜΕΝΑ ΤΑΞΙΔΙΑ</p>
-    <h2 class="arc-past__title" id="arc-past-title">
-      <span class="line-mask"><span class="line-mask__i" data-line>Μέρη που έγιναν</span></span>
-      <span class="line-mask"><em class="line-mask__i" data-line>αναμνήσεις.</em></span>
-    </h2>
+    <div class="arc-past__heading">
+      <p class="arc-past__eyebrow t-meta" data-reveal-up>ΠΡΟΗΓΟΥΜΕΝΑ ΤΑΞΙΔΙΑ</p>
+      <h2 class="arc-past__title" id="arc-past-title" tabindex="-1">
+        <span class="line-mask"><span class="line-mask__i" data-line>Μέρη που έγιναν</span></span>
+        <span class="line-mask"><em class="line-mask__i" data-line>αναμνήσεις.</em></span>
+      </h2>
+    </div>
+    <nav class="arc-years" aria-label="Έτος" data-arc-years data-all="Όλα τα έτη" hidden>
+      <p class="arc-years__label t-meta" aria-hidden="true">Έτος</p>
+      <ul data-arc-years-list>
+        <li><a class="arc-years__link" href="/retreats/#proigoumena" data-filter-year="" aria-current="true">Όλα τα έτη</a></li>
+        
+      </ul>
+    </nav>
   </header>
-  <ol class="arc-index">
-    <!-- template-parts/archive/entry.php · Archive entry (Stage 05)
-     One accessible link: number · landscape photo · dates · title · location · arrow.
-     «The Editorial Shift» on hover / keyboard focus (CSS only). -->
-<li class="arc-entry" data-past data-ends="2026-12-15T23:59:00.000Z">
+  <div class="arc-library" data-arc-library>
+    <ol class="arc-grid" data-arc-grid>
+      <!-- template-parts/archive/entry.php · Library entry (Stage 05.1)
+     One accessible link: 4:5 cover · dates + arrow · title · location, with a hairline.
+     «The Editorial Shift» on hover (fine pointers) and keyboard focus, CSS only.
+     data-ends / data-retreat-year feed (not data-year: the footer script rewrites every [data-year]) the visitor-clock, year and page logic in archive.js. -->
+<li class="arc-entry" data-past data-ends="2026-12-15T23:59:00.000Z" data-retreat-year="2026" hidden>
   <a class="arc-entry__link" href="/retreats/tenerife-2026/">
-    <span class="arc-entry__num t-meta" aria-hidden="true">04</span>
-    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAwAgCdASoQAAoAA4BaJaACdH8AF/2VSmplIAD+fpPNdQKvYvfaPfL+ftWmf0QkTenrkVezhfiqz2MBoAA=);aspect-ratio:2048/1272"><source type="image/avif" srcset="/assets/media/tenerife-teide-roques-640.avif 640w, /assets/media/tenerife-teide-roques-1024.avif 1024w, /assets/media/tenerife-teide-roques-1600.avif 1600w, /assets/media/tenerife-teide-roques-2048.avif 2048w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><source type="image/webp" srcset="/assets/media/tenerife-teide-roques-640.webp 640w, /assets/media/tenerife-teide-roques-1024.webp 1024w, /assets/media/tenerife-teide-roques-1600.webp 1600w, /assets/media/tenerife-teide-roques-2048.webp 2048w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><img src="/assets/media/tenerife-teide-roques-1024.webp" alt="Οι βραχώδεις σχηματισμοί Roques de García μπροστά στο ηφαίστειο Teide, στο Εθνικό Πάρκο της Τενερίφης" width="2048" height="1272" loading="lazy" decoding="async" data-full="/assets/media/tenerife-teide-roques-2048.webp"></picture></span>
-    <span class="arc-entry__text">
+    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAwAgCdASoQAAoAA4BaJaACdH8AF/2VSmplIAD+fpPNdQKvYvfaPfL+ftWmf0QkTenrkVezhfiqz2MBoAA=);aspect-ratio:2048/1272"><source type="image/avif" srcset="/assets/media/tenerife-teide-roques-640.avif 640w, /assets/media/tenerife-teide-roques-1024.avif 1024w, /assets/media/tenerife-teide-roques-1600.avif 1600w, /assets/media/tenerife-teide-roques-2048.avif 2048w" sizes="(min-width: 64em) min(30vw, 440px), (min-width: 48em) 31vw, (min-width: 22.5em) 46vw, 100vw"><source type="image/webp" srcset="/assets/media/tenerife-teide-roques-640.webp 640w, /assets/media/tenerife-teide-roques-1024.webp 1024w, /assets/media/tenerife-teide-roques-1600.webp 1600w, /assets/media/tenerife-teide-roques-2048.webp 2048w" sizes="(min-width: 64em) min(30vw, 440px), (min-width: 48em) 31vw, (min-width: 22.5em) 46vw, 100vw"><img src="/assets/media/tenerife-teide-roques-1024.webp" alt="Οι βραχώδεις σχηματισμοί Roques de García μπροστά στο ηφαίστειο Teide, στο Εθνικό Πάρκο της Τενερίφης" width="2048" height="1272" loading="lazy" decoding="async" data-full="/assets/media/tenerife-teide-roques-2048.webp"></picture></span>
+    <span class="arc-entry__meta">
       <span class="arc-entry__dates t-meta"><time datetime="2026-12-10T08:00:00+02:00">10–15 Δεκεμβρίου 2026</time></span>
-      <h3 class="arc-entry__title">Τενερίφη</h3>
-      <span class="arc-entry__loc">Ισπανία · Κανάριες Νήσοι</span>
+      <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
-    <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3 class="arc-entry__title">Τενερίφη</h3>
+    <span class="arc-entry__loc">Ισπανία · Κανάριες Νήσοι</span>
   </a>
 </li>
-<!-- template-parts/archive/entry.php · Archive entry (Stage 05)
-     One accessible link: number · landscape photo · dates · title · location · arrow.
-     «The Editorial Shift» on hover / keyboard focus (CSS only). -->
-<li class="arc-entry" data-past data-ends="2026-10-11T22:59:00.000Z">
+<!-- template-parts/archive/entry.php · Library entry (Stage 05.1)
+     One accessible link: 4:5 cover · dates + arrow · title · location, with a hairline.
+     «The Editorial Shift» on hover (fine pointers) and keyboard focus, CSS only.
+     data-ends / data-retreat-year feed (not data-year: the footer script rewrites every [data-year]) the visitor-clock, year and page logic in archive.js. -->
+<li class="arc-entry" data-past data-ends="2026-10-11T22:59:00.000Z" data-retreat-year="2026">
   <a class="arc-entry__link" href="/retreats/morocco-2026/">
-    <span class="arc-entry__num t-meta" aria-hidden="true">03</span>
-    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAwAA4BaJbACdAEOwU97cAD6WkcgxuR4xzWhVfqJ/G3qgiQ7fM49k6mUzj5BQAA=);aspect-ratio:4096/3116"><source type="image/avif" srcset="/assets/media/morocco-horses-beach-480.avif 480w, /assets/media/morocco-horses-beach-960.avif 960w, /assets/media/morocco-horses-beach-1600.avif 1600w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><source type="image/webp" srcset="/assets/media/morocco-horses-beach-480.webp 480w, /assets/media/morocco-horses-beach-960.webp 960w, /assets/media/morocco-horses-beach-1600.webp 1600w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><img src="/assets/media/morocco-horses-beach-960.webp" alt="Άλογα και καμήλες στην ακτή της Εσαουίρα" width="4096" height="3116" loading="lazy" decoding="async" data-full="/assets/media/morocco-horses-beach-1600.webp"></picture></span>
-    <span class="arc-entry__text">
+    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAwAA4BaJbACdAEOwU97cAD6WkcgxuR4xzWhVfqJ/G3qgiQ7fM49k6mUzj5BQAA=);aspect-ratio:4096/3116"><source type="image/avif" srcset="/assets/media/morocco-horses-beach-480.avif 480w, /assets/media/morocco-horses-beach-960.avif 960w, /assets/media/morocco-horses-beach-1600.avif 1600w" sizes="(min-width: 64em) min(30vw, 440px), (min-width: 48em) 31vw, (min-width: 22.5em) 46vw, 100vw"><source type="image/webp" srcset="/assets/media/morocco-horses-beach-480.webp 480w, /assets/media/morocco-horses-beach-960.webp 960w, /assets/media/morocco-horses-beach-1600.webp 1600w" sizes="(min-width: 64em) min(30vw, 440px), (min-width: 48em) 31vw, (min-width: 22.5em) 46vw, 100vw"><img src="/assets/media/morocco-horses-beach-960.webp" alt="Άλογα και καμήλες στην ακτή της Εσαουίρα" width="4096" height="3116" loading="lazy" decoding="async" data-full="/assets/media/morocco-horses-beach-1600.webp"></picture></span>
+    <span class="arc-entry__meta">
       <span class="arc-entry__dates t-meta"><time datetime="2026-10-06">6–11 Οκτωβρίου 2026</time></span>
-      <h3 class="arc-entry__title">Μαρόκο</h3>
-      <span class="arc-entry__loc">Εσαουίρα &amp; Μαρακές</span>
+      <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
-    <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3 class="arc-entry__title">Μαρόκο</h3>
+    <span class="arc-entry__loc">Εσαουίρα &amp; Μαρακές</span>
   </a>
 </li>
-<!-- template-parts/archive/entry.php · Archive entry (Stage 05)
-     One accessible link: number · landscape photo · dates · title · location · arrow.
-     «The Editorial Shift» on hover / keyboard focus (CSS only). -->
-<li class="arc-entry" data-past data-ends="2026-08-29T20:59:00.000Z">
+<!-- template-parts/archive/entry.php · Library entry (Stage 05.1)
+     One accessible link: 4:5 cover · dates + arrow · title · location, with a hairline.
+     «The Editorial Shift» on hover (fine pointers) and keyboard focus, CSS only.
+     data-ends / data-retreat-year feed (not data-year: the footer script rewrites every [data-year]) the visitor-clock, year and page logic in archive.js. -->
+<li class="arc-entry" data-past data-ends="2026-08-29T20:59:00.000Z" data-retreat-year="2026">
   <a class="arc-entry__link" href="/retreats/foinikounta-2026/">
-    <span class="arc-entry__num t-meta" aria-hidden="true">02</span>
-    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaACdMoADTqGKKY3skAD+6N0H3gGXbIdCG/OTJxt45DDIXvTBnqqncjab63XMcZ8zW8WO+DRTDlgYoTxftcAA);aspect-ratio:1126/1268"><source type="image/avif" srcset="/assets/media/mavrovouni-sup-480.avif 480w, /assets/media/mavrovouni-sup-960.avif 960w, /assets/media/mavrovouni-sup-1126.avif 1126w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><source type="image/webp" srcset="/assets/media/mavrovouni-sup-480.webp 480w, /assets/media/mavrovouni-sup-960.webp 960w, /assets/media/mavrovouni-sup-1126.webp 1126w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><img src="/assets/media/mavrovouni-sup-960.webp" alt="SUP yoga από ψηλά: σανίδες σε σχήμα λουλουδιού στη θάλασσα της Φοινικούντας" width="1126" height="1268" loading="lazy" decoding="async" data-full="/assets/media/mavrovouni-sup-1126.webp"></picture></span>
-    <span class="arc-entry__text">
+    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaACdMoADTqGKKY3skAD+6N0H3gGXbIdCG/OTJxt45DDIXvTBnqqncjab63XMcZ8zW8WO+DRTDlgYoTxftcAA);aspect-ratio:1126/1268"><source type="image/avif" srcset="/assets/media/mavrovouni-sup-480.avif 480w, /assets/media/mavrovouni-sup-960.avif 960w, /assets/media/mavrovouni-sup-1126.avif 1126w" sizes="(min-width: 64em) min(30vw, 440px), (min-width: 48em) 31vw, (min-width: 22.5em) 46vw, 100vw"><source type="image/webp" srcset="/assets/media/mavrovouni-sup-480.webp 480w, /assets/media/mavrovouni-sup-960.webp 960w, /assets/media/mavrovouni-sup-1126.webp 1126w" sizes="(min-width: 64em) min(30vw, 440px), (min-width: 48em) 31vw, (min-width: 22.5em) 46vw, 100vw"><img src="/assets/media/mavrovouni-sup-960.webp" alt="SUP yoga από ψηλά: σανίδες σε σχήμα λουλουδιού στη θάλασσα της Φοινικούντας" width="1126" height="1268" loading="lazy" decoding="async" data-full="/assets/media/mavrovouni-sup-1126.webp"></picture></span>
+    <span class="arc-entry__meta">
       <span class="arc-entry__dates t-meta"><time datetime="2026-08-28">28–29 Αυγούστου 2026</time></span>
-      <h3 class="arc-entry__title">Φοινικούντα</h3>
-      <span class="arc-entry__loc">Παραλία Μαυροβούνι · Μεσσηνία</span>
+      <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
-    <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3 class="arc-entry__title">Φοινικούντα</h3>
+    <span class="arc-entry__loc">Παραλία Μαυροβούνι · Μεσσηνία</span>
   </a>
 </li>
-<!-- template-parts/archive/entry.php · Archive entry (Stage 05)
-     One accessible link: number · landscape photo · dates · title · location · arrow.
-     «The Editorial Shift» on hover / keyboard focus (CSS only). -->
-<li class="arc-entry" data-past data-ends="2026-05-03T21:59:00.000Z">
+<!-- template-parts/archive/entry.php · Library entry (Stage 05.1)
+     One accessible link: 4:5 cover · dates + arrow · title · location, with a hairline.
+     «The Editorial Shift» on hover (fine pointers) and keyboard focus, CSS only.
+     data-ends / data-retreat-year feed (not data-year: the footer script rewrites every [data-year]) the visitor-clock, year and page logic in archive.js. -->
+<li class="arc-entry" data-past data-ends="2026-05-03T21:59:00.000Z" data-retreat-year="2026">
   <a class="arc-entry__link" href="/retreats/slovenia-2026/">
-    <span class="arc-entry__num t-meta" aria-hidden="true">01</span>
-    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoQABUAPu1krU2ppaSiMAgBMB2JYgCsAGleh9v0r26w+4AA/vYMuIBfCdNwtsHWRv0J5AmgrReu0N5NQghUNt4wfViCb/2ri4ZMOpuvSehy579W1uauOgAA);aspect-ratio:1170/1558"><source type="image/avif" srcset="/assets/media/slovenia-lake-480.avif 480w, /assets/media/slovenia-lake-960.avif 960w, /assets/media/slovenia-lake-1170.avif 1170w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><source type="image/webp" srcset="/assets/media/slovenia-lake-480.webp 480w, /assets/media/slovenia-lake-960.webp 960w, /assets/media/slovenia-lake-1170.webp 1170w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><img src="/assets/media/slovenia-lake-960.webp" alt="Η λίμνη Bled ένα συννεφιασμένο πρωινό" width="1170" height="1558" loading="lazy" decoding="async" data-full="/assets/media/slovenia-lake-1170.webp"></picture></span>
-    <span class="arc-entry__text">
+    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoQABUAPu1krU2ppaSiMAgBMB2JYgCsAGleh9v0r26w+4AA/vYMuIBfCdNwtsHWRv0J5AmgrReu0N5NQghUNt4wfViCb/2ri4ZMOpuvSehy579W1uauOgAA);aspect-ratio:1170/1558"><source type="image/avif" srcset="/assets/media/slovenia-lake-480.avif 480w, /assets/media/slovenia-lake-960.avif 960w, /assets/media/slovenia-lake-1170.avif 1170w" sizes="(min-width: 64em) min(30vw, 440px), (min-width: 48em) 31vw, (min-width: 22.5em) 46vw, 100vw"><source type="image/webp" srcset="/assets/media/slovenia-lake-480.webp 480w, /assets/media/slovenia-lake-960.webp 960w, /assets/media/slovenia-lake-1170.webp 1170w" sizes="(min-width: 64em) min(30vw, 440px), (min-width: 48em) 31vw, (min-width: 22.5em) 46vw, 100vw"><img src="/assets/media/slovenia-lake-960.webp" alt="Η λίμνη Bled ένα συννεφιασμένο πρωινό" width="1170" height="1558" loading="lazy" decoding="async" data-full="/assets/media/slovenia-lake-1170.webp"></picture></span>
+    <span class="arc-entry__meta">
       <span class="arc-entry__dates t-meta"><time datetime="2026-04-28">28 Απριλίου – 3 Μαΐου 2026</time></span>
-      <h3 class="arc-entry__title">Σλοβενία</h3>
-      <span class="arc-entry__loc">Λίμνη Bled &amp; Λιουμπλιάνα</span>
+      <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
-    <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3 class="arc-entry__title">Σλοβενία</h3>
+    <span class="arc-entry__loc">Λίμνη Bled &amp; Λιουμπλιάνα</span>
   </a>
 </li>
 
-  </ol>
+    </ol>
+  </div>
+  <div class="arc-pager-wrap" data-arc-pager-wrap data-label="Σελίδες προηγούμενων ταξιδιών" data-pagelabel="Σελίδα" data-of="από" data-countlabel="ταξίδια" data-prev="Προηγούμενη σελίδα" data-next="Επόμενη σελίδα" hidden>
+    <p class="arc-pager__status t-meta" aria-live="polite" data-arc-status></p>
+    
+  </div>
 </section>
 
 
@@ -311,6 +336,66 @@
   <script>
     /* Shared date-state rule (same as the homepage): upcoming = start > now,
        in progress = start <= now <= end, completed = end < now. Runs before first paint. */
+    /* The Editorial Travel Library (Stage 05.1): 9 per page, year filter when 2+ years.
+       State lives in the URL: /retreats/page/N/?year=YYYY (crawlable, shareable, history).
+       render() is also used by archive.js for in-place page changes. */
+    function library(sec, items) {
+      var per = parseInt(sec.getAttribute('data-per-page'), 10) || 9;
+      var L = { sec: sec, items: items, per: per };
+      var years = [];
+      items.forEach(function (el) { var y = el.getAttribute('data-retreat-year'); if (years.indexOf(y) < 0) years.push(y); });
+      years.sort(function (a, b) { return b - a; });
+      L.years = years;
+      L.url = function (page, year) {
+        return (page > 1 ? '/retreats/page/' + page + '/' : '/retreats/') + (year ? '?year=' + year : '');
+      };
+      L.read = function () {
+        var p = /\/page\/(\d+)\/?$/.exec(location.pathname), q = /[?&]year=(\d{4})/.exec(location.search);
+        var year = q && years.indexOf(q[1]) > -1 ? q[1] : '';
+        return { page: p ? parseInt(p[1], 10) : 1, year: year };
+      };
+      L.render = function (st) {
+        var list = items.filter(function (el) { return !st.year || el.getAttribute('data-retreat-year') === st.year; });
+        var pages = Math.max(1, Math.ceil(list.length / per));
+        var page = Math.min(Math.max(1, st.page), pages);
+        items.forEach(function (el) { el.hidden = true; });
+        list.slice((page - 1) * per, page * per).forEach(function (el) { el.hidden = false; });
+        // year filter: only with completed retreats in 2+ calendar years
+        var yn = sec.querySelector('[data-arc-years]');
+        if (years.length > 1) {
+          yn.hidden = false;
+          var ul = yn.querySelector('[data-arc-years-list]'), html = '';
+          [''].concat(years).forEach(function (y) {
+            html += '<li><a class="arc-years__link" href="' + L.url(1, y) + '#proigoumena" data-filter-year="' + y + '"' + (y === st.year ? ' aria-current="true"' : '') + '>' + (y || yn.getAttribute('data-all')) + '</a></li>';
+          });
+          ul.innerHTML = html;
+        } else yn.hidden = true;
+        // pager: prev · 1 … n-1 n n+1 … last · next (none with 9 or fewer)
+        var wrap = sec.querySelector('[data-arc-pager-wrap]'), lab = wrap.dataset;
+        var status = wrap.querySelector('[data-arc-status]'), nav = wrap.querySelector('[data-arc-pager]');
+        if (pages < 2) { if (nav) nav.remove(); status.textContent = ''; wrap.hidden = true; }
+        else {
+          wrap.hidden = false;
+          var nums = [1, pages, page - 1, page, page + 1].filter(function (n, i, a) { return n >= 1 && n <= pages && a.indexOf(n) === i; }).sort(function (a, b) { return a - b; });
+          var arrow = function (d) { return '<svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="' + (d < 0 ? 'M19 6H1.5M7 1 1.5 6 7 11' : 'M1 6h17.5M13 1l5.5 5-5.5 5') + '" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+          var h = page > 1 ? '<a class="arc-pager__step" href="' + L.url(page - 1, st.year) + '#proigoumena" rel="prev" aria-label="' + lab.prev + '" data-page="' + (page - 1) + '">' + arrow(-1) + '</a>' : '<span class="arc-pager__step is-off" aria-hidden="true">' + arrow(-1) + '</span>';
+          h += '<ol class="arc-pager__list">';
+          nums.forEach(function (n, i) {
+            if (i && n - nums[i - 1] > 1) h += '<li class="arc-pager__gap" aria-hidden="true">…</li>';
+            h += '<li><a class="arc-pager__num" href="' + L.url(n, st.year) + '#proigoumena" data-page="' + n + '"' + (n === page ? ' aria-current="page"' : '') + '><span class="sr-only">' + lab.pagelabel + ' </span>' + n + '</a></li>';
+          });
+          h += '</ol>';
+          h += page < pages ? '<a class="arc-pager__step" href="' + L.url(page + 1, st.year) + '#proigoumena" rel="next" aria-label="' + lab.next + '" data-page="' + (page + 1) + '">' + arrow(1) + '</a>' : '<span class="arc-pager__step is-off" aria-hidden="true">' + arrow(1) + '</span>';
+          if (!nav) { nav = document.createElement('nav'); nav.className = 'arc-pager'; nav.setAttribute('data-arc-pager', ''); nav.setAttribute('aria-label', lab.label); wrap.appendChild(nav); }
+          nav.innerHTML = h;
+          status.textContent = lab.pagelabel + ' ' + page + ' ' + lab.of + ' ' + pages + ' · ' + list.length + ' ' + lab.countlabel;
+        }
+        L.state = { page: page, year: st.year, pages: pages };
+        return L.state;
+      };
+      L.render(L.read());
+      return L;
+    }
     (function (m) {
       var now = Date.now();
       var t = function (el, a) { return Date.parse(el.getAttribute(a)); };
@@ -331,11 +416,12 @@
         if (t(el, 'data-starts') <= now && t(el, 'data-ends') >= now) return true; el.remove(); return false;
       });
       if (!live.length) rm('[data-arc-ongoing]');
-      // completed: reverse chronological (sorted by the build), no limit
+      // completed: reverse chronological (sorted by the build) → The Editorial Travel Library
       var past = all('[data-past]').filter(function (el) {
         if (t(el, 'data-ends') < now) return true; el.remove(); return false;
       });
       if (!past.length) rm('[data-arc-past]');
+      else window.somaLibrary = library(m.querySelector('[data-arc-past]'), past);
       // the anchor navigation follows the content
       if (!up.length) rm('[data-anchor="upcoming"]');
       if (!past.length) rm('[data-anchor="past"]');
