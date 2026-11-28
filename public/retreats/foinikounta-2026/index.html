@@ -153,23 +153,42 @@
   <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Επόμενη">→</button>
 </dialog>
 
-<footer class="site-footer">
-  <div class="site-footer__top">
-    <a class="site-footer__brand" href="/" aria-label="Soma Retreat Lab, αρχική"><svg class="logo site-footer__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma"><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000"/></svg></a>
-    <p class="site-footer__tag"><span>Το σώμα γίνεται η γέφυρα.</span> <span>Ο νους ησυχάζει.</span> <span>Η ψυχή θυμάται.</span> </p>
-  </div>
-  <div class="site-footer__cols">
-    <nav aria-label="Πλοήγηση υποσέλιδου">
-      <ul><li><a class="link" href="/">Αρχική</a></li><li><a class="link" href="/retreats/">Ταξίδια</a></li><li><a class="link" href="/omada/">Το Soma</a></li><li><a class="link" href="/epikoinonia/">Επικοινωνία</a></li></ul>
+<!-- footer.php · v3 Stage 03 · The Final Signature
+     Deep Earth. Only confirmed details: no invented contact data or social URLs
+     (the e-mail in site.json is still a placeholder and is not shown). -->
+<footer class="signature">
+  <div class="signature__inner">
+    <div class="signature__brand">
+      <a class="signature__logo-link" href="/" aria-label="Soma Retreat Lab, αρχική"><svg class="logo signature__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma"><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000"/></svg></a>
+      <p class="signature__phrase">The Art of Feeling Alive.</p>
+    </div>
+    <nav class="signature__nav" aria-label="Πλοήγηση υποσέλιδου">
+      <div class="signature__group">
+        <p class="signature__label t-meta">Soma</p>
+        <ul>
+          <li><a class="signature__link" href="/retreats/">Ταξίδια</a></li>
+          <li><a class="signature__link" href="/omada/">Το Soma</a></li>
+          <li><a class="signature__link" href="/praktika/">Συχνές ερωτήσεις</a></li>
+          <li><a class="signature__link" href="/epikoinonia/">Επικοινωνία</a></li>
+        </ul>
+      </div>
+      <div class="signature__group">
+        <p class="signature__label t-meta">Ακολούθησέ μας</p>
+        <ul>
+          <li><a class="signature__link" href="https://www.instagram.com/soma.retreatlab/" rel="noopener" target="_blank">Instagram<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a></li>
+        </ul>
+      </div>
+      <div class="signature__group">
+        <p class="signature__label t-meta">Πληροφορίες</p>
+        <ul><li><a class="signature__link" href="/politiki-aporritou/">Πολιτική απορρήτου</a></li><li><a class="signature__link" href="/oroi-symmetochis/">Όροι συμμετοχής</a></li></ul>
+      </div>
     </nav>
-    <ul>
-      <li><a class="link" href="/praktika/">Συχνές ερωτήσεις</a></li>
-      <li><a class="link" href="https://www.instagram.com/soma.retreatlab/" rel="noopener" target="_blank">Instagram</a></li>
-      <li><a class="link" href="mailto:hello@example.com">hello@example.com</a></li>
-    </ul>
-    <ul><li><a class="link" href="/politiki-aporritou/">Πολιτική απορρήτου</a></li><li><a class="link" href="/oroi-symmetochis/">Όροι συμμετοχής</a></li></ul>
   </div>
-  <p class="site-footer__legal">© 2026 Soma Retreat Lab</p>
+  <div class="signature__base">
+    <p>© <span data-year>2026</span> Soma Retreat Lab</p>
+    <p>Δημιουργία ιστοσελίδας: <a class="signature__link" href="https://michalismerkouris.com/" rel="noopener" target="_blank">Μιχάλης Μερκούρης<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a></p>
+  </div>
+  <script>document.querySelectorAll('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>

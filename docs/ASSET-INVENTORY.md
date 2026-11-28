@@ -1,6 +1,6 @@
 # Soma Retreat Lab · Asset Inventory
 
-*Τελευταία ενημέρωση: Stage 02.1, 28/11/2026*
+*Τελευταία ενημέρωση: Stage 03, 28/11/2026*
 
 ## Κανόνες
 - **Originals:** τα αρχικά αρχεία στα `images/`, `videos/`, `text/`, `images-generic/` **δεν τροποποιούνται ποτέ** και είναι gitignored.
@@ -40,6 +40,22 @@
 | Κεφ. 01 Κινήσου | `chapter-move` | `images-generic/Concept A-02.jpg` (2048×1365) | Διάταση σε βράχια, ηλιοβασίλεμα | Generic · προσωρινό | Πραγματικό yoga/pilates/surf |
 | Κεφ. 02 Ανακάλυψε | `chapter-explore` | `images-generic/Concept C-08.jpg` (1800×1200) | Πεζοπόροι σε κορυφογραμμή | Generic · προσωρινό | Πραγματική εξερεύνηση |
 | Κεφ. 03 Μοιράσου | `chapter-share` | `images-generic/Photography & Video Direction_03-The People.jpg` (1410×940, trim 4px δεξιά λόγω φωτεινής γραμμής στην άκρη) | Γέλια γύρω από τραπέζι | Generic · προσωρινό | Πραγματικό δείπνο/παρέα από retreat |
+
+### 2.0 Αρχική · Stage 03 (όλα αυθεντικά Soma, από το Instagram)
+| Ενότητα | Slug | Original | Περιεχόμενο | Σημείωση |
+| --- | --- | --- | --- | --- |
+| Travel Collection · Μαρόκο | `morocco-sunset-quad` | `images/snapgram.io_download-file-9346a9ug.jpg` (3492×4096) | Γουρούνα στην αμμουδιά, στο ηλιοβασίλεμα | — |
+| Travel Collection · Φοινικούντα | `mavrovouni-sup` | `images/snapgram.io_download-file-0xf8d7us.jpg` (1126×1268, crop κάτω 10%) | SUP «λουλούδι» από ψηλά | **Φωτ. Nikos Tsiak: επιβεβαίωση δικαιωμάτων** |
+| Travel Collection · Σλοβενία | `slovenia-river` | `images/1795813853260.publer.com.jpg` (1440×1918) | Πράσινο φαράγγι με ποτάμι | — |
+| Memory Wall 01 | `morocco-surf-crew` | `images/snapgram.io_abk6xjy5olps.jpg` | Ομάδα surf με σημαία και σκύλο | caption «Μαρόκο» |
+| Memory Wall 02 | `slovenia-dinner` | `images/1795814021241.publer.com.jpg` | Δείπνο της ομάδας | caption «Σλοβενία» |
+| Memory Wall 03 | `moment-vintgar.mp4` (576×720, 6″, 835 KB) | `videos/1795813857019.publer.com.mp4` (4″–10″) | Πεζοπορία στο μονοπάτι του Vintgar | `tools/make-moment-loops.cjs` |
+| Memory Wall 04 | `slovenia-walk` | `images/1795813860272.publer.com.jpg` | Το βουνό μέσα από ένα κρύσταλλο | Το alt διορθώθηκε (ήταν ανακατεμένο από τη v1) |
+| Memory Wall 05 | `morocco-horses` | `images/snapgram.io_ggizheldgofl.jpg` | Ιππασία στην παραλία | caption «Μαρόκο» |
+| Memory Wall 06 | `slovenia-pilates` | `images/1795814015223.publer.com.jpg` | Pilates στο λιβάδι | — |
+| Memory Wall 07 | `slovenia-bridge` | `images/1795813851276.publer.com.jpg` | Χέρια ανοιχτά στη γέφυρα | caption «Σλοβενία» |
+| Memory Wall 08 | `slovenia-swans` | `images/1795813953229.publer.com.jpg` | Κύκνοι τη νύχτα | — |
+| Human Portraits | — | — | **Placeholder** (αρχικό γράμμα, «Φωτογραφία σύντομα») | **Λείπουν πορτρέτα του Κωνσταντίνου και της Δέσποινας** |
 
 ### 2.1 Φωτογραφίες του hero film (montage, `tools/make-hero-film.cjs`)
 Όλες από `images-generic/`, με αυτή τη σειρά:
@@ -81,12 +97,15 @@
 | `images-generic/Concept A-07.jpg` | 414px, πολύ μικρή |
 | `images-generic/Section 03 - Your Next Escape.jpg` (Los Gigantes) | 1400px, αρκετά μικρή για full-bleed. Υποψήφια για σελίδα Τενερίφης |
 
-## 5. Τι χρειάζεται από τον πελάτη
-1. **Brand film:** οριζόντιο, 16:9, 1080p/4K, χωρίς κείμενα. Ιδανικά πλάνα από όλα τα retreats.
-2. **Φωτογραφίες υψηλής ανάλυσης**, με δικαιώματα χρήσης, για:
+## 5. Τι χρειάζεται από τον πελάτη (εκκρεμότητες φωτογραφικού υλικού)
+1. **Πορτρέτα Κωνσταντίνου και Δέσποινας:** κάθετα (4:5), φυσικό φως, υψηλή ανάλυση, με επιβεβαίωση ότι μπορούν να δημοσιευτούν.
+2. **Brand film:** οριζόντιο, 16:9, 1080p/4K, χωρίς κείμενα. Ιδανικά πλάνα από όλα τα retreats.
+3. **Φωτογραφίες υψηλής ανάλυσης** για αντικατάσταση των generic της αρχικής:
    - Τενερίφη (πανοραμική)
    - κίνηση (yoga/pilates/surf/SUP)
    - εξερεύνηση
-   - παρέα και τραπέζι
-3. **Επιβεβαίωση δικαιωμάτων** για τη φωτογραφία του Nikos Tsiak.
-4. **Οριζόντια βίντεο** (προαιρετικά), για τις σκηνές του Living Canvas.
+   - παρέα / τραπέζι
+   - φιλοσοφία
+4. **Originals (όχι από Instagram)** των φωτογραφιών και του βίντεο του Memory Wall και του Travel Collection. Τα τωρινά είναι από κινητό (1440px) ή Instagram (720p).
+5. **Επιβεβαίωση δικαιωμάτων** για τη φωτογραφία του Nikos Tsiak (Φοινικούντα).
+6. **Οριζόντια βίντεο** (προαιρετικά), για τις σκηνές του Living Canvas.

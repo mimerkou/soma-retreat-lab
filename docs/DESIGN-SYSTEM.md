@@ -1,6 +1,6 @@
 # Soma Retreat Lab · Design System
 
-*Πηγή αλήθειας: `public/assets/css/v3.css` · Τελευταία ενημέρωση: Stage 02, 28/11/2026*
+*Πηγή αλήθειας: `public/assets/css/v3.css` · Τελευταία ενημέρωση: Stage 03, 28/11/2026*
 
 Το v3.css φορτώνεται μετά το legacy `main.css`. Τα tokens της v2 δείχνουν στα αντίστοιχα της v3, οπότε όλο το site έχει μία παλέτα και μία οικογένεια γραμματοσειρών. Στο WordPress τα tokens μπορούν να περάσουν στο `theme.json` (palette, fontFamilies, fontSizes, spacing).
 
@@ -111,11 +111,24 @@
 | **Destination cover** (`.dest`) | `front/destination.html` | Panoramic cover με τυπογραφία μέσα στην εικόνα | δυναμικό: εμφανίζεται / αφαιρείται |
 | **Editorial collage** (`.phil`) | `front/philosophy.html` | 12-col σύνθεση με ambient frame, φωτογραφία, Flow Line | — |
 | **Living Canvas** (`.canvas`) | `front/experience.html` | Τρεις σκηνές, HUD (eyebrow, `01 / 03`, segments) | `.is-pinned` (desktop), stacked (mobile / reduced / no-JS) |
+| **Line mask** (`.line-mask`) | v3.css §13 | Μάσκα για masked reveal γραμμών τίτλου, με χώρο για τόνους και κάτω σκέλη | — |
+| **Travel Collection** (`.trips`, `.trip`) | `front/travel-collection.html` | Overflow-aware σειρά: portrait frames 5 / 4 / 3 στήλες, meta (αριθμός Clay + ημερομηνίες), τίτλος Didot + βέλος | hover: zoom 1.04 + βέλος +6px · focus-visible · controls μόνο σε overflow (`disabled` στα άκρα) |
+| **Portrait** (`.portrait`) | `front/people.html` | Πορτρέτο 4:5 με όνομα από κάτω. Placeholder: αρχικό γράμμα + σημείωση + διακεκομμένο πλαίσιο | photo / placeholder |
+| **Memory Wall** (`.moments`, `.moment--NN`) | `front/moments.html` | Θέσεις ανά σειρά στη λίστα (01–08), αναλογίες 3:2 / 4:5 / 1:1, caption meta | βίντεο: pause/play (`film-toggle--compact`) |
+| **Invitation** (`.invite-v3`) | `front/invitation.html` | Atlantic Green, Linen τίτλος H1, italic Warm Sand, Flow Line, Travelling Line on-dark | δυναμικό CTA |
+| **Signature footer** (`.signature`) | `partials/footer.html` | Deep Earth: logo Linen, φράση italic Warm Sand, 3 ομάδες συνδέσμων, γραμμή 14% Linen, base με © και credit | hover Warm Sand · focus-visible Warm Sand |
 
 **Reusable CTA με δεδομένα:**
 `{{#with obj}}{{> template-parts/global/travelling-line.html}}{{/with}}`, όπου το `obj` έχει `label`, `url`, `variant`. Στο WordPress γίνεται `get_template_part( 'template-parts/global/travelling-line', null, $args )`.
 
 ---
+
+### Χρώμα ανά ενότητα (Stage 03)
+| Επιφάνεια | Χρήση | Κείμενο / contrast (υπολογισμένο) |
+| --- | --- | --- |
+| Warm Sand | Human Portraits | Deep Earth 10.18:1 (κείμενο, eyebrow) · Clay 3.77:1 (μόνο στο μεγάλο italic του H2, AA large) · Wild Sage 4.29:1 → **δεν χρησιμοποιείται** για μικρό κείμενο εδώ |
+| Atlantic Green | Invitation | Linen 8.39:1 · Warm Sand 6.62:1 |
+| Deep Earth | Footer | Linen 12.90:1 · Warm Sand 10.18:1 · Soft Stone 9.30:1 (σε 72–80% opacity για labels/base) |
 
 ## 6. Κανόνες accessibility (ισχύουν παντού)
 - **Semantic HTML:** landmarks, ένα H1 ανά σελίδα, λογική ιεραρχία headings (H2 ανά ενότητα, H3 ανά κεφάλαιο).

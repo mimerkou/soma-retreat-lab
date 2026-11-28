@@ -215,8 +215,16 @@ const nextCovers = ordered
   .filter(r => r.published !== false && r.cover && Date.parse(r.start) > BUILT_AT)
   .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
   .map(r => ({ ...r, startsAt: new Date(Date.parse(r.start)).toISOString() }));
+// Travel Collection: completed retreats, newest first. Every published, non-draft,
+// non-cancelled retreat with an end date and a collection photo is rendered; the inline
+// script in travel-collection.html keeps only those that have really ended (visitor's
+// clock), at most site.home.collection.max, and removes the section if none.
+const collection = [...all]
+  .filter(r => r.published !== false && !['draft', 'cancelled'].includes(r.status) && r.end && r.collectionImage)
+  .sort((a, b) => Date.parse(b.end) - Date.parse(a.end))
+  .map(r => ({ ...r, endsAt: new Date(Date.parse(r.end)).toISOString() }));
 const base = {
-  site, upcoming, next, past, nextCovers,
+  site, upcoming, next, past, nextCovers, collection,
   latest: past.slice(0, 3),
   retreats: [...upcoming, ...past],
   // hero photo strip: one photo per retreat, in travel order

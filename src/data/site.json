@@ -13,7 +13,13 @@
   },
   "home": {
     "_comment": "Ενότητες αρχικής (v3 Stage 02). WordPress: πεδία της σελίδας αρχικής (native meta boxes).",
-    "destination": { "eyebrow": "Η ΕΠΟΜΕΝΗ ΑΠΟΔΡΑΣΗ", "cta": { "label": "Ανακάλυψε το retreat", "variant": "on-dark" } },
+    "destination": {
+      "eyebrow": "Η ΕΠΟΜΕΝΗ ΑΠΟΔΡΑΣΗ",
+      "cta": {
+        "label": "Ανακάλυψε το retreat",
+        "variant": "on-dark"
+      }
+    },
     "philosophy": {
       "eyebrow": "Η ΦΙΛΟΣΟΦΙΑ ΜΑΣ",
       "title": "Δεν είναι μόνο",
@@ -22,7 +28,10 @@
         "Στο Soma συνδυάζουμε το ταξίδι με την κίνηση, την επαφή με τη φύση και τη χαρά της συνύπαρξης.",
         "Δημιουργούμε εμπειρίες που μας βγάζουν από τη ρουτίνα και μας φέρνουν πιο κοντά σε όσα μας κάνουν να νιώθουμε όμορφα."
       ],
-      "cta": { "label": "Γνώρισε το Soma", "url": "/omada/" },
+      "cta": {
+        "label": "Γνώρισε το Soma",
+        "url": "/omada/"
+      },
       "photo": "phil-friends-meadow",
       "ambient": "ambient-together",
       "ambientLabel": "Βίντεο χωρίς ήχο: η ομάδα του Soma περπατά και γελά σε δασικό δρόμο στη Σλοβενία"
@@ -30,24 +39,171 @@
     "experience": {
       "eyebrow": "Η ΕΜΠΕΙΡΙΑ SOMA",
       "chapters": [
-        { "key": "move", "num": "01", "title": "Κινήσου.", "text": "Βρες τη χαρά της κίνησης.", "meta": "Yoga · Pilates · Surf · SUP", "image": "chapter-move" },
-        { "key": "explore", "num": "02", "title": "Ανακάλυψε.", "text": "Δες τον κόσμο με διαφορετικά μάτια.", "meta": "Φύση · Πεζοπορία · Πολιτισμός", "image": "chapter-explore" },
-        { "key": "share", "num": "03", "title": "Μοιράσου.", "text": "Ζήσε στιγμές που αποκτούν αξία όταν τις μοιράζεσαι.", "meta": "Άνθρωποι · Παρέα · Κοινές εμπειρίες", "image": "chapter-share" }
+        {
+          "key": "move",
+          "num": "01",
+          "title": "Κινήσου.",
+          "text": "Βρες τη χαρά της κίνησης.",
+          "meta": "Yoga · Pilates · Surf · SUP",
+          "image": "chapter-move"
+        },
+        {
+          "key": "explore",
+          "num": "02",
+          "title": "Ανακάλυψε.",
+          "text": "Δες τον κόσμο με διαφορετικά μάτια.",
+          "meta": "Φύση · Πεζοπορία · Πολιτισμός",
+          "image": "chapter-explore"
+        },
+        {
+          "key": "share",
+          "num": "03",
+          "title": "Μοιράσου.",
+          "text": "Ζήσε στιγμές που αποκτούν αξία όταν τις μοιράζεσαι.",
+          "meta": "Άνθρωποι · Παρέα · Κοινές εμπειρίες",
+          "image": "chapter-share"
+        }
       ]
+    },
+    "collection": {
+      "eyebrow": "ΤΑΞΙΔΙΑ ΠΟΥ ΕΧΟΥΜΕ ΖΗΣΕΙ",
+      "title": "Κάθε ταξίδι,",
+      "titleEm": "μια ιστορία.",
+      "cta": {
+        "label": "Όλα τα ταξίδια",
+        "url": "/retreats/"
+      },
+      "max": 4
+    },
+    "people": {
+      "eyebrow": "ΟΙ ΑΝΘΡΩΠΟΙ ΤΟΥ SOMA",
+      "title": "Όλα ξεκινούν",
+      "titleEm": "από τους ανθρώπους.",
+      "body": "Μια κοινή αγάπη για την κίνηση, τα ταξίδια και τις εμπειρίες που φέρνουν τους ανθρώπους πιο κοντά.",
+      "_comment": "Οι φωτογραφίες λείπουν: δεν υπάρχουν επιβεβαιωμένα πορτρέτα στο υλικό. photo: null → προσωρινό placeholder.",
+      "members": [
+        {
+          "name": "Κωνσταντίνος",
+          "initial": "Κ",
+          "photo": null
+        },
+        {
+          "name": "Δέσποινα",
+          "initial": "Δ",
+          "photo": null
+        }
+      ],
+      "cta": {
+        "label": "Γνώρισέ μας καλύτερα",
+        "url": "/omada/"
+      }
+    },
+    "moments": {
+      "eyebrow": "SOMA MOMENTS",
+      "title": "Οι στιγμές που",
+      "titleEm": "παίρνουμε μαζί μας.",
+      "phrase": "Η ομορφιά βρίσκεται κάπου ανάμεσα.",
+      "cta": {
+        "label": "Ακολούθησε τις στιγμές μας",
+        "url": "https://www.instagram.com/soma.retreatlab/",
+        "external": true
+      },
+      "_comment": "Μόνο αυθεντικό υλικό Soma (Instagram). Θέση στη σύνθεση = σειρά στη λίστα. Captions: μόνο ο τόπος, όπου είναι γνωστός.",
+      "items": [
+        {
+          "image": "morocco-surf-crew",
+          "caption": "Μαρόκο"
+        },
+        {
+          "image": "slovenia-dinner",
+          "caption": "Σλοβενία"
+        },
+        {
+          "video": "moment-vintgar",
+          "label": "Βίντεο χωρίς ήχο: πεζοπορία στο ξύλινο μονοπάτι του φαραγγιού Vintgar"
+        },
+        {
+          "image": "slovenia-walk"
+        },
+        {
+          "image": "morocco-horses",
+          "caption": "Μαρόκο"
+        },
+        {
+          "image": "slovenia-pilates"
+        },
+        {
+          "image": "slovenia-bridge",
+          "caption": "Σλοβενία"
+        },
+        {
+          "image": "slovenia-swans"
+        }
+      ]
+    },
+    "invitation": {
+      "title": [
+        "Κάπου εκεί έξω,",
+        "μας περιμένει"
+      ],
+      "titleEm": "η επόμενη ιστορία.",
+      "body": "Ο επόμενος προορισμός. Οι άνθρωποι που δεν έχουμε γνωρίσει ακόμη. Οι στιγμές που δεν έχουμε ζήσει.",
+      "ctaUpcoming": {
+        "label": "Έλα μαζί μας",
+        "variant": "on-dark"
+      },
+      "ctaNone": {
+        "label": "Κράτησέ με ενήμερο",
+        "url": "/epikoinonia/?retreat=next",
+        "variant": "on-dark"
+      }
     }
   },
-  "tagline": ["Το σώμα γίνεται η γέφυρα.", "Ο νους ησυχάζει.", "Η ψυχή θυμάται."],
+  "tagline": [
+    "Το σώμα γίνεται η γέφυρα.",
+    "Ο νους ησυχάζει.",
+    "Η ψυχή θυμάται."
+  ],
   "invite": "Σε προσκαλούμε να το ζήσεις μαζί μας.",
   "instagram": "https://www.instagram.com/soma.retreatlab/",
   "whatsapp": "/epikoinonia/",
   "email": "hello@example.com",
   "nav": [
-    { "key": "retreats", "label": "Ταξίδια", "href": "/retreats/" },
-    { "key": "team", "label": "Το Soma", "href": "/omada/" }
+    {
+      "key": "retreats",
+      "label": "Ταξίδια",
+      "href": "/retreats/"
+    },
+    {
+      "key": "team",
+      "label": "Το Soma",
+      "href": "/omada/"
+    }
   ],
-  "cta": { "key": "contact", "label": "Επικοινωνία", "href": "/epikoinonia/" },
+  "cta": {
+    "key": "contact",
+    "label": "Επικοινωνία",
+    "href": "/epikoinonia/"
+  },
   "legal": [
-    { "key": "privacy", "label": "Πολιτική απορρήτου", "href": "/politiki-aporritou/" },
-    { "key": "terms", "label": "Όροι συμμετοχής", "href": "/oroi-symmetochis/" }
-  ]
+    {
+      "key": "privacy",
+      "label": "Πολιτική απορρήτου",
+      "href": "/politiki-aporritou/"
+    },
+    {
+      "key": "terms",
+      "label": "Όροι συμμετοχής",
+      "href": "/oroi-symmetochis/"
+    }
+  ],
+  "footer": {
+    "signature": "The Art of Feeling Alive.",
+    "credit": {
+      "label": "Δημιουργία ιστοσελίδας",
+      "name": "Μιχάλης Μερκούρης",
+      "url": "https://michalismerkouris.com/"
+    },
+    "_comment": "Μόνο επιβεβαιωμένα στοιχεία. Το email (site.email) είναι placeholder και δεν εμφανίζεται στο footer."
+  }
 }

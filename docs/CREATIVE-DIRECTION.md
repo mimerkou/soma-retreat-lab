@@ -1,6 +1,6 @@
 # Soma Retreat Lab · Creative Direction
 
-*Ισχύει από: v3.0 (Stage 01) · Τελευταία ενημέρωση: Stage 02, 28/11/2026*
+*Ισχύει από: v3.0 (Stage 01) · Τελευταία ενημέρωση: Stage 03, 28/11/2026*
 *Κατάσταση: η κατεύθυνση δόθηκε στο brief του Μιχάλη για τη v3.0. Το Stage 01 που την εφαρμόζει έχει εγκριθεί.*
 
 ---
@@ -53,9 +53,19 @@
 | 2 | Destination Takeover | Full-bleed panoramic campaign cover | Υψηλή, στατική | «Πού πάμε τώρα» |
 | 3 | More Than a Journey | Editorial collage σε Linen | Ήρεμη | Ανάσα: η φιλοσοφία |
 | 4 | Living Canvas | Immersive cinematic chapters | Κορύφωση | Τι θα ζήσεις |
-| 5+ | Ημερολόγιο, memories, κάλεσμα, footer | Σε επόμενα stages | — | Απόδειξη και κλείσιμο |
+| 5 | The Travel Collection | Σειρά portrait frames σε 5 / 4 / 3 στήλες | Ήρεμη | Απόδειξη: πού έχουμε πάει |
+| 6 | Human Portraits | Κεντρική σύνθεση, δύο ισότιμα πορτρέτα, σε Warm Sand | Προσωπική | Εμπιστοσύνη: ποιοι είμαστε |
+| 7 | The Memory Wall | Ελεύθερο ημερολόγιο ταξιδιού, 8 αυθεντικά media | Ζωντανή | Αυθεντικότητα: τι ζήσαμε |
+| 8 | A Personal Invitation | Τυπογραφικό κλείσιμο σε Atlantic Green | Συναισθηματική | Κάλεσμα |
+| 9 | The Final Signature | Footer σε Deep Earth | Υπογραφή | Κλείσιμο |
 
 **Συνοχή χωρίς επανάληψη:** κοινή τυπογραφία, παλέτα, grid, ίδιο perimeter (`--edge`) στα media, κοινό CTA (The Travelling Line) και κοινή motion language.
+
+### Stage 03: «Collect Moments, Not Just Destinations»
+- Το δεύτερο μισό της αρχικής μεταφέρει την έμφαση από την κινηματογραφική εμπειρία στους **ανθρώπους**, στην **αυθεντικότητα** και στην **εμπιστοσύνη**.
+- **Λιγότερη κίνηση.** Χωρίς νέα pins και χωρίς fullscreen.
+- **Μόνο αυθεντικό υλικό Soma** στο Travel Collection και στο Memory Wall.
+- **Placeholders εκεί που λείπει υλικό,** αντί για stock πρόσωπα.
 
 ## 7. Motion character
 - **Ρυθμός:** αργός, μαλακός, κινηματογραφικός. Easing `expo.out` / `power2` και `cubic-bezier(.22,1,.36,1)` στα micro-interactions.

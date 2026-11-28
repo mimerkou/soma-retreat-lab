@@ -1,20 +1,39 @@
-<footer class="site-footer">
-  <div class="site-footer__top">
-    <a class="site-footer__brand" href="/" aria-label="{{site.name}}, αρχική">{{logo "site-footer__logo"}}</a>
-    <p class="site-footer__tag">{{#each site.tagline}}<span>{{this}}</span> {{/each}}</p>
-  </div>
-  <div class="site-footer__cols">
-    <nav aria-label="Πλοήγηση υποσέλιδου">
-      <ul><li><a class="link" href="/">Αρχική</a></li>{{#each nav}}<li><a class="link" href="{{href}}">{{label}}</a></li>{{/each}}<li><a class="link" href="{{cta.href}}">{{cta.label}}</a></li></ul>
+<!-- footer.php · v3 Stage 03 · The Final Signature
+     Deep Earth. Only confirmed details: no invented contact data or social URLs
+     (the e-mail in site.json is still a placeholder and is not shown). -->
+<footer class="signature">
+  <div class="signature__inner">
+    <div class="signature__brand">
+      <a class="signature__logo-link" href="/" aria-label="{{site.name}}, αρχική">{{logo "signature__logo"}}</a>
+      <p class="signature__phrase">{{site.footer.signature}}</p>
+    </div>
+    <nav class="signature__nav" aria-label="Πλοήγηση υποσέλιδου">
+      <div class="signature__group">
+        <p class="signature__label t-meta">Soma</p>
+        <ul>
+          <li><a class="signature__link" href="/retreats/">Ταξίδια</a></li>
+          <li><a class="signature__link" href="/omada/">Το Soma</a></li>
+          <li><a class="signature__link" href="/praktika/">Συχνές ερωτήσεις</a></li>
+          <li><a class="signature__link" href="{{site.cta.href}}">{{site.cta.label}}</a></li>
+        </ul>
+      </div>
+      <div class="signature__group">
+        <p class="signature__label t-meta">Ακολούθησέ μας</p>
+        <ul>
+          <li><a class="signature__link" href="{{site.instagram}}" rel="noopener" target="_blank">Instagram<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a></li>
+        </ul>
+      </div>
+      <div class="signature__group">
+        <p class="signature__label t-meta">Πληροφορίες</p>
+        <ul>{{#each site.legal}}<li><a class="signature__link" href="{{href}}">{{label}}</a></li>{{/each}}</ul>
+      </div>
     </nav>
-    <ul>
-      <li><a class="link" href="/praktika/">Συχνές ερωτήσεις</a></li>
-      <li><a class="link" href="{{site.instagram}}" rel="noopener" target="_blank">Instagram</a></li>
-      <li><a class="link" href="mailto:{{site.email}}">{{site.email}}</a></li>
-    </ul>
-    <ul>{{#each site.legal}}<li><a class="link" href="{{href}}">{{label}}</a></li>{{/each}}</ul>
   </div>
-  <p class="site-footer__legal">© {{year}} {{site.name}}</p>
+  <div class="signature__base">
+    <p>© <span data-year>{{year}}</span> {{site.name}}</p>
+    <p>{{site.footer.credit.label}}: <a class="signature__link" href="{{site.footer.credit.url}}" rel="noopener" target="_blank">{{site.footer.credit.name}}<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a></p>
+  </div>
+  <script>document.querySelectorAll('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>

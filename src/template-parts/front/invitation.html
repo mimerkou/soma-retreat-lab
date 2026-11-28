@@ -1,0 +1,30 @@
+<!-- template-parts/front/invitation.php · v3 Stage 03 · A Personal Invitation
+     Typography-led closing on Atlantic Green. Dynamic CTA: if a published retreat
+     has not started yet → «Έλα μαζί μας» to that retreat; otherwise «Κράτησέ με
+     ενήμερο» to the contact form with "future retreats" preselected (?retreat=next).
+     Every option is rendered; the inline script keeps the right one (visitor's clock).
+     No newsletter sign-up is simulated. Data: site.json → home.invitation, retreats.json. -->
+{{#with site.home.invitation}}
+<section class="invite-v3" aria-labelledby="invite-title" data-invite>
+  <svg class="invite-v3__flow" viewBox="0 0 40 120" aria-hidden="true" focusable="false"><path data-invite-flow pathLength="1" d="M22 2 C 8 30, 34 52, 20 78 C 12 94, 18 108, 20 118"/></svg>
+  <h2 class="invite-v3__title" id="invite-title">
+    {{#each title}}<span class="line-mask"><span class="line-mask__i" data-line>{{this}}</span></span> {{/each}}<span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span>
+  </h2>
+  <p class="invite-v3__body" data-reveal-up>{{body}}</p>
+  <div class="invite-v3__cta" data-reveal-up data-invite-ctas>
+    {{#each nextCovers}}<div data-invite-cta data-starts="{{startsAt}}"{{#unless @first}} hidden{{/unless}}>{{#with site.home.invitation.ctaUpcoming}}{{> template-parts/global/travelling-line.html}}{{/with}}</div>{{/each}}
+    <div data-invite-cta data-fallback{{#if nextCovers}} hidden{{/if}}>{{#with ctaNone}}{{> template-parts/global/travelling-line.html}}{{/with}}</div>
+  </div>
+</section>
+<script>
+  (function (s) {
+    var now = Date.now(), shown = null;
+    s.querySelectorAll('[data-invite-cta]:not([data-fallback])').forEach(function (el) {
+      var ok = !shown && Date.parse(el.getAttribute('data-starts')) > now;
+      if (ok) { shown = el; el.hidden = false; } else el.remove();
+    });
+    var fb = s.querySelector('[data-fallback]');
+    if (shown) fb.remove(); else fb.hidden = false;
+  })(document.currentScript.previousElementSibling);
+</script>
+{{/with}}

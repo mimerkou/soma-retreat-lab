@@ -1,6 +1,6 @@
 Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |# Soma Retreat Lab · Project Report
 
-*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 02.1*
+*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 03*
 *Repo: https://github.com/mimerkou/soma-retreat-lab (branch `main`) · Review URL: https://soma-retreat-lab.netlify.app/*
 
 Αυτό είναι το κεντρικό έγγραφο του project. Τα υπόλοιπα αρχεία του φακέλου `docs/` το συμπληρώνουν (βλ. §8). Θα χρησιμοποιηθεί ως βάση για το τελικό Project Design & Development Report προς τον πελάτη.
@@ -19,7 +19,7 @@
 | **Ροή εργασίας** | Πρωτότυπο HTML/CSS/JS σε GitHub + Netlify → custom WordPress theme |
 | **Plugins** | Κανένα πληρωμένο (όχι ACF Pro). Native CPT, `register_post_meta`, meta boxes |
 | **Στόχος χρόνου** | Online σε περίπου 15 ημέρες από τις 27/11/2026 |
-| **Τρέχουσα φάση** | v3.0, staged process. Τα Stage 01 και Stage 02 έχουν εγκριθεί. Οι τελικές βελτιώσεις του Stage 02.1 είναι υλοποιημένες και περιμένουν review. Το Stage 03 δεν έχει ξεκινήσει |
+| **Τρέχουσα φάση** | v3.0, staged process. Τα Stage 01, 02 και 02.1 έχουν εγκριθεί. Το Stage 03 (δεύτερο μισό της αρχικής + footer) είναι υλοποιημένο και αναμένει review. Οι εσωτερικές σελίδες δεν έχουν επανασχεδιαστεί ακόμα |
 | **Production** | `main` → Netlify (site id `f1c26d65-…`), build `node build.mjs`, publish `public/` |
 
 ---
@@ -36,6 +36,7 @@
 | 28/11 | v3.0 Stage 02 | Destination Takeover, More Than a Journey, Living Canvas | `66ce6d4`, `4a2963e` |
 | 28/11 | Τεκμηρίωση | Φάκελος `docs/` | `bcff79d` |
 | 28/11 | v3.0 Stage 02.1 | Τελικές βελτιώσεις: απόσταση hero → προορισμός, νέα media στη φιλοσοφία, ροή του Living Canvas | βλ. `STAGE-02-REPORT.md` §14 |
+| 28/11 | v3.0 Stage 03 | Travel Collection, Human Portraits, Memory Wall, Personal Invitation, Final Signature (footer) | βλ. `STAGE-03-REPORT.md` |
 
 **Σύνοψη των εκδόσεων:**
 - **v1.0 / v1.1:** απορρίφθηκαν από τον Μιχάλη. Αιτίες: δεν κλιμακωνόταν σε πολλά retreats, το logo δεν ήταν ίδιο με το original, υπήρχαν απότομες αλλαγές χρωμάτων, hover εικόνες πάνω σε κείμενο και 3D σφαίρα χωρίς λόγο.
@@ -51,13 +52,14 @@
 | Σειρά | Ενότητα | Stage | Κατάσταση |
 | --- | --- | --- | --- |
 | 1 | Header + Asymmetric Split Hero + Expanding Frame + Travelling Line CTA | 01 | Εγκεκριμένο |
-| 2 | Destination Takeover | 02 | Εγκεκριμένο (Stage 02). Οι βελτιώσεις του 02.1 περιμένουν review |
-| 3 | More Than a Journey | 02 | Εγκεκριμένο (Stage 02). Οι βελτιώσεις του 02.1 περιμένουν review |
-| 4 | Living Canvas · Cinematic Chapters | 02 | Εγκεκριμένο (Stage 02). Οι βελτιώσεις του 02.1 περιμένουν review |
-| 5 | Ημερολόγιο (προηγούμενα retreats) | — | Προσωρινά η ενότητα v2 |
-| 6 | Gallery / memories | — | Προσωρινά η ενότητα v2 |
-| 7 | Closing invitation | — | Προσωρινά η ενότητα v2 |
-| 8 | Footer | — | Προσωρινά το footer v2, με το σύστημα v3 |
+| 2 | Destination Takeover | 02 / 02.1 | Εγκεκριμένο |
+| 3 | More Than a Journey | 02 / 02.1 | Εγκεκριμένο |
+| 4 | Living Canvas · Cinematic Chapters | 02 / 02.1 | Εγκεκριμένο |
+| 5 | The Travel Collection | 03 | Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση |
+| 6 | Human Portraits | 03 | Υλοποιημένο (placeholders πορτρέτων), αναμένει έγκριση |
+| 7 | The Memory Wall | 03 | Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση |
+| 8 | A Personal Invitation | 03 | Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση |
+| 9 | Footer · The Final Signature (όλες οι σελίδες) | 03 | Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση |
 
 Οι εσωτερικές σελίδες (`/retreats/`, `/retreats/<slug>/`, `/omada/`, `/praktika/`, `/epikoinonia/`, νομικά, 404) έχουν το header v3 και την τυπογραφία/παλέτα v3, αλλά διάταξη v2. Θα επανασχεδιαστούν σε επόμενα stages.
 
@@ -113,15 +115,17 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 
 ### Αποφάσεις
 - [x] Έγκριση του Stage 02 (28/11).
-- [ ] Review των βελτιώσεων Stage 02.1.
+- [x] Έγκριση του Stage 02.1 (28/11).
+- [ ] Review του Stage 03.
 - [ ] **Τιμή Μαρόκου:** «800 € + αεροπορικά» ή «1.100 € τελική»; Τα posts διαφέρουν.
 - [ ] Αν θα μείνουν τα βίντεο οθόνης (7,5 MB + 6,2 MB) μέσα στο repo ή θα μεταφερθούν αλλού.
 
 ### Υλικό από τον πελάτη
+- [ ] **Πορτρέτα Κωνσταντίνου και Δέσποινας** (σήμερα placeholders στην αρχική).
 - [ ] **Πραγματικό brand film:** οριζόντιο, 16:9, 1080p ή 4K, χωρίς κείμενα. Το hero film σήμερα είναι προσωρινό montage από generic φωτογραφίες.
 - [ ] **Πραγματικές φωτογραφίες** Τενερίφης, κίνησης, εξερεύνησης και παρέας, για αντικατάσταση των generic (`ASSET-INVENTORY.md`).
 - [ ] **Άδειες χρήσης** για κάθε generic φωτογραφία που θα μείνει, και για τη φωτογραφία του Nikos Tsiak.
-- [ ] Email και τηλέφωνο/WhatsApp (σήμερα placeholders). Το Instagram έχει μπει.
+- [ ] Email και τηλέφωνο/WhatsApp (σήμερα placeholders, γι' αυτό δεν εμφανίζονται στο footer). Το Instagram έχει μπει.
 - [ ] Τενερίφη: τιμή, πρόγραμμα, τι περιλαμβάνεται.
 - [ ] Η ομάδα: κείμενα και φωτογραφίες.
 - [ ] Όροι συμμετοχής, πολιτική ακυρώσεων και στοιχεία επιχείρησης για τα νομικά.
@@ -136,10 +140,8 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 - [ ] WordPress: CPT, meta boxes, enqueue, handler φόρμας.
 
 ### Επόμενα stages (προτεινόμενα, όχι εγκεκριμένα)
-1. Αρχική: ημερολόγιο retreats, memories, closing invitation, footer.
-2. Σελίδα retreat (single) και αρχείο retreats.
-3. Το Soma, Πρακτικά, Επικοινωνία.
-4. Μετατροπή σε WordPress theme.
+1. Εσωτερικές σελίδες: αρχείο retreats, σελίδα retreat, Το Soma, Πρακτικά, Επικοινωνία.
+2. Μετατροπή σε WordPress theme.
 
 ---
 
@@ -161,9 +163,10 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 | `DESIGN-SYSTEM.md` | Tokens, τυπογραφία, grid, components, motion, accessibility |
 | `DECISION-LOG.md` | Αποφάσεις, εναλλακτικές, απορρίψεις, κατάσταση κάθε απόφασης |
 | `STAGE-01-REPORT.md` | Header & hero |
-| `STAGE-02-REPORT.md` | Destination, Philosophy & Cinematic Chapters |
+| `STAGE-02-REPORT.md` | Destination, Philosophy & Cinematic Chapters (+ 02.1) |
+| `STAGE-03-REPORT.md` | Journeys, People & Memories + footer |
 | `ASSET-INVENTORY.md` | Όλα τα media, προέλευση, χρήση, τι πρέπει να αντικατασταθεί |
-| `screenshots/stage-01/`, `screenshots/stage-02/` | Screenshots και recordings ανά stage |
+| `screenshots/stage-01/`, `stage-02/`, `stage-02.1/`, `stage-03/` | Screenshots και recordings ανά stage |
 | `archive/` | Οι αρχικές αναφορές του Stage 01 και η αναφορά της v2.0, όπως παραδόθηκαν τότε |
 
 ---

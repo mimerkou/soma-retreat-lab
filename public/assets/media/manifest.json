@@ -119,7 +119,7 @@
       "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JbACdABBsBguohQBg/iX0APjRXUYNx+HxIlow29gxN7oe4vo7QXPHqRqJgzvyeRrSv60swQk0GMZ0L2G2XASBjGtX1/UzgAA="
     },
     "slovenia-alps": {
-      "alt": "Ιουλιανές Άλπεις πάνω από ξύλινη καλύβα",
+      "alt": "Η ομάδα περπατά σε δασικό μονοπάτι",
       "width": 1440,
       "height": 1918,
       "widths": [
@@ -163,7 +163,7 @@
       "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYgCdMoR3ABxAihax7AAA/qIbOoCphhdm6nyp3WvcVvcgy4jm4B5A374Oq4MorLbXdC9VgyAAAA=="
     },
     "slovenia-walk": {
-      "alt": "Η ομάδα περπατά σε δασικό μονοπάτι",
+      "alt": "Το βουνό και το δάσος μέσα από ένα κρύσταλλο",
       "width": 1440,
       "height": 1918,
       "widths": [
@@ -174,7 +174,7 @@
       "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoQABUAPu1kqU2ppaQiMAgBMB2JaACdMoR8eB0UCKweySA4AN01x2gr+8MGBks36RgOvsAWi1w7udMT3E39MDaOXCE+DkCIYXghbnpEAAA="
     },
     "slovenia-lens": {
-      "alt": "Το βουνό μέσα από ένα κρύσταλλο",
+      "alt": "Ψηλά δέντρα και βουνό στις Ιουλιανές Άλπεις",
       "width": 1440,
       "height": 1918,
       "widths": [
@@ -388,6 +388,13 @@
       "width": 360,
       "height": 450,
       "kb": 513
+    },
+    "moment-vintgar": {
+      "src": "moment-vintgar.mp4",
+      "poster": "moment-vintgar-poster.webp",
+      "width": 576,
+      "height": 720,
+      "kb": 835
     }
   }
 }

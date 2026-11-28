@@ -3,6 +3,7 @@
   "retreats": [
     {
       "slug": "tenerife-2026",
+      "end": "2026-12-15T23:59:00+00:00",
       "status": "upcoming",
       "published": true,
       "cover": {
@@ -45,6 +46,9 @@
     },
     {
       "slug": "morocco-2026",
+      "published": true,
+      "end": "2026-10-11T23:59:00+01:00",
+      "collectionImage": "morocco-sunset-quad",
       "status": "past",
       "chapter": "03",
       "title": "Μαρόκο",
@@ -72,6 +76,9 @@
     },
     {
       "slug": "foinikounta-2026",
+      "published": true,
+      "end": "2026-08-29T23:59:00+03:00",
+      "collectionImage": "mavrovouni-sup",
       "status": "past",
       "chapter": "02",
       "title": "Φοινικούντα",
@@ -98,6 +105,9 @@
     },
     {
       "slug": "slovenia-2026",
+      "published": true,
+      "end": "2026-05-03T23:59:00+02:00",
+      "collectionImage": "slovenia-river",
       "status": "past",
       "chapter": "01",
       "title": "Σλοβενία",

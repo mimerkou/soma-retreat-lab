@@ -1,0 +1,33 @@
+<!-- template-parts/front/people.php · v3 Stage 03 · Human Portraits
+     Centred editorial composition on Warm Sand: two equal portraits with a controlled
+     vertical offset, names underneath, one shared sentence and the Travelling Line.
+     No titles, roles or biographies are invented. Data: site.json → home.people.
+     photo: null → a clearly marked TEMPORARY placeholder (no confirmed portraits yet). -->
+{{#with site.home.people}}
+<section class="people-v3" aria-labelledby="people-title">
+  <header class="people-v3__head">
+    <p class="people-v3__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
+    <h2 class="people-v3__title" id="people-title"><span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span> <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span></h2>
+  </header>
+  <ul class="people-v3__list">
+    {{#each members}}
+    <li class="portrait" data-portrait>
+      <figure class="portrait__fig">
+        <div class="portrait__frame" data-portrait-frame>
+          {{#if photo}}{{img photo "(min-width: 64em) 30vw, 44vw" "portrait__img"}}{{else}}
+          <div class="portrait__placeholder" role="img" aria-label="Προσωρινό placeholder: η φωτογραφία του/της {{name}} δεν έχει προστεθεί ακόμη">
+            <span class="portrait__initial" aria-hidden="true">{{initial}}</span>
+            <span class="portrait__note t-meta" aria-hidden="true">Φωτογραφία σύντομα</span>
+          </div>{{/if}}
+        </div>
+        <figcaption class="portrait__name">{{name}}</figcaption>
+      </figure>
+    </li>
+    {{/each}}
+  </ul>
+  <div class="people-v3__foot" data-reveal-up>
+    <p class="people-v3__body">{{body}}</p>
+    {{#with cta}}{{> template-parts/global/travelling-line.html}}{{/with}}
+  </div>
+</section>
+{{/with}}

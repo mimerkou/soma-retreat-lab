@@ -1,0 +1,37 @@
+<!-- template-parts/front/moments.php · v3 Stage 03 · Soma Moments / The Memory Wall
+     A curated travel journal: real Soma photos and short ambient loops of different
+     sizes and orientations on the 12-column grid, one typographic phrase, discreet
+     place captions. Position in the composition = order in site.json → home.moments.items. -->
+{{#with site.home.moments}}
+<section class="moments" aria-labelledby="moments-title" data-moments>
+  <div class="moments__grid">
+    <header class="moments__head">
+      <p class="moments__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
+      <h2 class="moments__title" id="moments-title"><span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span> <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span></h2>
+    </header>
+    {{#each items}}
+    <figure class="moment moment--{{@num}}{{#if video}} moment--video{{/if}}" data-moment{{#if video}} data-ambient{{/if}}>
+      <div class="moment__frame" data-moment-frame>
+        {{#if image}}{{img image "(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw" "moment__img"}}{{/if}}
+        {{#if video}}{{ambient video "moment__video" label}}
+        <button class="film-toggle film-toggle--compact" type="button" aria-pressed="false" aria-label="Αναπαραγωγή βίντεο" data-ambient-toggle>
+          <span class="film-toggle__icon" aria-hidden="true">
+            <svg class="i-pause" viewBox="0 0 10 10"><rect x="1.5" y="1" width="2.2" height="8"/><rect x="6.3" y="1" width="2.2" height="8"/></svg>
+            <svg class="i-play" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>
+          </span>
+        </button>{{/if}}
+      </div>
+      {{#if caption}}<figcaption class="moment__caption t-meta">{{caption}}</figcaption>{{/if}}
+    </figure>
+    {{/each}}
+    <p class="moments__phrase" data-reveal-up>{{phrase}}</p>
+    <div class="moments__cta" data-reveal-up>
+      <a class="soma-link" href="{{cta.url}}" rel="noopener" target="_blank">
+        <span class="soma-link__label">{{cta.label}}<span class="sr-only"> (Instagram, ανοίγει σε νέα καρτέλα)</span></span>
+        <svg class="soma-link__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="soma-link__track" aria-hidden="true"><span class="soma-link__traveller"></span></span>
+      </a>
+    </div>
+  </div>
+</section>
+{{/with}}

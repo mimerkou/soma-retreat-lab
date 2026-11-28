@@ -1,0 +1,50 @@
+<!-- template-parts/front/travel-collection.php · v3 Stage 03 · The Travel Collection
+     Completed retreats as an editorial collection of portrait frames (5 / 4 / 3 of 12
+     columns, different vertical alignments). Data: retreats.json (published, end,
+     collectionImage). All candidates are rendered newest first; the inline script
+     after the section keeps only retreats that have really ended (visitor's clock),
+     at most `max`, and removes the section when there are none. Prev/next controls
+     and the progress line appear only when the row actually overflows. -->
+{{#if collection}}
+{{#with site.home.collection}}
+<section class="trips" aria-labelledby="trips-title" data-trips data-max="{{max}}">
+  <header class="trips__head">
+    <div class="trips__heading">
+      <p class="trips__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
+      <h2 class="trips__title" id="trips-title"><span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span> <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span></h2>
+    </div>
+    <div class="trips__cta" data-reveal-up>{{#with cta}}{{> template-parts/global/travelling-line.html}}{{/with}}</div>
+  </header>
+
+  <div class="trips__viewport" data-trips-viewport>
+    <ul class="trips__track" data-trips-track aria-label="Ολοκληρωμένα ταξίδια">
+      {{#each collection}}
+      <li class="trip" data-trip data-ends="{{endsAt}}">
+        <a class="trip__link" href="{{url}}">
+          <span class="trip__frame" data-trip-frame>{{img collectionImage "(min-width: 64em) 40vw, (min-width: 48em) 46vw, 78vw" "trip__img"}}</span>
+          <span class="trip__meta t-meta"><span class="trip__num">{{chapter}}</span><span class="trip__dates">{{dates}}</span></span>
+          <span class="trip__title">{{title}}<svg class="trip__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+
+  <div class="trips__controls" data-trips-controls hidden>
+    <button class="trips__btn" type="button" data-trips-prev aria-label="Προηγούμενα ταξίδια"><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M19 6H1.5M7 1L1.5 6 7 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="trips__progress" aria-hidden="true"><span class="trips__progress-bar" data-trips-bar></span></span>
+    <button class="trips__btn" type="button" data-trips-next aria-label="Επόμενα ταξίδια"><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</section>
+<script>
+  (function (s) {
+    var now = Date.now(), max = parseInt(s.getAttribute('data-max'), 10) || 4, kept = 0;
+    s.querySelectorAll('[data-trip]').forEach(function (el) {
+      var done = Date.parse(el.getAttribute('data-ends')) < now;
+      if (done && kept < max) kept++; else el.remove();
+    });
+    if (!kept) s.remove(); else s.setAttribute('data-trips-count', kept);
+  })(document.currentScript.previousElementSibling);
+</script>
+{{/with}}
+{{/if}}

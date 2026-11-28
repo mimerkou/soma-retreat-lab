@@ -22,7 +22,7 @@
   const headerH = () => (header ? header.offsetHeight : 0);
 
   /* ---------- 1. Ambient loop ------------------------------------------ */
-  document.querySelectorAll('[data-phil-ambient]').forEach(fig => {
+  document.querySelectorAll('[data-ambient]').forEach(fig => { // philosophy loop + Memory Wall loops
     const video = fig.querySelector('[data-ambient-video]');
     const toggle = fig.querySelector('[data-ambient-toggle]');
     if (!video || !toggle) return;
@@ -42,6 +42,72 @@
       else if (!e.isIntersecting && !video.paused) video.pause();
     }, { threshold: 0.25 }).observe(video);
   });
+
+
+  /* ==========================================================================
+     Stage 03 — calmer second half: no pins, no forced horizontal scroll.
+     ========================================================================== */
+
+  /* ---------- 5. Travel Collection: overflow-aware row ------------------ */
+  // Controls exist only when the row really overflows (e.g. 4 trips on desktop,
+  // or any narrow screen). Native scroll + swipe + snap; prev/next move by one
+  // trip; optional mouse drag that never turns a drag into a click.
+  const trips = document.querySelector('[data-trips]');
+  if (trips) {
+    const vp = trips.querySelector('[data-trips-viewport]');
+    const controls = trips.querySelector('[data-trips-controls]');
+    const prev = trips.querySelector('[data-trips-prev]');
+    const next = trips.querySelector('[data-trips-next]');
+    const bar = trips.querySelector('[data-trips-bar]');
+    const items = () => [...trips.querySelectorAll('[data-trip]')];
+    const max = () => vp.scrollWidth - vp.clientWidth;
+    const sync = () => {
+      const overflow = max() > 2;
+      controls.hidden = !overflow;
+      if (!overflow) return;
+      const m = max();
+      prev.disabled = vp.scrollLeft <= 2;
+      next.disabled = vp.scrollLeft >= m - 2;
+      const visible = vp.clientWidth / vp.scrollWidth;
+      bar.style.width = (visible * 100).toFixed(2) + '%';
+      bar.style.transform = `translateX(${((vp.scrollLeft / m) * ((1 - visible) / visible) * 100).toFixed(2)}%)`;
+    };
+    const step = dir => {
+      const left = vp.getBoundingClientRect().left;
+      const pad = parseFloat(getComputedStyle(vp).paddingLeft) || 0;
+      const list = items();
+      const target = dir > 0
+        ? list.find(el => el.getBoundingClientRect().left - left - pad > 8)
+        : [...list].reverse().find(el => el.getBoundingClientRect().left - left - pad < -8);
+      if (target) vp.scrollBy({ left: target.getBoundingClientRect().left - left - pad, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    vp.addEventListener('scroll', sync, { passive: true });
+    new ResizeObserver(sync).observe(vp);
+    sync();
+
+    // mouse drag (touch already scrolls natively)
+    let down = null, dragged = false;
+    vp.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || max() <= 2) return;
+      down = { x: e.clientX, left: vp.scrollLeft }; dragged = false;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      if (!dragged && Math.abs(dx) > 6) { dragged = true; vp.classList.add('is-dragging'); }
+      if (dragged) vp.scrollLeft = down.left - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = null;
+      if (dragged) requestAnimationFrame(() => vp.classList.remove('is-dragging'));
+    });
+    vp.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+    vp.addEventListener('dragstart', e => e.preventDefault());
+  }
+
 
   const { gsap, ScrollTrigger } = window;
   if (!gsap || !ScrollTrigger) return;
@@ -203,4 +269,54 @@
       s.classList.remove('is-pinned');
     };
   });
+  /* ---------- 6. Stage 03 motion: refined, once, no pins ------------------ */
+  const stage3 = () => {
+    // masked heading lines + calm fade-up of supporting copy, per section
+    document.querySelectorAll('.trips, .people-v3, .moments, .invite-v3').forEach(sec => {
+      const lines = sec.querySelectorAll('[data-line]');
+      const ups = sec.querySelectorAll('[data-reveal-up]');
+      gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 75%', once: true } })
+        .from(lines, { yPercent: 120, duration: 1.2, ease: 'expo.out', stagger: 0.1 })
+        .from(ups, { opacity: 0, y: 14, duration: 0.9, ease: 'power2.out', stagger: 0.08 }, 0.25);
+    });
+
+    // Travel Collection: frames open upwards, one after the other
+    const frames = document.querySelectorAll('[data-trip-frame]');
+    if (frames.length) {
+      gsap.fromTo(frames, { clipPath: 'inset(100% 0% 0% 0%)' }, {
+        clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.inOut', stagger: 0.12,
+        scrollTrigger: { trigger: '[data-trips-track]', start: 'top 80%', once: true },
+      });
+    }
+
+    // Portraits: simple reveal, the second follows
+    const portraits = document.querySelectorAll('[data-portrait-frame]');
+    if (portraits.length) {
+      gsap.fromTo(portraits, { clipPath: 'inset(100% 0% 0% 0%)' }, {
+        clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.inOut', stagger: 0.18,
+        scrollTrigger: { trigger: portraits[0], start: 'top 82%', once: true },
+      });
+    }
+
+    // Memory Wall: natural staggered appearance as each media enters
+    ScrollTrigger.batch('[data-moment]', {
+      start: 'top 88%', once: true,
+      onEnter: els => gsap.from(els, { opacity: 0, y: 28, duration: 1.1, ease: 'power2.out', stagger: 0.12 }),
+    });
+    // selective, subtle parallax on the two landscape memories only
+    document.querySelectorAll('.moment--01 .media, .moment--05 .media').forEach(m => {
+      gsap.fromTo(m, { yPercent: -3, scale: 1.06 }, {
+        yPercent: 3, scale: 1.06, ease: 'none',
+        scrollTrigger: { trigger: m.closest('[data-moment]'), start: 'top bottom', end: 'bottom top', scrub: true },
+      });
+    });
+
+    // Invitation: the organic line draws itself before the words
+    const flow = document.querySelector('[data-invite-flow]');
+    if (flow) {
+      gsap.fromTo(flow, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut',
+        scrollTrigger: { trigger: flow, start: 'top 85%', once: true } });
+    }
+  };
+  mm.add('(prefers-reduced-motion: no-preference)', stage3);
 })();

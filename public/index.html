@@ -177,7 +177,7 @@
     </header>
 
     <div class="phil__side">
-      <figure class="phil__ambient" data-phil-ambient>
+      <figure class="phil__ambient" data-phil-ambient data-ambient>
         <div class="phil__ambient-inner" data-phil-ambient-inner>
           <video class="phil__video" muted loop playsinline preload="none" width="360" height="450" poster="/assets/media/ambient-together-poster.webp" aria-label="Βίντεο χωρίς ήχο: η ομάδα του Soma περπατά και γελά σε δασικό δρόμο στη Σλοβενία" data-ambient-video><source src="/assets/media/ambient-together.mp4" type="video/mp4"></video>
         </div>
@@ -283,147 +283,311 @@
 </section>
 
 
+  <!-- template-parts/front/travel-collection.php · v3 Stage 03 · The Travel Collection
+     Completed retreats as an editorial collection of portrait frames (5 / 4 / 3 of 12
+     columns, different vertical alignments). Data: retreats.json (published, end,
+     collectionImage). All candidates are rendered newest first; the inline script
+     after the section keeps only retreats that have really ended (visitor's clock),
+     at most `max`, and removes the section when there are none. Prev/next controls
+     and the progress line appear only when the row actually overflows. -->
 
-  <!-- Below: v2.0 sections, kept temporarily until their own v3 stage
-       (past retreats, memories, closing invitation) -->
-  <section class="journal" aria-labelledby="journal-title">
-  <header class="section-head">
-    <p class="eyebrow" data-reveal>Ημερολόγιο</p>
-    <h2 class="h2" id="journal-title" data-split>Κάθε ταξίδι, <em>ένα κεφάλαιο.</em></h2>
+
+<section class="trips" aria-labelledby="trips-title" data-trips data-max="4">
+  <header class="trips__head">
+    <div class="trips__heading">
+      <p class="trips__eyebrow t-meta" data-reveal-up>ΤΑΞΙΔΙΑ ΠΟΥ ΕΧΟΥΜΕ ΖΗΣΕΙ</p>
+      <h2 class="trips__title" id="trips-title"><span class="line-mask"><span class="line-mask__i" data-line>Κάθε ταξίδι,</span></span> <span class="line-mask"><em class="line-mask__i" data-line>μια ιστορία.</em></span></h2>
+    </div>
+    <div class="trips__cta" data-reveal-up><!-- The Travelling Line CTA with data (template-parts/global/travelling-line.php).
+     Context: label, url, optional variant ("on-dark"). Same markup and CSS as soma-link.html. -->
+<a class="soma-link" href="/retreats/">
+  <span class="soma-link__label">Όλα τα ταξίδια</span>
+  <svg class="soma-link__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="soma-link__track" aria-hidden="true"><span class="soma-link__traveller"></span></span>
+</a>
+</div>
   </header>
 
-  
-    <article class="chapter" aria-labelledby="ch-morocco-2026">
-  <div class="chapter__media">
-    <a href="/retreats/morocco-2026/" class="chapter__img chapter__img--main" data-mask tabindex="-1" aria-hidden="true"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoQABMAPu1iqU2ppaOiMAgBMB2JYgCdMoACsOLzJFo9RpQAypIesDbMGxsKdz2wpy0KfpTMmSEuwV92HxtHwUpUZ4FTfVX4AAA=);aspect-ratio:3492/4096"><source type="image/avif" srcset="/assets/media/morocco-sunset-quad-480.avif 480w, /assets/media/morocco-sunset-quad-960.avif 960w, /assets/media/morocco-sunset-quad-1600.avif 1600w" sizes="(min-width: 900px) 40vw, 92vw"><source type="image/webp" srcset="/assets/media/morocco-sunset-quad-480.webp 480w, /assets/media/morocco-sunset-quad-960.webp 960w, /assets/media/morocco-sunset-quad-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw"><img src="/assets/media/morocco-sunset-quad-960.webp" alt="Βόλτα με γουρούνα στην παραλία της Εσαουίρα στο ηλιοβασίλεμα" width="3492" height="4096" loading="lazy" decoding="async" data-full="/assets/media/morocco-sunset-quad-1600.webp"></picture></a>
-    <div class="chapter__img chapter__img--side" data-mask data-parallax="1"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAwAA4BaJZACdACynN1jcbAA/e9mDrAzn3PyrKoMGSug1P6ECRWnwxYb/rkjRSlQzCUXOOClVEAA);aspect-ratio:4096/3103"><source type="image/avif" srcset="/assets/media/morocco-surf-crew-480.avif 480w, /assets/media/morocco-surf-crew-960.avif 960w, /assets/media/morocco-surf-crew-1600.avif 1600w" sizes="(min-width: 900px) 18vw, 44vw"><source type="image/webp" srcset="/assets/media/morocco-surf-crew-480.webp 480w, /assets/media/morocco-surf-crew-960.webp 960w, /assets/media/morocco-surf-crew-1600.webp 1600w" sizes="(min-width: 900px) 18vw, 44vw"><img src="/assets/media/morocco-surf-crew-960.webp" alt="Η ομάδα με στολές surf στην παραλία, έτοιμη για μάθημα" width="4096" height="3103" loading="lazy" decoding="async" data-full="/assets/media/morocco-surf-crew-1600.webp"></picture></div>
-  </div>
-  <div class="chapter__copy">
-    <p class="eyebrow" data-reveal>Κεφάλαιο 03 · 6–11 Οκτωβρίου 2026</p>
-    <h3 class="h2 chapter__title" id="ch-morocco-2026" data-split><a href="/retreats/morocco-2026/">Μαρόκο</a></h3>
-    <p class="h3 chapter__kicker" data-reveal><em>Εσαουίρα &amp; Μαρακές</em></p>
-    <p class="chapter__lead" data-reveal>Ένα ταξίδι που είχε απ’ όλα: κίνηση, κύματα, νέες εμπειρίες, αυθόρμητα γέλια, χορό μέχρι να πέσει η μέρα και μια παρέα που έδεσε από το πρώτο λεπτό.</p>
-    <blockquote class="quote" data-reveal><p>«Να φεύγεις για λίγες μέρες από την καθημερινότητα και να γυρίζεις πίσω πιο γεμάτος απ’ ό,τι έφυγες.»</p></blockquote>
-    <p data-reveal><a class="link link--arrow" href="/retreats/morocco-2026/">Διάβασε το κεφάλαιο</a></p>
-  </div>
-</article>
-
-  
-    <article class="chapter" aria-labelledby="ch-foinikounta-2026">
-  <div class="chapter__media">
-    <a href="/retreats/foinikounta-2026/" class="chapter__img chapter__img--main" data-mask tabindex="-1" aria-hidden="true"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaACdMoADTqGKKY3skAD+6N0H3gGXbIdCG/OTJxt45DDIXvTBnqqncjab63XMcZ8zW8WO+DRTDlgYoTxftcAA);aspect-ratio:1126/1268"><source type="image/avif" srcset="/assets/media/mavrovouni-sup-480.avif 480w, /assets/media/mavrovouni-sup-960.avif 960w, /assets/media/mavrovouni-sup-1126.avif 1126w" sizes="(min-width: 900px) 40vw, 92vw"><source type="image/webp" srcset="/assets/media/mavrovouni-sup-480.webp 480w, /assets/media/mavrovouni-sup-960.webp 960w, /assets/media/mavrovouni-sup-1126.webp 1126w" sizes="(min-width: 900px) 40vw, 92vw"><img src="/assets/media/mavrovouni-sup-960.webp" alt="SUP yoga από ψηλά: σανίδες σε σχήμα λουλουδιού στη θάλασσα της Φοινικούντας" width="1126" height="1268" loading="lazy" decoding="async" data-full="/assets/media/mavrovouni-sup-1126.webp"></picture></a>
-    
-  </div>
-  <div class="chapter__copy">
-    <p class="eyebrow" data-reveal>Κεφάλαιο 02 · 28–29 Αυγούστου 2026</p>
-    <h3 class="h2 chapter__title" id="ch-foinikounta-2026" data-split><a href="/retreats/foinikounta-2026/">Φοινικούντα</a></h3>
-    <p class="h3 chapter__kicker" data-reveal><em>Παραλία Μαυροβούνι · Μεσσηνία</em></p>
-    <p class="chapter__lead" data-reveal>Full Moon SUP Yoga. Δύο μέρες γεμάτες θάλασσα, κίνηση, σύνδεση και μαγεία κάτω από την ενέργεια της Πανσελήνου.</p>
-    <blockquote class="quote" data-reveal><p>«Ένα διήμερο που μας έφερε πιο κοντά στη φύση, αλλά και λίγο πιο κοντά στον εαυτό μας.»</p></blockquote>
-    <p data-reveal><a class="link link--arrow" href="/retreats/foinikounta-2026/">Διάβασε το κεφάλαιο</a></p>
-  </div>
-</article>
-
-  
-    <article class="chapter" aria-labelledby="ch-slovenia-2026">
-  <div class="chapter__media">
-    <a href="/retreats/slovenia-2026/" class="chapter__img chapter__img--main" data-mask tabindex="-1" aria-hidden="true"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JZAAAKyWgDYHyAAD+hjfms5zEUtjufn2ru8NkaxOZ/4NyM1eMVrzGlx5mKBvtk7xAAA==);aspect-ratio:1440/1920"><source type="image/avif" srcset="/assets/media/slovenia-pilates-480.avif 480w, /assets/media/slovenia-pilates-960.avif 960w, /assets/media/slovenia-pilates-1440.avif 1440w" sizes="(min-width: 900px) 40vw, 92vw"><source type="image/webp" srcset="/assets/media/slovenia-pilates-480.webp 480w, /assets/media/slovenia-pilates-960.webp 960w, /assets/media/slovenia-pilates-1440.webp 1440w" sizes="(min-width: 900px) 40vw, 92vw"><img src="/assets/media/slovenia-pilates-960.webp" alt="Pilates στο λιβάδι δίπλα στη λίμνη Bled" width="1440" height="1920" loading="lazy" decoding="async" data-full="/assets/media/slovenia-pilates-1440.webp"></picture></a>
-    <div class="chapter__img chapter__img--side" data-mask data-parallax="1"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwAwCdASoQABQAPu1mqk4ppaOiMAgBMB2JbACdAAVCYf4eIjAA/ociTmL1SrdzWqiYdsj9Xlp5DB64X8vq9kQb47+Dl3GfqD8bBVgEu3/fP6rdVStpBQB53CvuRZ9+nJBWQaAA);aspect-ratio:428/535"><source type="image/avif" srcset="/assets/media/slovenia-gorge-428.avif 428w" sizes="(min-width: 900px) 18vw, 44vw"><source type="image/webp" srcset="/assets/media/slovenia-gorge-428.webp 428w" sizes="(min-width: 900px) 18vw, 44vw"><img src="/assets/media/slovenia-gorge-428.webp" alt="Τα τιρκουάζ νερά του φαραγγιού Vintgar στη Σλοβενία" width="428" height="535" loading="lazy" decoding="async" data-full="/assets/media/slovenia-gorge-428.webp"></picture></div>
-  </div>
-  <div class="chapter__copy">
-    <p class="eyebrow" data-reveal>Κεφάλαιο 01 · 28 Απριλίου – 3 Μαΐου 2026</p>
-    <h3 class="h2 chapter__title" id="ch-slovenia-2026" data-split><a href="/retreats/slovenia-2026/">Σλοβενία</a></h3>
-    <p class="h3 chapter__kicker" data-reveal><em>Λίμνη Bled &amp; Λιουμπλιάνα</em></p>
-    <p class="chapter__lead" data-reveal>Το πρώτο μας retreat. Έξι μέρες σύνδεσης με τη φύση, το σώμα και το μυαλό, στη μαγευτική λίμνη Bled και τη Λιουμπλιάνα.</p>
-    <blockquote class="quote" data-reveal><p>«Όλα κύλησαν τόσο όμορφα, που μας άφησαν χώρο να απολαύσουμε πραγματικά κάθε στιγμή.»</p></blockquote>
-    <p data-reveal><a class="link link--arrow" href="/retreats/slovenia-2026/">Διάβασε το κεφάλαιο</a></p>
-  </div>
-</article>
-
-  
-
-  <p class="journal__more"><a class="link link--arrow" href="/retreats/">Όλο το ημερολόγιο</a></p>
-</section>
-
-  <section class="gallery" aria-labelledby="gallery-title" data-gallery>
-  <div class="gallery__pin">
-    <header class="section-head gallery__head">
-      <p class="eyebrow">Στιγμές</p>
-      <h2 class="h2" id="gallery-title">Ό,τι <em>δεν χωράει</em> σε πρόγραμμα.</h2>
-    </header>
-    <ul class="gallery__track" data-gallery-track>
+  <div class="trips__viewport" data-trips-viewport>
+    <ul class="trips__track" data-trips-track aria-label="Ολοκληρωμένα ταξίδια">
       
-      <li class="gallery__item">
-        <figure><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoQABUAPu1iqk2ppaQiMAgBMB2JagCdABdMjoso9r0ZrpwAAP6MacDGYkceYkxYwMg2JNjqr87vCzYXLQGY8D8o8HSb7ude2DMRViWFmsC6AMAA);aspect-ratio:1440/1918"><source type="image/avif" srcset="/assets/media/slovenia-lens-480.avif 480w, /assets/media/slovenia-lens-960.avif 960w, /assets/media/slovenia-lens-1440.avif 1440w" sizes="(min-width: 900px) 28vw, 72vw"><source type="image/webp" srcset="/assets/media/slovenia-lens-480.webp 480w, /assets/media/slovenia-lens-960.webp 960w, /assets/media/slovenia-lens-1440.webp 1440w" sizes="(min-width: 900px) 28vw, 72vw"><img src="/assets/media/slovenia-lens-960.webp" alt="Το βουνό μέσα από ένα κρύσταλλο" width="1440" height="1918" loading="lazy" decoding="async" data-full="/assets/media/slovenia-lens-1440.webp"></picture><figcaption class="small">Bled, μέσα από ένα κρύσταλλο</figcaption></figure>
+      <li class="trip" data-trip data-ends="2026-10-11T22:59:00.000Z">
+        <a class="trip__link" href="/retreats/morocco-2026/">
+          <span class="trip__frame" data-trip-frame><picture class="media trip__img" style="--lqip:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoQABMAPu1iqU2ppaOiMAgBMB2JYgCdMoACsOLzJFo9RpQAypIesDbMGxsKdz2wpy0KfpTMmSEuwV92HxtHwUpUZ4FTfVX4AAA=);aspect-ratio:3492/4096"><source type="image/avif" srcset="/assets/media/morocco-sunset-quad-480.avif 480w, /assets/media/morocco-sunset-quad-960.avif 960w, /assets/media/morocco-sunset-quad-1600.avif 1600w" sizes="(min-width: 64em) 40vw, (min-width: 48em) 46vw, 78vw"><source type="image/webp" srcset="/assets/media/morocco-sunset-quad-480.webp 480w, /assets/media/morocco-sunset-quad-960.webp 960w, /assets/media/morocco-sunset-quad-1600.webp 1600w" sizes="(min-width: 64em) 40vw, (min-width: 48em) 46vw, 78vw"><img src="/assets/media/morocco-sunset-quad-960.webp" alt="Βόλτα με γουρούνα στην παραλία της Εσαουίρα στο ηλιοβασίλεμα" width="3492" height="4096" loading="lazy" decoding="async" data-full="/assets/media/morocco-sunset-quad-1600.webp"></picture></span>
+          <span class="trip__meta t-meta"><span class="trip__num">03</span><span class="trip__dates">6–11 Οκτωβρίου 2026</span></span>
+          <span class="trip__title">Μαρόκο<svg class="trip__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
       </li>
       
-      <li class="gallery__item">
-        <figure><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAgCdASoQAAwAA4BaJaACdGuAAs5attSmjAAA/lFn3cN2fnQpIg/2jz06vmTk6egx/jdrbC1ByWUdI4COgAAA);aspect-ratio:4096/3116"><source type="image/avif" srcset="/assets/media/morocco-horses-480.avif 480w, /assets/media/morocco-horses-960.avif 960w, /assets/media/morocco-horses-1600.avif 1600w" sizes="(min-width: 900px) 28vw, 72vw"><source type="image/webp" srcset="/assets/media/morocco-horses-480.webp 480w, /assets/media/morocco-horses-960.webp 960w, /assets/media/morocco-horses-1600.webp 1600w" sizes="(min-width: 900px) 28vw, 72vw"><img src="/assets/media/morocco-horses-960.webp" alt="Ιππασία στην παραλία της Εσαουίρα" width="4096" height="3116" loading="lazy" decoding="async" data-full="/assets/media/morocco-horses-1600.webp"></picture><figcaption class="small">Εσαουίρα, ιππασία στην ακτή</figcaption></figure>
+      <li class="trip" data-trip data-ends="2026-08-29T20:59:00.000Z">
+        <a class="trip__link" href="/retreats/foinikounta-2026/">
+          <span class="trip__frame" data-trip-frame><picture class="media trip__img" style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaACdMoADTqGKKY3skAD+6N0H3gGXbIdCG/OTJxt45DDIXvTBnqqncjab63XMcZ8zW8WO+DRTDlgYoTxftcAA);aspect-ratio:1126/1268"><source type="image/avif" srcset="/assets/media/mavrovouni-sup-480.avif 480w, /assets/media/mavrovouni-sup-960.avif 960w, /assets/media/mavrovouni-sup-1126.avif 1126w" sizes="(min-width: 64em) 40vw, (min-width: 48em) 46vw, 78vw"><source type="image/webp" srcset="/assets/media/mavrovouni-sup-480.webp 480w, /assets/media/mavrovouni-sup-960.webp 960w, /assets/media/mavrovouni-sup-1126.webp 1126w" sizes="(min-width: 64em) 40vw, (min-width: 48em) 46vw, 78vw"><img src="/assets/media/mavrovouni-sup-960.webp" alt="SUP yoga από ψηλά: σανίδες σε σχήμα λουλουδιού στη θάλασσα της Φοινικούντας" width="1126" height="1268" loading="lazy" decoding="async" data-full="/assets/media/mavrovouni-sup-1126.webp"></picture></span>
+          <span class="trip__meta t-meta"><span class="trip__num">02</span><span class="trip__dates">28–29 Αυγούστου 2026</span></span>
+          <span class="trip__title">Φοινικούντα<svg class="trip__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
       </li>
       
-      <li class="gallery__item">
-        <figure><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoQABUAPu1kqU2ppaOiMAgBMB2JQBOmUABwebPRlPQDuF0AAP1u2MHCrTubDZPNWX0u+M6gr1upwrtTDWLy92yhOW8HUO4f6BmYb321nlpmU+B2xFjRSBgYhn71WXFoAAA=);aspect-ratio:1440/1920"><source type="image/avif" srcset="/assets/media/slovenia-dinner-480.avif 480w, /assets/media/slovenia-dinner-960.avif 960w, /assets/media/slovenia-dinner-1440.avif 1440w" sizes="(min-width: 900px) 28vw, 72vw"><source type="image/webp" srcset="/assets/media/slovenia-dinner-480.webp 480w, /assets/media/slovenia-dinner-960.webp 960w, /assets/media/slovenia-dinner-1440.webp 1440w" sizes="(min-width: 900px) 28vw, 72vw"><img src="/assets/media/slovenia-dinner-960.webp" alt="Δείπνο της ομάδας με γέλια και τοπικό κρασί" width="1440" height="1920" loading="lazy" decoding="async" data-full="/assets/media/slovenia-dinner-1440.webp"></picture><figcaption class="small">Σλοβενία, το πρώτο τραπέζι</figcaption></figure>
-      </li>
-      
-      <li class="gallery__item">
-        <figure><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaACdMoADTqGKKY3skAD+6N0H3gGXbIdCG/OTJxt45DDIXvTBnqqncjab63XMcZ8zW8WO+DRTDlgYoTxftcAA);aspect-ratio:1126/1268"><source type="image/avif" srcset="/assets/media/mavrovouni-sup-480.avif 480w, /assets/media/mavrovouni-sup-960.avif 960w, /assets/media/mavrovouni-sup-1126.avif 1126w" sizes="(min-width: 900px) 28vw, 72vw"><source type="image/webp" srcset="/assets/media/mavrovouni-sup-480.webp 480w, /assets/media/mavrovouni-sup-960.webp 960w, /assets/media/mavrovouni-sup-1126.webp 1126w" sizes="(min-width: 900px) 28vw, 72vw"><img src="/assets/media/mavrovouni-sup-960.webp" alt="SUP yoga από ψηλά: σανίδες σε σχήμα λουλουδιού στη θάλασσα της Φοινικούντας" width="1126" height="1268" loading="lazy" decoding="async" data-full="/assets/media/mavrovouni-sup-1126.webp"></picture><figcaption class="small">Φοινικούντα, SUP yoga</figcaption></figure>
-      </li>
-      
-      <li class="gallery__item">
-        <figure><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoQABUAPu1kq04ppaQiMAgBMB2JQBibBDv3ekFKqMg9gAD+9BmGyObX+cTr6pHz7TdL+GtjH1voKfQ17qd6dwD5+Oe2siZNL4Ac22c5/r4AAA==);aspect-ratio:1170/1558"><source type="image/avif" srcset="/assets/media/slovenia-swans-480.avif 480w, /assets/media/slovenia-swans-960.avif 960w, /assets/media/slovenia-swans-1170.avif 1170w" sizes="(min-width: 900px) 28vw, 72vw"><source type="image/webp" srcset="/assets/media/slovenia-swans-480.webp 480w, /assets/media/slovenia-swans-960.webp 960w, /assets/media/slovenia-swans-1170.webp 1170w" sizes="(min-width: 900px) 28vw, 72vw"><img src="/assets/media/slovenia-swans-960.webp" alt="Κύκνοι στην όχθη της λίμνης τη νύχτα" width="1170" height="1558" loading="lazy" decoding="async" data-full="/assets/media/slovenia-swans-1170.webp"></picture><figcaption class="small">Bled, νύχτα στη λίμνη</figcaption></figure>
-      </li>
-      
-      <li class="gallery__item">
-        <figure><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAwAA4BaJQBOgCIebN3s5toAAP5muU1s9umTDFUrOAsCAn41EPkuqdPnpnk7sTLO2Nj4KoHAMAAA);aspect-ratio:4096/3103"><source type="image/avif" srcset="/assets/media/morocco-wetsuits-480.avif 480w, /assets/media/morocco-wetsuits-960.avif 960w, /assets/media/morocco-wetsuits-1600.avif 1600w" sizes="(min-width: 900px) 28vw, 72vw"><source type="image/webp" srcset="/assets/media/morocco-wetsuits-480.webp 480w, /assets/media/morocco-wetsuits-960.webp 960w, /assets/media/morocco-wetsuits-1600.webp 1600w" sizes="(min-width: 900px) 28vw, 72vw"><img src="/assets/media/morocco-wetsuits-960.webp" alt="Συμμετέχοντες με στολές surf πριν βγουν στο νερό" width="4096" height="3103" loading="lazy" decoding="async" data-full="/assets/media/morocco-wetsuits-1600.webp"></picture><figcaption class="small">Εσαουίρα, πριν το πρώτο κύμα</figcaption></figure>
-      </li>
-      
-      <li class="gallery__item">
-        <figure><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaAAAVNH686ruQW6yocAAziT+7XavrhdoL0ihfHMuANxVZeB9/8iitOYWXu4tTHzw7GTyBJINe+G+NbQBXf++oRxmIt0T3YTs8Mx6PwAAAA==);aspect-ratio:1440/1920"><source type="image/avif" srcset="/assets/media/slovenia-bridge-480.avif 480w, /assets/media/slovenia-bridge-960.avif 960w, /assets/media/slovenia-bridge-1440.avif 1440w" sizes="(min-width: 900px) 28vw, 72vw"><source type="image/webp" srcset="/assets/media/slovenia-bridge-480.webp 480w, /assets/media/slovenia-bridge-960.webp 960w, /assets/media/slovenia-bridge-1440.webp 1440w" sizes="(min-width: 900px) 28vw, 72vw"><img src="/assets/media/slovenia-bridge-960.webp" alt="Ελευθερία στη γέφυρα πάνω από το ποτάμι" width="1440" height="1920" loading="lazy" decoding="async" data-full="/assets/media/slovenia-bridge-1440.webp"></picture><figcaption class="small">Vintgar, ελευθερία</figcaption></figure>
-      </li>
-      
-      <li class="gallery__item">
-        <figure><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAwAA4BaJZACdAEOzP+agAD+rz8/1eJhwrc5o7J6QVW+11s27FRu9BRCsAAA);aspect-ratio:4096/3103"><source type="image/avif" srcset="/assets/media/morocco-beach-quads-480.avif 480w, /assets/media/morocco-beach-quads-960.avif 960w, /assets/media/morocco-beach-quads-1600.avif 1600w" sizes="(min-width: 900px) 28vw, 72vw"><source type="image/webp" srcset="/assets/media/morocco-beach-quads-480.webp 480w, /assets/media/morocco-beach-quads-960.webp 960w, /assets/media/morocco-beach-quads-1600.webp 1600w" sizes="(min-width: 900px) 28vw, 72vw"><img src="/assets/media/morocco-beach-quads-960.webp" alt="Η ομάδα με γουρούνες στην αμμουδιά του Ατλαντικού στο Μαρόκο" width="4096" height="3103" loading="lazy" decoding="async" data-full="/assets/media/morocco-beach-quads-1600.webp"></picture><figcaption class="small">Ατλαντικός, η παρέα</figcaption></figure>
-      </li>
-      
-      <li class="gallery__item">
-        <figure><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQAAKL5LvIGiYUAAA/aOT9C4nEhp1pvpu/RhR/SXQtUrzYUPErc3fIYSOAAAA);aspect-ratio:1440/1920"><source type="image/avif" srcset="/assets/media/slovenia-savasana-480.avif 480w, /assets/media/slovenia-savasana-960.avif 960w, /assets/media/slovenia-savasana-1440.avif 1440w" sizes="(min-width: 900px) 28vw, 72vw"><source type="image/webp" srcset="/assets/media/slovenia-savasana-480.webp 480w, /assets/media/slovenia-savasana-960.webp 960w, /assets/media/slovenia-savasana-1440.webp 1440w" sizes="(min-width: 900px) 28vw, 72vw"><img src="/assets/media/slovenia-savasana-960.webp" alt="Χαλάρωση στο γρασίδι μετά το pilates" width="1440" height="1920" loading="lazy" decoding="async" data-full="/assets/media/slovenia-savasana-1440.webp"></picture><figcaption class="small">Bled, μετά την πρακτική</figcaption></figure>
-      </li>
-      
-      <li class="gallery__item">
-        <figure><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaAC06B7ELDNUOya2fAAAycb8Jsn9RTmFYvv+uHtCqZ0IxsP9tsav3kVkQCkpdS5UJv2Fs7pnUKj/i/Oa3G00bb7zCSMgAAA=);aspect-ratio:1440/1918"><source type="image/avif" srcset="/assets/media/slovenia-alps-480.avif 480w, /assets/media/slovenia-alps-960.avif 960w, /assets/media/slovenia-alps-1440.avif 1440w" sizes="(min-width: 900px) 28vw, 72vw"><source type="image/webp" srcset="/assets/media/slovenia-alps-480.webp 480w, /assets/media/slovenia-alps-960.webp 960w, /assets/media/slovenia-alps-1440.webp 1440w" sizes="(min-width: 900px) 28vw, 72vw"><img src="/assets/media/slovenia-alps-960.webp" alt="Ιουλιανές Άλπεις πάνω από ξύλινη καλύβα" width="1440" height="1918" loading="lazy" decoding="async" data-full="/assets/media/slovenia-alps-1440.webp"></picture><figcaption class="small">Ιουλιανές Άλπεις</figcaption></figure>
+      <li class="trip" data-trip data-ends="2026-05-03T21:59:00.000Z">
+        <a class="trip__link" href="/retreats/slovenia-2026/">
+          <span class="trip__frame" data-trip-frame><picture class="media trip__img" style="--lqip:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JbACdABBsBguohQBg/iX0APjRXUYNx+HxIlow29gxN7oe4vo7QXPHqRqJgzvyeRrSv60swQk0GMZ0L2G2XASBjGtX1/UzgAA=);aspect-ratio:1440/1918"><source type="image/avif" srcset="/assets/media/slovenia-river-480.avif 480w, /assets/media/slovenia-river-960.avif 960w, /assets/media/slovenia-river-1440.avif 1440w" sizes="(min-width: 64em) 40vw, (min-width: 48em) 46vw, 78vw"><source type="image/webp" srcset="/assets/media/slovenia-river-480.webp 480w, /assets/media/slovenia-river-960.webp 960w, /assets/media/slovenia-river-1440.webp 1440w" sizes="(min-width: 64em) 40vw, (min-width: 48em) 46vw, 78vw"><img src="/assets/media/slovenia-river-960.webp" alt="Καθαρό ποτάμι μέσα σε καταπράσινο φαράγγι" width="1440" height="1918" loading="lazy" decoding="async" data-full="/assets/media/slovenia-river-1440.webp"></picture></span>
+          <span class="trip__meta t-meta"><span class="trip__num">01</span><span class="trip__dates">28 Απριλίου – 3 Μαΐου 2026</span></span>
+          <span class="trip__title">Σλοβενία<svg class="trip__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
       </li>
       
     </ul>
-    <div class="gallery__progress" aria-hidden="true"><span data-gallery-progress></span></div>
+  </div>
+
+  <div class="trips__controls" data-trips-controls hidden>
+    <button class="trips__btn" type="button" data-trips-prev aria-label="Προηγούμενα ταξίδια"><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M19 6H1.5M7 1L1.5 6 7 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="trips__progress" aria-hidden="true"><span class="trips__progress-bar" data-trips-bar></span></span>
+    <button class="trips__btn" type="button" data-trips-next aria-label="Επόμενα ταξίδια"><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</section>
+<script>
+  (function (s) {
+    var now = Date.now(), max = parseInt(s.getAttribute('data-max'), 10) || 4, kept = 0;
+    s.querySelectorAll('[data-trip]').forEach(function (el) {
+      var done = Date.parse(el.getAttribute('data-ends')) < now;
+      if (done && kept < max) kept++; else el.remove();
+    });
+    if (!kept) s.remove(); else s.setAttribute('data-trips-count', kept);
+  })(document.currentScript.previousElementSibling);
+</script>
+
+
+
+  <!-- template-parts/front/people.php · v3 Stage 03 · Human Portraits
+     Centred editorial composition on Warm Sand: two equal portraits with a controlled
+     vertical offset, names underneath, one shared sentence and the Travelling Line.
+     No titles, roles or biographies are invented. Data: site.json → home.people.
+     photo: null → a clearly marked TEMPORARY placeholder (no confirmed portraits yet). -->
+
+<section class="people-v3" aria-labelledby="people-title">
+  <header class="people-v3__head">
+    <p class="people-v3__eyebrow t-meta" data-reveal-up>ΟΙ ΑΝΘΡΩΠΟΙ ΤΟΥ SOMA</p>
+    <h2 class="people-v3__title" id="people-title"><span class="line-mask"><span class="line-mask__i" data-line>Όλα ξεκινούν</span></span> <span class="line-mask"><em class="line-mask__i" data-line>από τους ανθρώπους.</em></span></h2>
+  </header>
+  <ul class="people-v3__list">
+    
+    <li class="portrait" data-portrait>
+      <figure class="portrait__fig">
+        <div class="portrait__frame" data-portrait-frame>
+          
+          <div class="portrait__placeholder" role="img" aria-label="Προσωρινό placeholder: η φωτογραφία του/της Κωνσταντίνος δεν έχει προστεθεί ακόμη">
+            <span class="portrait__initial" aria-hidden="true">Κ</span>
+            <span class="portrait__note t-meta" aria-hidden="true">Φωτογραφία σύντομα</span>
+          </div>
+        </div>
+        <figcaption class="portrait__name">Κωνσταντίνος</figcaption>
+      </figure>
+    </li>
+    
+    <li class="portrait" data-portrait>
+      <figure class="portrait__fig">
+        <div class="portrait__frame" data-portrait-frame>
+          
+          <div class="portrait__placeholder" role="img" aria-label="Προσωρινό placeholder: η φωτογραφία του/της Δέσποινα δεν έχει προστεθεί ακόμη">
+            <span class="portrait__initial" aria-hidden="true">Δ</span>
+            <span class="portrait__note t-meta" aria-hidden="true">Φωτογραφία σύντομα</span>
+          </div>
+        </div>
+        <figcaption class="portrait__name">Δέσποινα</figcaption>
+      </figure>
+    </li>
+    
+  </ul>
+  <div class="people-v3__foot" data-reveal-up>
+    <p class="people-v3__body">Μια κοινή αγάπη για την κίνηση, τα ταξίδια και τις εμπειρίες που φέρνουν τους ανθρώπους πιο κοντά.</p>
+    <!-- The Travelling Line CTA with data (template-parts/global/travelling-line.php).
+     Context: label, url, optional variant ("on-dark"). Same markup and CSS as soma-link.html. -->
+<a class="soma-link" href="/omada/">
+  <span class="soma-link__label">Γνώρισέ μας καλύτερα</span>
+  <svg class="soma-link__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="soma-link__track" aria-hidden="true"><span class="soma-link__traveller"></span></span>
+</a>
+
   </div>
 </section>
 
-  <section class="invite" aria-labelledby="invite-title">
-  <div class="invite__mark" data-draw-on-scroll><svg class="logo invite__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma" data-logo-draw data-journey-from="249,752"><defs><mask id="soma-reveal-2" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="880"><g fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M356 148C300 170 246 205 241 252C237 294 276 313 311 335C347 358 354 400 331 426C316 446 297 462 280 480"/><path pathLength="1" d="M198 262C204 300 238 330 251 370C263 411 238 441 214 469C187 501 181 546 195 586C210 627 240 652 247 696"/><path pathLength="1" d="M312 446C319 520 313 590 291 651C279 686 262 722 249 752"/></g><rect class="logo__oma" x="360" y="318" width="345" height="125" fill="#fff"/></mask></defs><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000" mask="url(#soma-reveal-2)"/></svg></div>
-  <h2 class="h2 invite__title" id="invite-title" data-split>Σε προσκαλούμε να το ζήσεις <em>μαζί μας.</em></h2>
-  <p class="invite__sub" data-reveal>Λίγες θέσεις, ελληνική συνοδεία και ένα πρόγραμμα που αφήνει χώρο να απολαύσεις κάθε στιγμή.</p>
-  <p data-reveal><a class="btn" href="/epikoinonia/">Επικοινωνία</a></p>
+
+  <!-- template-parts/front/moments.php · v3 Stage 03 · Soma Moments / The Memory Wall
+     A curated travel journal: real Soma photos and short ambient loops of different
+     sizes and orientations on the 12-column grid, one typographic phrase, discreet
+     place captions. Position in the composition = order in site.json → home.moments.items. -->
+
+<section class="moments" aria-labelledby="moments-title" data-moments>
+  <div class="moments__grid">
+    <header class="moments__head">
+      <p class="moments__eyebrow t-meta" data-reveal-up>SOMA MOMENTS</p>
+      <h2 class="moments__title" id="moments-title"><span class="line-mask"><span class="line-mask__i" data-line>Οι στιγμές που</span></span> <span class="line-mask"><em class="line-mask__i" data-line>παίρνουμε μαζί μας.</em></span></h2>
+    </header>
+    
+    <figure class="moment moment--01" data-moment>
+      <div class="moment__frame" data-moment-frame>
+        <picture class="media moment__img" style="--lqip:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAwAA4BaJZACdACynN1jcbAA/e9mDrAzn3PyrKoMGSug1P6ECRWnwxYb/rkjRSlQzCUXOOClVEAA);aspect-ratio:4096/3103"><source type="image/avif" srcset="/assets/media/morocco-surf-crew-480.avif 480w, /assets/media/morocco-surf-crew-960.avif 960w, /assets/media/morocco-surf-crew-1600.avif 1600w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><source type="image/webp" srcset="/assets/media/morocco-surf-crew-480.webp 480w, /assets/media/morocco-surf-crew-960.webp 960w, /assets/media/morocco-surf-crew-1600.webp 1600w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><img src="/assets/media/morocco-surf-crew-960.webp" alt="Η ομάδα με στολές surf στην παραλία, έτοιμη για μάθημα" width="4096" height="3103" loading="lazy" decoding="async" data-full="/assets/media/morocco-surf-crew-1600.webp"></picture>
+        
+      </div>
+      <figcaption class="moment__caption t-meta">Μαρόκο</figcaption>
+    </figure>
+    
+    <figure class="moment moment--02" data-moment>
+      <div class="moment__frame" data-moment-frame>
+        <picture class="media moment__img" style="--lqip:url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoQABUAPu1kqU2ppaOiMAgBMB2JQBOmUABwebPRlPQDuF0AAP1u2MHCrTubDZPNWX0u+M6gr1upwrtTDWLy92yhOW8HUO4f6BmYb321nlpmU+B2xFjRSBgYhn71WXFoAAA=);aspect-ratio:1440/1920"><source type="image/avif" srcset="/assets/media/slovenia-dinner-480.avif 480w, /assets/media/slovenia-dinner-960.avif 960w, /assets/media/slovenia-dinner-1440.avif 1440w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><source type="image/webp" srcset="/assets/media/slovenia-dinner-480.webp 480w, /assets/media/slovenia-dinner-960.webp 960w, /assets/media/slovenia-dinner-1440.webp 1440w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><img src="/assets/media/slovenia-dinner-960.webp" alt="Δείπνο της ομάδας με γέλια και τοπικό κρασί" width="1440" height="1920" loading="lazy" decoding="async" data-full="/assets/media/slovenia-dinner-1440.webp"></picture>
+        
+      </div>
+      <figcaption class="moment__caption t-meta">Σλοβενία</figcaption>
+    </figure>
+    
+    <figure class="moment moment--03 moment--video" data-moment data-ambient>
+      <div class="moment__frame" data-moment-frame>
+        
+        <video class="moment__video" muted loop playsinline preload="none" width="576" height="720" poster="/assets/media/moment-vintgar-poster.webp" aria-label="Βίντεο χωρίς ήχο: πεζοπορία στο ξύλινο μονοπάτι του φαραγγιού Vintgar" data-ambient-video><source src="/assets/media/moment-vintgar.mp4" type="video/mp4"></video>
+        <button class="film-toggle film-toggle--compact" type="button" aria-pressed="false" aria-label="Αναπαραγωγή βίντεο" data-ambient-toggle>
+          <span class="film-toggle__icon" aria-hidden="true">
+            <svg class="i-pause" viewBox="0 0 10 10"><rect x="1.5" y="1" width="2.2" height="8"/><rect x="6.3" y="1" width="2.2" height="8"/></svg>
+            <svg class="i-play" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>
+          </span>
+        </button>
+      </div>
+      
+    </figure>
+    
+    <figure class="moment moment--04" data-moment>
+      <div class="moment__frame" data-moment-frame>
+        <picture class="media moment__img" style="--lqip:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoQABUAPu1kqU2ppaQiMAgBMB2JaACdMoR8eB0UCKweySA4AN01x2gr+8MGBks36RgOvsAWi1w7udMT3E39MDaOXCE+DkCIYXghbnpEAAA=);aspect-ratio:1440/1918"><source type="image/avif" srcset="/assets/media/slovenia-walk-480.avif 480w, /assets/media/slovenia-walk-960.avif 960w, /assets/media/slovenia-walk-1440.avif 1440w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><source type="image/webp" srcset="/assets/media/slovenia-walk-480.webp 480w, /assets/media/slovenia-walk-960.webp 960w, /assets/media/slovenia-walk-1440.webp 1440w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><img src="/assets/media/slovenia-walk-960.webp" alt="Το βουνό και το δάσος μέσα από ένα κρύσταλλο" width="1440" height="1918" loading="lazy" decoding="async" data-full="/assets/media/slovenia-walk-1440.webp"></picture>
+        
+      </div>
+      
+    </figure>
+    
+    <figure class="moment moment--05" data-moment>
+      <div class="moment__frame" data-moment-frame>
+        <picture class="media moment__img" style="--lqip:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAgCdASoQAAwAA4BaJaACdGuAAs5attSmjAAA/lFn3cN2fnQpIg/2jz06vmTk6egx/jdrbC1ByWUdI4COgAAA);aspect-ratio:4096/3116"><source type="image/avif" srcset="/assets/media/morocco-horses-480.avif 480w, /assets/media/morocco-horses-960.avif 960w, /assets/media/morocco-horses-1600.avif 1600w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><source type="image/webp" srcset="/assets/media/morocco-horses-480.webp 480w, /assets/media/morocco-horses-960.webp 960w, /assets/media/morocco-horses-1600.webp 1600w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><img src="/assets/media/morocco-horses-960.webp" alt="Ιππασία στην παραλία της Εσαουίρα" width="4096" height="3116" loading="lazy" decoding="async" data-full="/assets/media/morocco-horses-1600.webp"></picture>
+        
+      </div>
+      <figcaption class="moment__caption t-meta">Μαρόκο</figcaption>
+    </figure>
+    
+    <figure class="moment moment--06" data-moment>
+      <div class="moment__frame" data-moment-frame>
+        <picture class="media moment__img" style="--lqip:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JZAAAKyWgDYHyAAD+hjfms5zEUtjufn2ru8NkaxOZ/4NyM1eMVrzGlx5mKBvtk7xAAA==);aspect-ratio:1440/1920"><source type="image/avif" srcset="/assets/media/slovenia-pilates-480.avif 480w, /assets/media/slovenia-pilates-960.avif 960w, /assets/media/slovenia-pilates-1440.avif 1440w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><source type="image/webp" srcset="/assets/media/slovenia-pilates-480.webp 480w, /assets/media/slovenia-pilates-960.webp 960w, /assets/media/slovenia-pilates-1440.webp 1440w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><img src="/assets/media/slovenia-pilates-960.webp" alt="Pilates στο λιβάδι δίπλα στη λίμνη Bled" width="1440" height="1920" loading="lazy" decoding="async" data-full="/assets/media/slovenia-pilates-1440.webp"></picture>
+        
+      </div>
+      
+    </figure>
+    
+    <figure class="moment moment--07" data-moment>
+      <div class="moment__frame" data-moment-frame>
+        <picture class="media moment__img" style="--lqip:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaAAAVNH686ruQW6yocAAziT+7XavrhdoL0ihfHMuANxVZeB9/8iitOYWXu4tTHzw7GTyBJINe+G+NbQBXf++oRxmIt0T3YTs8Mx6PwAAAA==);aspect-ratio:1440/1920"><source type="image/avif" srcset="/assets/media/slovenia-bridge-480.avif 480w, /assets/media/slovenia-bridge-960.avif 960w, /assets/media/slovenia-bridge-1440.avif 1440w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><source type="image/webp" srcset="/assets/media/slovenia-bridge-480.webp 480w, /assets/media/slovenia-bridge-960.webp 960w, /assets/media/slovenia-bridge-1440.webp 1440w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><img src="/assets/media/slovenia-bridge-960.webp" alt="Ελευθερία στη γέφυρα πάνω από το ποτάμι" width="1440" height="1920" loading="lazy" decoding="async" data-full="/assets/media/slovenia-bridge-1440.webp"></picture>
+        
+      </div>
+      <figcaption class="moment__caption t-meta">Σλοβενία</figcaption>
+    </figure>
+    
+    <figure class="moment moment--08" data-moment>
+      <div class="moment__frame" data-moment-frame>
+        <picture class="media moment__img" style="--lqip:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoQABUAPu1kq04ppaQiMAgBMB2JQBibBDv3ekFKqMg9gAD+9BmGyObX+cTr6pHz7TdL+GtjH1voKfQ17qd6dwD5+Oe2siZNL4Ac22c5/r4AAA==);aspect-ratio:1170/1558"><source type="image/avif" srcset="/assets/media/slovenia-swans-480.avif 480w, /assets/media/slovenia-swans-960.avif 960w, /assets/media/slovenia-swans-1170.avif 1170w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><source type="image/webp" srcset="/assets/media/slovenia-swans-480.webp 480w, /assets/media/slovenia-swans-960.webp 960w, /assets/media/slovenia-swans-1170.webp 1170w" sizes="(min-width: 64em) 42vw, (min-width: 48em) 50vw, 92vw"><img src="/assets/media/slovenia-swans-960.webp" alt="Κύκνοι στην όχθη της λίμνης τη νύχτα" width="1170" height="1558" loading="lazy" decoding="async" data-full="/assets/media/slovenia-swans-1170.webp"></picture>
+        
+      </div>
+      
+    </figure>
+    
+    <p class="moments__phrase" data-reveal-up>Η ομορφιά βρίσκεται κάπου ανάμεσα.</p>
+    <div class="moments__cta" data-reveal-up>
+      <a class="soma-link" href="https://www.instagram.com/soma.retreatlab/" rel="noopener" target="_blank">
+        <span class="soma-link__label">Ακολούθησε τις στιγμές μας<span class="sr-only"> (Instagram, ανοίγει σε νέα καρτέλα)</span></span>
+        <svg class="soma-link__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="soma-link__track" aria-hidden="true"><span class="soma-link__traveller"></span></span>
+      </a>
+    </div>
+  </div>
 </section>
+
+
+  <!-- template-parts/front/invitation.php · v3 Stage 03 · A Personal Invitation
+     Typography-led closing on Atlantic Green. Dynamic CTA: if a published retreat
+     has not started yet → «Έλα μαζί μας» to that retreat; otherwise «Κράτησέ με
+     ενήμερο» to the contact form with "future retreats" preselected (?retreat=next).
+     Every option is rendered; the inline script keeps the right one (visitor's clock).
+     No newsletter sign-up is simulated. Data: site.json → home.invitation, retreats.json. -->
+
+<section class="invite-v3" aria-labelledby="invite-title" data-invite>
+  <svg class="invite-v3__flow" viewBox="0 0 40 120" aria-hidden="true" focusable="false"><path data-invite-flow pathLength="1" d="M22 2 C 8 30, 34 52, 20 78 C 12 94, 18 108, 20 118"/></svg>
+  <h2 class="invite-v3__title" id="invite-title">
+    <span class="line-mask"><span class="line-mask__i" data-line>Κάπου εκεί έξω,</span></span> <span class="line-mask"><span class="line-mask__i" data-line>μας περιμένει</span></span> <span class="line-mask"><em class="line-mask__i" data-line>η επόμενη ιστορία.</em></span>
+  </h2>
+  <p class="invite-v3__body" data-reveal-up>Ο επόμενος προορισμός. Οι άνθρωποι που δεν έχουμε γνωρίσει ακόμη. Οι στιγμές που δεν έχουμε ζήσει.</p>
+  <div class="invite-v3__cta" data-reveal-up data-invite-ctas>
+    <div data-invite-cta data-starts="2026-12-10T06:00:00.000Z"><!-- The Travelling Line CTA with data (template-parts/global/travelling-line.php).
+     Context: label, url, optional variant ("on-dark"). Same markup and CSS as soma-link.html. -->
+<a class="soma-link soma-link--on-dark" href="/retreats/tenerife-2026/">
+  <span class="soma-link__label">Έλα μαζί μας</span>
+  <svg class="soma-link__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="soma-link__track" aria-hidden="true"><span class="soma-link__traveller"></span></span>
+</a>
+</div>
+    <div data-invite-cta data-fallback hidden><!-- The Travelling Line CTA with data (template-parts/global/travelling-line.php).
+     Context: label, url, optional variant ("on-dark"). Same markup and CSS as soma-link.html. -->
+<a class="soma-link soma-link--on-dark" href="/epikoinonia/?retreat=next">
+  <span class="soma-link__label">Κράτησέ με ενήμερο</span>
+  <svg class="soma-link__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="soma-link__track" aria-hidden="true"><span class="soma-link__traveller"></span></span>
+</a>
+</div>
+  </div>
+</section>
+<script>
+  (function (s) {
+    var now = Date.now(), shown = null;
+    s.querySelectorAll('[data-invite-cta]:not([data-fallback])').forEach(function (el) {
+      var ok = !shown && Date.parse(el.getAttribute('data-starts')) > now;
+      if (ok) { shown = el; el.hidden = false; } else el.remove();
+    });
+    var fb = s.querySelector('[data-fallback]');
+    if (shown) fb.remove(); else fb.hidden = false;
+  })(document.currentScript.previousElementSibling);
+</script>
+
 
 </main>
 
-<footer class="site-footer">
-  <div class="site-footer__top">
-    <a class="site-footer__brand" href="/" aria-label="Soma Retreat Lab, αρχική"><svg class="logo site-footer__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma"><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000"/></svg></a>
-    <p class="site-footer__tag"><span>Το σώμα γίνεται η γέφυρα.</span> <span>Ο νους ησυχάζει.</span> <span>Η ψυχή θυμάται.</span> </p>
-  </div>
-  <div class="site-footer__cols">
-    <nav aria-label="Πλοήγηση υποσέλιδου">
-      <ul><li><a class="link" href="/">Αρχική</a></li><li><a class="link" href="/retreats/">Ταξίδια</a></li><li><a class="link" href="/omada/">Το Soma</a></li><li><a class="link" href="/epikoinonia/">Επικοινωνία</a></li></ul>
+<!-- footer.php · v3 Stage 03 · The Final Signature
+     Deep Earth. Only confirmed details: no invented contact data or social URLs
+     (the e-mail in site.json is still a placeholder and is not shown). -->
+<footer class="signature">
+  <div class="signature__inner">
+    <div class="signature__brand">
+      <a class="signature__logo-link" href="/" aria-label="Soma Retreat Lab, αρχική"><svg class="logo signature__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma"><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000"/></svg></a>
+      <p class="signature__phrase">The Art of Feeling Alive.</p>
+    </div>
+    <nav class="signature__nav" aria-label="Πλοήγηση υποσέλιδου">
+      <div class="signature__group">
+        <p class="signature__label t-meta">Soma</p>
+        <ul>
+          <li><a class="signature__link" href="/retreats/">Ταξίδια</a></li>
+          <li><a class="signature__link" href="/omada/">Το Soma</a></li>
+          <li><a class="signature__link" href="/praktika/">Συχνές ερωτήσεις</a></li>
+          <li><a class="signature__link" href="/epikoinonia/">Επικοινωνία</a></li>
+        </ul>
+      </div>
+      <div class="signature__group">
+        <p class="signature__label t-meta">Ακολούθησέ μας</p>
+        <ul>
+          <li><a class="signature__link" href="https://www.instagram.com/soma.retreatlab/" rel="noopener" target="_blank">Instagram<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a></li>
+        </ul>
+      </div>
+      <div class="signature__group">
+        <p class="signature__label t-meta">Πληροφορίες</p>
+        <ul><li><a class="signature__link" href="/politiki-aporritou/">Πολιτική απορρήτου</a></li><li><a class="signature__link" href="/oroi-symmetochis/">Όροι συμμετοχής</a></li></ul>
+      </div>
     </nav>
-    <ul>
-      <li><a class="link" href="/praktika/">Συχνές ερωτήσεις</a></li>
-      <li><a class="link" href="https://www.instagram.com/soma.retreatlab/" rel="noopener" target="_blank">Instagram</a></li>
-      <li><a class="link" href="mailto:hello@example.com">hello@example.com</a></li>
-    </ul>
-    <ul><li><a class="link" href="/politiki-aporritou/">Πολιτική απορρήτου</a></li><li><a class="link" href="/oroi-symmetochis/">Όροι συμμετοχής</a></li></ul>
   </div>
-  <p class="site-footer__legal">© 2026 Soma Retreat Lab</p>
+  <div class="signature__base">
+    <p>© <span data-year>2026</span> Soma Retreat Lab</p>
+    <p>Δημιουργία ιστοσελίδας: <a class="signature__link" href="https://michalismerkouris.com/" rel="noopener" target="_blank">Μιχάλης Μερκούρης<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a></p>
+  </div>
+  <script>document.querySelectorAll('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
