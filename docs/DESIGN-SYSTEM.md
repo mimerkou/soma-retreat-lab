@@ -142,7 +142,7 @@
 | **Menu contact row** | Manrope 500 | 14 | 1.2 | .01em | Instagram │ τηλέφωνο |
 | **CTA** (Travelling Line) | Manrope 500 | 15 | 1.2 | .01em | Όλα τα CTA |
 | **Video control** | Manrope 600, uppercase | 12 | 1 | .16em | «Παύση / Αναπαραγωγή» |
-| **Footer phrase** | Didot 400 italic | 16 | 1.4 | .01em | «The Art of Feeling Alive.» |
+| **Footer phrase** | Didot 400 italic | 16 | 1.4 | .01em | «Soma Retreat Lab» (από 28/11, αντί για το slogan) |
 | **Footer heading** | Manrope 600, uppercase | 12 | 1.65 | .16em | Εξερεύνησε, Πληροφορίες, Επικοινωνία |
 | **Footer link / text** | Manrope 400 | 16 | 1.65 | 0 | Links, τηλέφωνο, email |
 | **Footer base** | Manrope 400 | 13 | 1.5 | 0 | ©, credit |
@@ -297,7 +297,7 @@
   - brand: logo, φράση, Instagram;
   - `nav[aria-labelledby]` «Εξερεύνησε»;
   - `nav[aria-labelledby]` «Πληροφορίες»;
-  - Επικοινωνία: τηλέφωνο και email ως **απλό κείμενο**, placeholders.
+  - Επικοινωνία: τηλέφωνο **+30 697 462 2417** ως `tel:` link (επιβεβαιωμένο, χρώμα του contact, hover Warm Sand), email ακόμα placeholder ως **απλό κείμενο**.
 - Από κάτω, `.signature__base` με © (`data-year`) και credit.
 - **States:** hover Warm Sand, focus ring Warm Sand.
 
@@ -336,15 +336,16 @@
   - `ol` με Didot 28–36px, γραμμές 64px, αρίθμηση Clay, λεπτές διαχωριστικές γραμμές.
   - Κλιμακωτή είσοδος στο άνοιγμα. Στο κλείσιμο παίζει η έξοδος και μετά μπαίνει το `hidden` (420ms).
 - **Contact row** (28px κάτω από τα links):
-  - `ul.nav-overlay__contact`: Instagram (outline icon 17px, link) │ τηλέφωνο (outline icon, **απλό κείμενο**, `data-placeholder="phone"`).
+  - `ul.nav-overlay__contact`: Instagram (outline icon 17px, link) │ τηλέφωνο (outline icon, `tel:+306974622417` link, hover Clay).
   - Manrope 14 / 500, Deep Earth, divider 1×16px. Fade με καθυστέρηση 320ms.
 - **Συμπεριφορά:**
-  - Scroll lock (`html.menu-open`).
+  - Scroll lock **μόνο** στο root (`html.menu-open { overflow: hidden }`). **Ποτέ** `overflow: hidden` και στο `body`: γίνεται δικό του scroll container και το sticky header «φεύγει» από την οθόνη όταν η σελίδα έχει κυλήσει (bug που διορθώθηκε στις 28/11). Το overlay έχει `overscroll-behavior: contain`.
   - Το Tab κινείται μόνο ανάμεσα στο toggle και τα links.
   - Το Escape κλείνει το menu και επιστρέφει το focus στο toggle.
   - Κλείνει αυτόματα στα ≥ 1024px.
   - Safe-area padding.
 - **Reduced motion:** όλα στιγμιαία.
+- **28/11 (bug fix):** open/close ελέγχθηκε σε 7 πλάτη (320–820) × 6 θέσεις κύλισης (κορυφή → τέλος), landscape, reduced motion και εσωτερική σελίδα. Το burger μένει ορατό, το menu ανοίγει και κλείνει, η θέση κύλισης διατηρείται, η σελίδα δεν κυλά από πίσω.
 - **Stage 04:** ελέγχθηκε με γρήγορα διαδοχικά taps (1, 2, 5, 7). Η τελική κατάσταση συμφωνεί πάντα: `aria-expanded`, class, scroll lock, label.
 
 ---
@@ -452,6 +453,6 @@
 6. **Ρυθμός αναπνοή / βύθιση:** κάθε σελίδα ανοίγει με μία ήρεμη τυπογραφική ή media σύνθεση. Χωρίς δεύτερο «hero» μέσα στη σελίδα.
 7. **Pins:** καμία νέα pinned ενότητα χωρίς έγκριση. Για reveals χρησιμοποιούνται οι οικογένειες της §14.
 8. **Δεδομένα από `retreats.json` / `site.json`** (WP: CPT `retreat` + meta, Customizer). Τα draft, cancelled και unpublished δεν αποδίδονται πουθενά (Stage 04).
-9. **Placeholders αναγνωρίσιμα:** τηλέφωνο, email και πορτρέτα όπως στην αρχική. Καμία λειτουργική `tel:` / `mailto:` πριν από επιβεβαίωση.
+9. **Placeholders αναγνωρίσιμα:** email και πορτρέτα όπως στην αρχική (το τηλέφωνο είναι πλέον επιβεβαιωμένο, `site.json → footer.phone / phoneHref`). Καμία λειτουργική `tel:` / `mailto:` πριν από επιβεβαίωση.
 10. **Φόρμες** (Επικοινωνία): labels, μηνύματα σφάλματος στα ελληνικά, honeypot, χωρίς paid plugin. Το `?retreat=next` προεπιλέγει «μελλοντικά ταξίδια».
 11. **Πριν από κάθε σελίδα:** reference screenshots, QA στα 15 viewports, reduced motion, keyboard.

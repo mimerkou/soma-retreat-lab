@@ -59,15 +59,15 @@
     </ol>
   </nav>
   <!-- Stage 03.1 refinement: Instagram | phone row under the links.
-       The phone is a DEVELOPMENT PLACEHOLDER: plain text, no tel: link until confirmed. -->
+       The phone is confirmed (28/11): tel: link. -->
   <div class="nav-overlay__foot">
     <ul class="nav-overlay__contact">
       <li><a class="nav-overlay__item" href="https://www.instagram.com/soma.retreatlab/" rel="noopener" target="_blank">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>
         <span>Instagram</span><span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a></li>
-      <li class="nav-overlay__item nav-overlay__item--placeholder" data-placeholder="phone">
+      <li><a class="nav-overlay__item" href="tel:+306974622417">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.75h2.6l1.4 4.1-2 1.35a11.6 11.6 0 0 0 6.2 6.2l1.35-2 4.1 1.4v2.6a1.8 1.8 0 0 1-1.95 1.8A16.3 16.3 0 0 1 4.8 5.7 1.8 1.8 0 0 1 6.6 3.75z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-        <span>+30 69X XXX XXXX</span></li>
+        <span>+30 697 462 2417</span></a></li>
     </ul>
   </div>
 </div>
@@ -188,14 +188,14 @@
 </dialog>
 
 <!-- footer.php · v3 Stage 03.1 · The Final Signature
-     Deep Earth, four columns: brand · explore · information · contact. Phone and
-     e-mail are DEVELOPMENT PLACEHOLDERS (plain text, no tel:/mailto: links) and
-     must be replaced before launch. -->
+     Deep Earth, four columns: brand · explore · information · contact. Phone is
+     confirmed (tel: link). E-mail is still a DEVELOPMENT PLACEHOLDER (plain text,
+     no mailto:) and must be replaced before launch. -->
 <footer class="signature">
   <div class="signature__inner">
     <div class="signature__col signature__brand">
       <a class="signature__logo-link" href="/" aria-label="Soma Retreat Lab, αρχική"><svg class="logo signature__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma"><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000"/></svg></a>
-      <p class="signature__phrase">The Art of Feeling Alive.</p>
+      <p class="signature__phrase">Soma Retreat Lab</p>
       <a class="signature__link signature__social" href="https://www.instagram.com/soma.retreatlab/" rel="noopener" target="_blank">Ακολουθήστε μας στο Instagram<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a>
     </div>
     <nav class="signature__col" aria-labelledby="foot-explore">
@@ -216,9 +216,9 @@
     </nav>
     <div class="signature__col">
       <p class="signature__label t-meta">Επικοινωνία</p>
-      <ul class="signature__contact" data-placeholder="contact">
-        <li>+30 69X XXX XXXX</li>
-        <li>hello@example.com</li>
+      <ul class="signature__contact">
+        <li><a class="signature__link" href="tel:+306974622417">+30 697 462 2417</a></li>
+        <li data-placeholder="email">hello@example.com</li>
       </ul>
     </div>
   </div>

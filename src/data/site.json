@@ -200,11 +200,12 @@
     }
   ],
   "footer": {
-    "signature": "The Art of Feeling Alive.",
+    "signature": "Soma Retreat Lab",
     "instagramLabel": "Ακολουθήστε μας στο Instagram",
-    "phone": "+30 69X XXX XXXX",
+    "phone": "+30 697 462 2417",
+    "phoneHref": "tel:+306974622417",
     "emailText": "hello@example.com",
-    "_comment": "phone / emailText: DEVELOPMENT PLACEHOLDERS (κείμενο, όχι tel:/mailto:). Αντικατάσταση πριν από το launch.",
+    "_comment": "phone: ΕΠΙΒΕΒΑΙΩΜΕΝΟ από τον Μιχάλη (28/11) → λειτουργικό tel: link. emailText: DEVELOPMENT PLACEHOLDER (κείμενο, όχι mailto:) μέχρι επιβεβαίωση.",
     "credit": {
       "label": "Δημιουργία ιστοσελίδας",
       "name": "Μιχάλης Μερκούρης",

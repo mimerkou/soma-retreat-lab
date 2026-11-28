@@ -40,7 +40,7 @@
 | 7 | Human Portraits | Placeholders, Warm Sand, contrast | Placeholders αναγνωρίσιμα | Passed · **Pending client content** (πορτρέτα) |
 | 8 | Memory Wall | Θέσεις, captions, φράση, video toggle | Συνεπές | Passed |
 | 9 | Personal Invitation | Atlantic Green, H2 scale, δυναμικό CTA | Συνεπές | Passed |
-| 10 | Footer | 4 στήλες, placeholders ως κείμενο, credit | Συνεπές | Passed · **Pending client content** (τηλέφωνο, email) |
+| 10 | Footer | 4 στήλες, placeholders ως κείμενο, credit | Συνεπές | Passed · **Pending client content** (email). Τηλέφωνο επιβεβαιωμένο (28/11) |
 
 **Συνοχή:** χρώματα, gutters, κάθετος ρυθμός, H2 hierarchy και CTA είναι ενιαία. Ελέγχθηκαν με computed styles (§3) και οπτικά. Οι editorial ασυμμετρίες έμειναν ως είχαν (σκόπιμες, `DESIGN-SYSTEM.md` §18).
 
@@ -161,7 +161,7 @@ Fixtures: `tests/scenarios.mjs` → `tests/.out/<id>/`.
 | Contrast σε συμπαγή φόντα | 0 αποτυχίες (υπολογισμός από computed colors) | Passed |
 | Contrast πάνω σε εικόνες | Τοπική σκίαση, οπτικός έλεγχος | Not tested (μέτρηση) |
 | Video controls | Και τα 3 video έχουν pause/play, `aria-label`, χωρίς ήχο, χωρίς autoplay με reduced motion | Passed |
-| Mobile menu a11y | aria-expanded/label, focus loop, Escape, scroll lock | Passed |
+| Mobile menu a11y | aria-expanded/label, focus loop, Escape, scroll lock | Passed στην κορυφή της σελίδας. **Μετά από κύλιση: bug** (το burger έφευγε από την οθόνη), που ο Μιχάλης βρήκε σε κινητό · **Fixed and retested** (§12) |
 | Touch targets (2.5.8) | Όλα ≥ 24px. Το credit link (20px ύψος) είναι inline σε πρόταση, άρα εξαιρείται | Passed |
 | Text zoom 200% | Πριν: στο desktop το κείμενο του hero ξεχείλιζε 160px. Μετά: το hero μεγαλώνει, χωρίς overflow | **Fixed and retested** |
 | Reflow 320px | 0 overflow | Passed |
@@ -212,3 +212,13 @@ Fixtures: `tests/scenarios.mjs` → `tests/.out/<id>/`.
 7. **Αφαίρεση noindex** (meta + header), αλλαγή canonical / `site.url`, sitemap, OG εικόνα, favicon PNG.
 8. Ενεργοποίηση `tel:` / `mailto:` μόνο με επιβεβαιωμένα στοιχεία.
 9. WordPress theme: CPT `retreat`, meta boxes, φόρμα με `wp_mail`, χωρίς paid plugins.
+
+## 12. Διορθώσεις μετά το review του Μιχάλη (28/11)
+| Θέμα | Αιτία / αλλαγή | Έλεγχος | Κατάσταση |
+| --- | --- | --- | --- |
+| **Burger «κολλάει» μετά από κύλιση στο κινητό** | Το scroll lock έβαζε `overflow: hidden` και στο `html` **και** στο `body`. Έτσι το `body` γινόταν δικό του scroll container και το sticky header ξαναγύριζε στην κορυφή του εγγράφου: σε scrollY 600 ήταν στο −600px. Το burger έβγαινε εκτός οθόνης, το menu άνοιγε χωρίς header από πάνω και δεν μπορούσε να κλείσει. **Fix:** lock μόνο στο root, `overscroll-behavior` στο overlay | Πραγματικά taps στη θέση του burger: 7 πλάτη (320, 360, 390, 412, 430, 768, 820) × 6 θέσεις κύλισης (0, 300, 1200, 2500, 5000, τέλος) = **42/42**. Το burger είναι ορατό (top 8px), το menu ανοίγει και κλείνει, η θέση κύλισης διατηρείται, wheel και touch-drag δεν κυλούν τη σελίδα. Επιπλέον: landscape 844×390, reduced motion, tap σε link → `/retreats/` (lock καθαρό), open/close σε εσωτερική σελίδα μετά από κύλιση | Fixed and retested |
+| Φιλοσοφία: 2η παράγραφος σε άλλο χρώμα | Αφαιρέθηκε ο κανόνας `.phil__body p + p` (Wild Sage). Και οι δύο παράγραφοι είναι Deep Earth | Computed color: ίδιο (36, 44, 40) σε 1440 και 390 | Fixed and retested |
+| Footer: «Soma Retreat Lab» αντί για το slogan | `site.json → footer.signature`. Ίδιο styling (Didot italic 16px, Warm Sand) | Screenshot 1440 / 390 | Fixed and retested |
+| Τηλέφωνο +30 697 462 2417 | Επιβεβαιώθηκε → `tel:+306974622417` στο footer και στο mobile menu, όλες οι σελίδες. Email: ακόμα placeholder χωρίς `mailto:` | Menu row σε μία γραμμή στα 320–430. Χρώμα contact στο footer | Fixed and retested |
+
+**Γιατί δεν το είχε πιάσει το QA του Stage 04:** όλοι οι έλεγχοι του menu (rapid taps, Escape, focus) έγιναν με τη σελίδα στην κορυφή, όπου το bug δεν εμφανίζεται. Επιπλέον, το `page.tap()` της Playwright κυλά μόνο του τη σελίδα πριν από το tap, κάτι που κρύβει τέτοια bugs. Από εδώ και πέρα το menu ελέγχεται **σε πολλές θέσεις κύλισης, με tap σε συντεταγμένες** (`menubug.cjs`).

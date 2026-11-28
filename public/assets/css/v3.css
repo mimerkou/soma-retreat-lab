@@ -475,7 +475,7 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .phil__flow { display: none; }
 .phil__body { grid-column: 1 / -1; grid-row: 4; margin-top: var(--space-4); max-width: 40ch; }
 .phil__body p { margin: 0 0 var(--space-2); font-size: 1.0625rem; line-height: 1.65; color: var(--color-text); }
-.phil__body p + p { color: var(--color-text-muted); }
+/* both paragraphs share the body colour (Michalis, after Stage 04) */
 .phil__body .soma-link { margin-top: var(--space-1); }
 
 @media (min-width: 48em) {
@@ -784,6 +784,8 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .signature__link:hover { color: var(--warm-sand); }
 .signature__link:focus-visible { outline: 2px solid var(--warm-sand); outline-offset: 3px; border-radius: 2px; }
 .signature__contact li { display: flex; align-items: center; min-height: 40px; color: rgb(245 243 236 / .82); font-variant-numeric: tabular-nums; }
+.signature__contact .signature__link { color: inherit; } /* phone link keeps the contact colour; hover/focus as every footer link */
+.signature__contact .signature__link:hover { color: var(--warm-sand); }
 .signature__base {
   max-width: var(--container); margin-inline: auto; padding-top: var(--space-3);
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--space-4);
@@ -843,7 +845,11 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
   .masthead__toggle[aria-expanded="true"] .burger__line:first-child { transform: rotate(45deg); }
   .masthead__toggle[aria-expanded="true"] .burger__line:last-child { transform: rotate(-45deg); }
 
-  .menu-open, .menu-open body { overflow: hidden; }
+  /* Scroll lock on the root ONLY. (Bug fix after Stage 04: `overflow: hidden` on body as well
+     made body its own scroll container, so the sticky header snapped back to the top of the
+     document: after scrolling, the burger left the screen and the menu could not be closed.) */
+  .menu-open { overflow: hidden; overscroll-behavior: none; }
+  .nav-overlay { overscroll-behavior: contain; }
   .nav-overlay {
     background: var(--linen); color: var(--deep-earth);
     padding: var(--space-4) var(--gutter-page) max(var(--space-5), env(safe-area-inset-bottom));

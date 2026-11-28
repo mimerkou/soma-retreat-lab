@@ -39,6 +39,7 @@
 | 28/11 | v3.0 Stage 03 | Travel Collection, Human Portraits, Memory Wall, Personal Invitation, Final Signature (footer) | βλ. `STAGE-03-REPORT.md` |
 | 28/11 | v3.0 Stage 03.1 | Desktop refinements (people, invitation, footer) και πλήρες mobile rebuild της αρχικής | βλ. `STAGE-03.1-REPORT.md` |
 | 28/11 | Mobile menu row | Instagram │ τηλέφωνο κάτω από τα links | `7a38663` |
+| 28/11 | Μετά το Stage 04 | Burger bug μετά από κύλιση (fix), χρώμα 2ης παραγράφου φιλοσοφίας, «Soma Retreat Lab» στο footer, πραγματικό τηλέφωνο | βλ. `STAGE-04-REPORT.md` §8 |
 | 28/11 | v3.0 Stage 04 | Homepage lock, design system (19 ενότητες), QA σε 15 viewports, σενάρια A–G, a11y, performance, noindex | `2adaed6` + checkpoint 2 · `STAGE-04-REPORT.md` |
 
 **Σύνοψη των εκδόσεων:**
@@ -136,7 +137,8 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 - [ ] **Πραγματικό brand film:** οριζόντιο, 16:9, 1080p ή 4K, χωρίς κείμενα. Το hero film σήμερα είναι προσωρινό montage από generic φωτογραφίες.
 - [ ] **Πραγματικές φωτογραφίες** Τενερίφης, κίνησης, εξερεύνησης και παρέας, για αντικατάσταση των generic (`ASSET-INVENTORY.md`).
 - [ ] **Άδειες χρήσης** για κάθε generic φωτογραφία που θα μείνει, και για τη φωτογραφία του Nikos Tsiak.
-- [ ] Email και τηλέφωνο/WhatsApp. Σήμερα είναι placeholders ως απλό κείμενο (footer, mobile menu), χωρίς `tel:`/`mailto:`. Το Instagram έχει μπει.
+- [x] Τηλέφωνο **+30 697 462 2417** (28/11), `tel:` link σε footer και mobile menu.
+- [ ] Email και WhatsApp. Το email είναι placeholder ως απλό κείμενο, χωρίς `mailto:`. Το Instagram έχει μπει.
 - [ ] Πλήρης λίστα: **`CLIENT-ASSETS-REQUIREMENTS.md`**.
 - [ ] Τενερίφη: τιμή, πρόγραμμα, τι περιλαμβάνεται.
 - [ ] Η ομάδα: κείμενα και φωτογραφίες.
