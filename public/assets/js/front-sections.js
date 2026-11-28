@@ -134,7 +134,7 @@
   };
 
   /* ---------- 3. More Than a Journey ----------------------------------- */
-  const philosophy = () => {
+  const philosophy = (desk) => {
     const s = document.querySelector('[data-phil]');
     if (!s) return;
     gsap.timeline({ scrollTrigger: { trigger: s, start: 'top 72%', once: true } })
@@ -145,9 +145,10 @@
 
     // multi-layer depth: frames drift at different speeds, images move inside them
     const pass = () => ({ trigger: s, start: 'top bottom', end: 'bottom top', scrub: true });
-    gsap.fromTo('[data-phil-photo]', { y: 28 }, { y: -28, ease: 'none', scrollTrigger: pass() });
+    // frame-level drift only on desktop: on phones the overlapping frame must not slide over the text
+    if (desk) gsap.fromTo('[data-phil-photo]', { y: 28 }, { y: -28, ease: 'none', scrollTrigger: pass() });
     gsap.fromTo('[data-phil-photo-inner]', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: pass() });
-    gsap.fromTo('[data-phil-ambient]', { y: 48 }, { y: -36, ease: 'none', scrollTrigger: pass() });
+    if (desk) gsap.fromTo('[data-phil-ambient]', { y: 48 }, { y: -36, ease: 'none', scrollTrigger: pass() });
     gsap.fromTo('[data-phil-ambient-inner]', { yPercent: 4 }, { yPercent: -4, ease: 'none', scrollTrigger: pass() });
 
   };
@@ -162,7 +163,11 @@
     });
   };
 
-  mm.add('(prefers-reduced-motion: no-preference)', () => { destination(); philosophy(); });
+  // re-evaluated on breakpoint change too (frame drift is desktop-only)
+  mm.add({ desk: '(min-width: 64em)', motion: '(prefers-reduced-motion: no-preference)' }, ctx => {
+    if (!ctx.conditions.motion) return;
+    destination(); philosophy(ctx.conditions.desk);
+  });
   mm.add('(min-width: 64em) and (prefers-reduced-motion: no-preference)', flowLine);
 
   /* ---------- 4. Living Canvas (desktop) ------------------------------- */

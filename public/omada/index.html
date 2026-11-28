@@ -39,15 +39,16 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
       </a>
     </nav>
-    <button class="masthead__toggle" type="button" aria-expanded="false" aria-controls="nav-overlay" data-menu-toggle>
-      <span class="masthead__toggle-label--open">Μενού</span><span class="masthead__toggle-label--close">Κλείσιμο</span>
-      <span class="masthead__bars" aria-hidden="true"></span>
+    <!-- Stage 03.1: two-line burger (28 / 18px, right-aligned) that becomes an X -->
+    <button class="masthead__toggle" type="button" aria-expanded="false" aria-controls="nav-overlay" aria-label="Άνοιγμα μενού" data-menu-toggle>
+      <span class="burger" aria-hidden="true"><span class="burger__line"></span><span class="burger__line"></span></span>
     </button>
   </div>
 </header>
 
+<!-- Stage 03.1: Natural Linen menu (same surface as the header), serif links with hairlines -->
 <div class="nav-overlay" id="nav-overlay" hidden data-mobile-menu>
-  <nav aria-label="Πλοήγηση κινητού">
+  <nav class="nav-overlay__nav" aria-label="Πλοήγηση κινητού">
     <ol>
       <li><a class="nav-overlay__link" href="/retreats/">Ταξίδια</a></li>
       <li><a class="nav-overlay__link" href="/omada/" aria-current="page">Το Soma</a></li>
@@ -56,8 +57,7 @@
     </ol>
   </nav>
   <div class="nav-overlay__foot">
-    <p>Σε προσκαλούμε να το ζήσεις μαζί μας.</p>
-    <p><a href="mailto:hello@example.com">hello@example.com</a> · <a href="https://www.instagram.com/soma.retreatlab/" rel="noopener" target="_blank">Instagram</a></p>
+    <a class="nav-overlay__social" href="https://www.instagram.com/soma.retreatlab/" rel="noopener" target="_blank">Instagram<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a>
   </div>
 </div>
 

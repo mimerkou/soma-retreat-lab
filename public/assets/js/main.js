@@ -30,15 +30,39 @@
   const onScrollHeader = () => header.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
-  const setMenu = open => {
+  // Stage 03.1: animated open/close (exit transition before [hidden]), scroll lock on
+  // html + body, focus kept inside (toggle <-> links), Escape, closes on desktop resize.
+  const reduceMenu = matchMedia('(prefers-reduced-motion: reduce)');
+  let closeTimer = null;
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  const setMenu = (open, { focusToggle = false } = {}) => {
+    clearTimeout(closeTimer);
     toggle.setAttribute('aria-expanded', String(open));
-    menu.hidden = !open;
-    document.body.style.overflow = open ? 'hidden' : '';
-    if (open) { lenis && lenis.stop(); $('a', menu).focus(); } else { lenis && lenis.start(); }
+    toggle.setAttribute('aria-label', open ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού');
+    document.documentElement.classList.toggle('menu-open', open);
+    if (open) {
+      menu.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
+      lenis && lenis.stop();
+      setTimeout(() => { const first = $('a', menu); first && first.focus({ preventScroll: true }); }, reduceMenu.matches ? 0 : 120);
+    } else {
+      menu.classList.remove('is-open');
+      closeTimer = setTimeout(() => { menu.hidden = true; }, reduceMenu.matches ? 0 : 420);
+      lenis && lenis.start();
+      if (focusToggle) toggle.focus();
+    }
   };
-  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  toggle.addEventListener('click', () => setMenu(!isOpen()));
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); } });
+  document.addEventListener('keydown', e => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { setMenu(false, { focusToggle: true }); return; }
+    if (e.key !== 'Tab') return;
+    const links = $$('a', menu); const first = toggle, last = links[links.length - 1];
+    if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  });
+  matchMedia('(min-width: 64em)').addEventListener('change', e => { if (e.matches && isOpen()) setMenu(false); });
 
   /* ---------- Countdown + "σε Χ ημέρες" ---------------------------------- */
   const pad = n => String(n).padStart(2, '0');
