@@ -5,7 +5,8 @@
 **Αφετηρία:** commit `7a38663` («Mobile menu: Instagram and phone row»).
 **Commits:**
 - `2adaed6`: checkpoint 1, κώδικας και fixtures.
-- «Stage 04 checkpoint 2»: τεκμηρίωση και screenshots.
+- `1911f04`: checkpoint 2, τεκμηρίωση και screenshots.
+- Τελικό commit: «Stage 04: live verification notes».
 
 ## 1. Scope
 Το Stage 04 **δεν ήταν redesign**. Δεν άλλαξαν:
@@ -82,7 +83,14 @@
 
 ## 6. Deployment
 - Push στο `main`. Το Netlify κάνει build `node build.mjs` και δημοσιεύει **μόνο** το `public/`. Τα docs, τα screenshots και τα `tests/` δεν δημοσιεύονται.
-- **Live επαλήθευση:** βλ. την τελική αναφορά του thread. Καταγράφονται εκεί το HTTP header `X-Robots-Tag`, το meta robots, ότι δεν υπάρχει `mailto:` και ότι το `/docs/` και το `/tests/` δίνουν 404.
+- **Live επαλήθευση (28/11, 14:32, μετά το push του ):**
+  -  στο HTTP header.
+  -  στην HTML.
+  - Το νέο preload του poster, τα νέα ονόματα των καρτών και το §19 του  είναι live.
+  - 0 / στην αρχική και στην Επικοινωνία.
+  - ,  και  → **404** (δεν δημοσιεύονται).
+  - Όλες οι εσωτερικές σελίδες → 200.
+  - Chrome στο live URL (1440×900, 390×844): 0 console errors ή warnings, page width = viewport, 0 κείμενα < 20px από την άκρη.
 
 ## 7. Εκκρεμότητες
 | Τι | Κατάσταση |
