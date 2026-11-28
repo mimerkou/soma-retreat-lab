@@ -93,7 +93,10 @@
       swap(st, true);
     });
     addEventListener('popstate', function () { swap(L.read(), false); });
-    history.replaceState({ arc: L.state }, '', location.href);
+    // an out-of-range page (e.g. /retreats/page/7/ served by the Netlify rewrite) is clamped by
+    // render(); the address bar then shows the page that is actually on screen
+    var asked = L.read();
+    history.replaceState({ arc: L.state }, '', asked.page !== L.state.page ? L.url(L.state.page, L.state.year) + location.hash : location.href);
   }
 
   /* ---------- 3. Load and scroll reveals ----------------------------------------- */
