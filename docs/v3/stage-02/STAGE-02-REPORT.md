@@ -168,4 +168,9 @@
 - Deployment: βλ. ενότητα 9.
 
 ## 9. Deployment
-DEPLOY_RESULTS
+- Commit 66ce6d4 στο main, push στο origin/main.
+- Το https://soma-retreat-lab.netlify.app/ σερβίρει τη νέα έκδοση. Επιβεβαιώθηκε με:
+  - τα markup των τριών ενοτήτων και το front-sections.js στο HTML,
+  - απάντηση 200 για τα νέα assets,
+  - real-browser έλεγχο στο live URL στα 1440×900 και 390×844: χωρίς overflow, pin ενεργό στο desktop, κανένα error από το Stage 02.
+- Στα logs του headless Chrome εμφανίζονται ως «failed» τα αιτήματα του hero film. Είναι διακομμένα range requests του video player και όχι σπασμένα αρχεία: το HEAD επιστρέφει 200. Προέρχονται από το Stage 01.
