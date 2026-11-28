@@ -27,13 +27,17 @@
 <header class="masthead" data-header>
   <div class="masthead__inner">
     <a class="masthead__brand" href="/" aria-label="{{site.name}}, αρχική">{{logo "masthead__logo"}}</a>
+    <!-- one right-aligned group: links · divider · Instagram -->
     <nav class="masthead__nav" aria-label="Κύρια πλοήγηση">
-      <ul>
+      <ul class="masthead__links">
         {{#each nav}}<li><a class="nav-link" href="{{href}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>
-        {{/each}}
+        {{/each}}<li><a class="nav-link" href="{{cta.href}}"{{#if cta.active}} aria-current="page"{{/if}}>{{cta.label}}</a></li>
       </ul>
+      <span class="masthead__divider" aria-hidden="true"></span>
+      <a class="nav-link nav-link--icon" href="{{site.instagram}}" rel="noopener" target="_blank" aria-label="Instagram του Soma Retreat Lab (ανοίγει σε νέα καρτέλα)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
+      </a>
     </nav>
-    <a class="text-link masthead__cta" href="{{cta.href}}"{{#if cta.active}} aria-current="page"{{/if}}><span class="text-link__label">{{cta.label}}</span><svg class="text-link__arrow" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
     <button class="masthead__toggle" type="button" aria-expanded="false" aria-controls="nav-overlay" data-menu-toggle>
       <span class="masthead__toggle-label--open">Μενού</span><span class="masthead__toggle-label--close">Κλείσιμο</span>
       <span class="masthead__bars" aria-hidden="true"></span>
@@ -44,7 +48,6 @@
 <div class="nav-overlay" id="nav-overlay" hidden data-mobile-menu>
   <nav aria-label="Πλοήγηση κινητού">
     <ol>
-      <li><a class="nav-overlay__link" href="/"{{#if page.isHome}} aria-current="page"{{/if}}>Αρχική</a></li>
       {{#each nav}}<li><a class="nav-overlay__link" href="{{href}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>
       {{/each}}
       <li><a class="nav-overlay__link" href="{{cta.href}}"{{#if cta.active}} aria-current="page"{{/if}}>{{cta.label}}</a></li>

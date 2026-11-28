@@ -91,14 +91,16 @@
   const copy = section.querySelector('[data-hero-copy]');
   const mm = gsap.matchMedia();
   mm.add('(min-width: 64em)', () => {
+    // The header is always sticky: the hero is pinned right BELOW it, so the
+    // film opens to every edge of the screen under the header, never over it.
     const headerH = () => (header ? header.offsetHeight : 0);
     const st = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + Math.round(innerHeight * 0.7), pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: section, start: () => 'top ' + headerH(), end: () => '+=' + Math.round(innerHeight * 0.7), pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true },
     });
     st.to(copy, { xPercent: -14, opacity: 0, duration: 0.45, ease: 'power1.in' }, 0)
-      .fromTo(frame, { '--open': 0, '--grow': '0px' }, { '--open': 1, '--grow': () => headerH() + 'px', duration: 1, ease: 'power2.inOut' }, 0.05)
+      .fromTo(frame, { '--open': 0 }, { '--open': 1, duration: 1, ease: 'power2.inOut' }, 0.05)
       .to(media, { scale: 1.03, duration: 1 }, 0.05);
-    return () => { gsap.set([copy, ...media], { clearProps: 'transform,opacity' }); frame.style.removeProperty('--open'); frame.style.removeProperty('--grow'); };
+    return () => { gsap.set([copy, ...media], { clearProps: 'transform,opacity' }); frame.style.removeProperty('--open'); };
   });
 })();

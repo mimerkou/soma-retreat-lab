@@ -133,53 +133,76 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .t-meta { font-size: var(--fs-meta); font-weight: 600; letter-spacing: var(--tracking-meta); text-transform: uppercase; }
 .t-display em, .t-h1 em, .t-h2 em { font-style: italic; color: var(--color-accent); }
 
-/* ---------- 6. Components: links ---------------------------------------- */
+/* ---------- 6. Components ------------------------------------------------ */
+/* Navigation link: colour-only interaction (no underline, no movement, no
+   weight change → no layout shift). Active page: Clay + a 3px dot. */
 .nav-link {
+  --nav-fg: var(--color-text); --nav-fg-hover: var(--color-accent);
   position: relative; display: inline-flex; align-items: center; min-height: 44px;
-  font-size: .875rem; font-weight: 500; letter-spacing: .01em; color: var(--color-text);
+  font-size: .875rem; font-weight: 500; letter-spacing: .01em; color: var(--nav-fg);
+  transition: color 220ms var(--ease-out);
 }
-.nav-link::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 12px; height: 1px; background: currentColor;
-  transform: scaleX(0); transform-origin: right; transition: transform var(--dur-base) var(--ease-out);
+.nav-link:hover { color: var(--nav-fg-hover); }
+.nav-link:focus-visible { color: var(--nav-fg-hover); outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 2px; }
+.nav-link[aria-current="page"] { color: var(--nav-fg-hover); }
+.nav-link[aria-current="page"]::after {
+  content: ""; position: absolute; left: 50%; bottom: 6px; width: 3px; height: 3px; margin-left: -1.5px;
+  border-radius: 50%; background: currentColor;
 }
-.nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-.nav-link[aria-current="page"] { color: var(--color-accent); }
-.nav-link[aria-current="page"]::after { transform: scaleX(1); }
+.nav-link--icon { width: 44px; justify-content: center; }
+.nav-link--icon svg { width: 19px; height: 19px; display: block; }
 
-/* Text link with underline + arrow micro-interaction (header contact, hero CTA) */
-.text-link {
-  display: inline-flex; align-items: center; gap: .55em; min-height: 44px;
-  font-size: .875rem; font-weight: 600; letter-spacing: .01em; color: var(--color-text);
+/* Editorial Arrow CTA · Soma signature component
+   Label + 40px outlined circle with an arrow-up-right. The whole link reacts:
+   the circle fills with Clay, the arrow turns white and nudges 2.5px ↗,
+   the label turns Clay. Sizes never change → no layout shift.
+   Tokens make it reusable on dark surfaces (.arrow-cta--on-dark). */
+.arrow-cta {
+  --cta-fg: var(--color-text);
+  --cta-fg-hover: var(--color-accent);
+  --cta-accent: var(--color-accent);
+  --cta-on-accent: #fff;
+  --cta-size: 40px;
+  --cta-dur: 300ms;
+  display: inline-flex; align-items: center; gap: 14px; min-height: 48px;
+  font: 500 .9375rem / 1.2 var(--font-body); letter-spacing: .01em; color: var(--cta-fg);
+  text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: color var(--cta-dur) var(--ease-out);
 }
-.text-link__label {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-  padding-bottom: 3px; transition: background-size var(--dur-base) var(--ease-out), color var(--dur-fast);
+.arrow-cta__circle {
+  position: relative; flex: none; width: var(--cta-size); height: var(--cta-size); border-radius: 50%;
+  display: grid; place-items: center; overflow: hidden;
+  border: 1px solid var(--cta-accent); color: var(--cta-accent); background-color: transparent;
+  transition: background-color var(--cta-dur) var(--ease-out), color var(--cta-dur) var(--ease-out);
 }
-.text-link__arrow { width: 16px; height: 16px; flex: none; transition: transform var(--dur-base) var(--ease-out); }
-.text-link:hover, .text-link:focus-visible { color: var(--color-accent); }
-.text-link:hover .text-link__label { animation: underline-redraw 640ms var(--ease-out); }
-.text-link:hover .text-link__arrow, .text-link:focus-visible .text-link__arrow { transform: translateX(5px); }
-.text-link[aria-current="page"] { color: var(--color-accent); }
-@keyframes underline-redraw { 0% { background-size: 100% 1px; background-position: 100% 100%; } 45% { background-size: 0 1px; background-position: 100% 100%; } 46% { background-position: 0 100%; } 100% { background-size: 100% 1px; background-position: 0 100%; } }
-.text-link--cta { font-size: 1rem; }
-.text-link--cta .text-link__arrow { width: 18px; height: 18px; }
+.arrow-cta__icon { width: 16px; height: 16px; display: block; transition: transform var(--cta-dur) var(--ease-out); }
+.arrow-cta:hover, .arrow-cta:focus-visible { color: var(--cta-fg-hover); }
+.arrow-cta:hover .arrow-cta__circle, .arrow-cta:focus-visible .arrow-cta__circle,
+.arrow-cta:active .arrow-cta__circle { background-color: var(--cta-accent); color: var(--cta-on-accent); }
+.arrow-cta:hover .arrow-cta__icon, .arrow-cta:focus-visible .arrow-cta__icon { transform: translate(2.5px, -2.5px); }
+.arrow-cta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; border-radius: 2px; }
+.arrow-cta--on-dark { --cta-fg: var(--color-on-immersive); --cta-fg-hover: var(--warm-sand); --cta-accent: var(--warm-sand); --cta-on-accent: var(--color-immersive); }
+@media (prefers-reduced-motion: reduce) {
+  .arrow-cta, .arrow-cta__circle { transition-duration: 1ms; }
+  .arrow-cta:hover .arrow-cta__icon, .arrow-cta:focus-visible .arrow-cta__icon { transform: none; }
+}
 
-/* ---------- 7. Header (compact masthead) -------------------------------- */
+/* ---------- 7. Header (compact, always sticky) -------------------------- */
 .masthead {
   position: sticky; top: 0; z-index: 80; height: var(--header-h);
-  background: var(--color-bg); border-bottom: 1px solid var(--color-line);
-  transition: transform var(--dur-base) var(--ease-in-out);
+  background: var(--color-bg); border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-base) var(--ease-out);
 }
-.masthead.is-hidden { transform: translateY(-100%); }
-.masthead:focus-within { transform: none; } /* never hide while a keyboard user is in it */
+.masthead.is-scrolled { border-bottom-color: var(--color-line); } /* the only change on scroll */
 .masthead__inner { height: 100%; padding-inline: var(--edge); display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-3); }
 .masthead__brand { justify-self: start; display: block; }
 /* The SVG viewBox hugs the artwork (≈0.5% whitespace, measured with getBBox), so
-   the element height equals the visual height of the logo. */
+   the element height equals the optical height of the logo. */
 .masthead__logo { height: 40px; width: auto; display: block; }
 .masthead__logo .logo__path { fill: var(--color-text); }
-.masthead__nav, .masthead__cta { display: none; }
-.masthead__nav ul { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+.masthead__nav { display: none; }
+.masthead__links { display: flex; align-items: center; gap: 32px; list-style: none; margin: 0; padding: 0; }
+.masthead__divider { width: 1px; height: 18px; background: var(--color-line-strong); }
 .masthead__toggle {
   justify-self: end; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 2px;
   border: 0; background: none; color: var(--color-text); font: 600 var(--fs-meta) / 1 var(--font-body);
@@ -197,10 +220,8 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .masthead__toggle[aria-expanded="true"] .masthead__toggle-label--open { display: none; }
 .masthead__toggle[aria-expanded="true"] .masthead__toggle-label--close { display: inline; }
 @media (min-width: 64em) {
-  .masthead__inner { grid-template-columns: 1fr auto 1fr; }
   .masthead__logo { height: 44px; }
-  .masthead__nav { display: block; }
-  .masthead__cta { display: inline-flex; justify-self: end; }
+  .masthead__nav { display: flex; align-items: center; gap: 28px; justify-self: end; }
   .masthead__toggle { display: none; }
 }
 
@@ -244,15 +265,16 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
   position: relative; display: flex; flex-direction: column; gap: var(--space-3);
   min-height: calc(100svh - var(--header-h)); padding: var(--space-3) var(--pad) var(--pad);
 }
-.hero-split__copy { display: flex; flex-direction: column; gap: var(--space-2); }
-.hero-split__eyebrow { margin: 0; color: var(--color-text-muted); }
-.hero-split__body { display: grid; gap: var(--space-2); justify-items: start; }
+.hero-split__copy { display: flex; flex-direction: column; justify-content: center; }
+/* one typographic composition with natural flow and fixed rhythm (mobile 14/18/22, desktop 18/22/26) */
+.hero-split__inner { display: flex; flex-direction: column; align-items: flex-start; }
+.hero-split__eyebrow { margin: 0 0 14px; color: var(--color-text-muted); }
 .hero-split__title {
-  margin: 0; font: 400 var(--fs-hero) / 1.08 var(--font-display); letter-spacing: -.01em;
+  margin: 0 0 18px; font: 400 var(--fs-hero) / 1.08 var(--font-display); letter-spacing: -.01em;
   color: var(--color-text); text-wrap: balance; max-width: 16ch;
 }
 .hero-split__title em { font-style: italic; color: var(--color-accent); }
-.hero-split__text { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--color-text-muted); max-width: 34ch; }
+.hero-split__text { margin: 0 0 22px; font-size: 1rem; line-height: 1.55; color: var(--color-text-muted); max-width: 34ch; }
 
 .hero-split__frame {
   position: relative; margin: 0; flex: 1 1 auto; min-height: max(52svh, 300px); overflow: hidden;
@@ -317,8 +339,10 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
     display: grid; grid-template-columns: var(--col-l) 1fr; column-gap: var(--gap);
     padding: var(--pad);
   }
-  .hero-split__copy { grid-column: 1; justify-content: space-between; gap: var(--space-5); padding-block: var(--space-1) var(--space-2); }
-  .hero-split__body { gap: var(--space-3); }
+  .hero-split__copy { grid-column: 1; justify-content: center; }  /* vertically centred, equal space above and below */
+  .hero-split__eyebrow { margin-bottom: 18px; }
+  .hero-split__title { margin-bottom: 22px; }
+  .hero-split__text { margin-bottom: 26px; }
   .hero-split__title {
     /* 48–64px, shrinking with viewport height so the column never overflows */
     font-size: clamp(3rem, calc(1.2vw + 3.1vh + .4rem), 4rem); max-width: none;

@@ -26,16 +26,10 @@
   const header = $('[data-header]');
   const toggle = $('[data-menu-toggle]');
   const menu = $('[data-mobile-menu]');
-  let lastY = 0;
-  const onScrollHeader = () => {
-    const y = scrollY;
-    header.classList.toggle('is-scrolled', y > 40);
-    const menuOpen = toggle.getAttribute('aria-expanded') === 'true';
-    if (!menuOpen && y > 120 && y > lastY + 2) header.classList.add('is-hidden');
-    else if (y < lastY - 2 || y < 120) header.classList.remove('is-hidden');
-    lastY = y;
-  };
+  // v3: the header is always sticky; scrolling only reveals a hairline border
+  const onScrollHeader = () => header.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', onScrollHeader, { passive: true });
+  onScrollHeader();
   const setMenu = open => {
     toggle.setAttribute('aria-expanded', String(open));
     menu.hidden = !open;

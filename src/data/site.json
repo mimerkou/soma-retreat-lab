@@ -13,12 +13,12 @@
   },
   "tagline": ["Το σώμα γίνεται η γέφυρα.", "Ο νους ησυχάζει.", "Η ψυχή θυμάται."],
   "invite": "Σε προσκαλούμε να το ζήσεις μαζί μας.",
-  "instagram": "https://www.instagram.com/",
+  "instagram": "https://www.instagram.com/soma.retreatlab/",
   "whatsapp": "/epikoinonia/",
   "email": "hello@example.com",
   "nav": [
     { "key": "retreats", "label": "Ταξίδια", "href": "/retreats/" },
-    { "key": "team", "label": "Η φιλοσοφία μας", "href": "/omada/" }
+    { "key": "team", "label": "Το Soma", "href": "/omada/" }
   ],
   "cta": { "key": "contact", "label": "Επικοινωνία", "href": "/epikoinonia/" },
   "legal": [
