@@ -1,0 +1,310 @@
+/* ==========================================================================
+   Soma Retreat Lab · v3.css — Stage 01 (design system, header, home hero)
+   Concept: The Art of Feeling Alive · Cinematic experiential travel +
+   organic editorial design.
+   Loaded after the legacy main.css. Legacy (v2) sections below the hero
+   inherit these tokens so the site uses ONE font system and ONE palette,
+   but their layouts are untouched until their own stage.
+   WordPress: enqueue as 'soma-v3' after 'soma-main'; tokens can move to
+   theme.json later (palette, fontFamilies, fontSizes, spacing).
+   ========================================================================== */
+
+/* ---------- 1. Fonts (self-hosted, OFL 1.1, Greek verified) -------------- */
+@font-face {
+  font-family: "GFS Didot";
+  src: url("../fonts/gfs-didot-regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "GFS Didot";
+  src: url("../fonts/gfs-didot-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-greek.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-latin-ext.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Metric-adjusted fallbacks keep text from jumping when the web fonts swap in */
+@font-face { font-family: "Didot Fallback"; src: local("Georgia"); size-adjust: 96%; ascent-override: 92%; descent-override: 26%; }
+@font-face { font-family: "Manrope Fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 102%; descent-override: 28%; }
+
+/* ---------- 2. Tokens ---------------------------------------------------- */
+:root {
+  /* primitives · Earth, Ocean & Sun */
+  --linen: #F5F3EC;
+  --deep-earth: #242C28;
+  --sunbaked-clay: #AC5036;
+  --atlantic-green: #304C48;
+  --warm-sand: #DFD9CB;
+  --wild-sage: #59665B;
+  --soft-stone: #D1D1C4;
+
+  /* semantic colour roles (contrast computed from hex, WCAG 2.2) */
+  --color-bg: var(--linen);
+  --color-surface: var(--warm-sand);
+  --color-surface-quiet: var(--soft-stone);
+  --color-text: var(--deep-earth);            /* 12.9:1 on linen */
+  --color-text-muted: var(--wild-sage);       /*  5.5:1 on linen */
+  --color-accent: var(--sunbaked-clay);       /*  4.8:1 on linen */
+  --color-immersive: var(--atlantic-green);
+  --color-on-immersive: var(--linen);         /*  8.4:1 on atlantic green */
+  --color-line: color-mix(in srgb, var(--deep-earth) 14%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--deep-earth) 32%, transparent);
+  --color-focus: var(--sunbaked-clay);
+
+  /* typography */
+  --font-display: "GFS Didot", "Didot Fallback", Georgia, serif;
+  --font-body: "Manrope", "Manrope Fallback", Arial, system-ui, sans-serif;
+  --fs-display: clamp(2.625rem, 1.55rem + 4.3vw, 5.625rem); /* hero: 42 → 90 (≈87 at 1440); capped so line 1 never wraps inside the 1440 container */
+  --fs-h1: clamp(2.375rem, 1.5rem + 3.6vw, 5rem);           /* inner H1: 38 → 80 */
+  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 4rem);               /* 32 → 64 */
+  --fs-h3: clamp(1.5rem, 1.3rem + .6vw, 2.25rem);           /* 24 → 36 */
+  --fs-lead: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);      /* 18 → 20 */
+  --fs-body: 1rem;                                          /* 16 */
+  --fs-ui: .9375rem;                                        /* 15 */
+  --fs-meta: .75rem;                                        /* 12 */
+  --lh-display: 1.06;   /* room for Greek tonos above capitals */
+  --lh-heading: 1.12;
+  --lh-body: 1.65;
+  --tracking-meta: .16em;
+
+  /* spacing: 8 · 16 · 24 · 32 · 48 · 64 · 96 · 128 */
+  --space-1: .5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2rem;
+  --space-5: 3rem;  --space-6: 4rem; --space-7: 6rem;   --space-8: 8rem;
+
+  /* layout: 12 / 8 / 4 columns */
+  --container: 1440px;
+  --margin: 20px;
+  --gutter: 16px;
+  --columns: 4;
+  --header-h: 72px;
+
+  /* shape & motion */
+  --radius: 2px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+}
+@media (min-width: 48em)  { :root { --margin: 32px; --gutter: 24px; --columns: 8; } }
+@media (min-width: 64em)  { :root { --margin: clamp(48px, 4.4vw, 80px); --columns: 12; --header-h: 92px; } }
+
+/* Legacy v2 sections inherit the new system (one palette, one type family) */
+:root {
+  --paper: var(--color-bg); --paper-2: var(--color-surface); --ink: var(--color-text); --ink-2: var(--color-text-muted);
+  --accent: var(--color-accent); --accent-soft: var(--color-accent); --atlantic: var(--color-immersive);
+  --f-display: var(--font-display); --f-text: var(--font-body);
+}
+
+/* ---------- 3. Base ------------------------------------------------------ */
+body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.grain { display: none; } /* v3: no texture overlay over photography */
+
+/* ---------- 4. Layout primitives ---------------------------------------- */
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--margin); }
+.grid {
+  display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); column-gap: var(--gutter);
+}
+
+/* ---------- 5. Type roles ------------------------------------------------ */
+.t-display { font: 400 var(--fs-display) / var(--lh-display) var(--font-display); letter-spacing: -.012em; }
+.t-h1 { font: 400 var(--fs-h1) / var(--lh-display) var(--font-display); letter-spacing: -.01em; }
+.t-h2 { font: 400 var(--fs-h2) / var(--lh-heading) var(--font-display); }
+.t-h3 { font: 400 var(--fs-h3) / var(--lh-heading) var(--font-display); }
+.t-lead { font-size: var(--fs-lead); line-height: 1.55; }
+.t-ui { font-size: var(--fs-ui); font-weight: 500; letter-spacing: .01em; }
+.t-meta { font-size: var(--fs-meta); font-weight: 600; letter-spacing: var(--tracking-meta); text-transform: uppercase; }
+.t-display em, .t-h1 em, .t-h2 em { font-style: italic; color: var(--color-accent); }
+
+/* ---------- 6. Components: links & buttons ------------------------------ */
+.nav-link {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  font-size: var(--fs-ui); font-weight: 500; color: var(--color-text);
+}
+.nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform var(--dur-base) var(--ease-out);
+}
+.nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.nav-link[aria-current="page"] { color: var(--color-accent); }
+.nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+.btn-v3 {
+  --_bg: var(--color-text); --_fg: var(--color-bg); --_bd: var(--color-text);
+  display: inline-flex; align-items: center; gap: .75em; min-height: 48px; padding: 0 22px;
+  border: 1px solid var(--_bd); border-radius: var(--radius); background: var(--_bg); color: var(--_fg);
+  font: 600 var(--fs-ui) / 1 var(--font-body); letter-spacing: .02em; cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base);
+}
+.btn-v3 svg { width: 18px; height: 18px; flex: none; transition: transform var(--dur-base) var(--ease-out); }
+.btn-v3:hover { --_bg: var(--color-accent); --_bd: var(--color-accent); --_fg: var(--linen); }
+.btn-v3:hover svg { transform: translateX(4px); }
+.btn-v3--outline { --_bg: transparent; --_fg: var(--color-text); --_bd: var(--color-line-strong); min-height: 44px; padding: 0 18px; }
+.btn-v3--outline:hover { --_bg: var(--color-text); --_fg: var(--color-bg); --_bd: var(--color-text); }
+.btn-v3[aria-current="page"] { --_bd: var(--color-accent); --_fg: var(--color-accent); }
+
+/* ---------- 7. Header (masthead) ---------------------------------------- */
+.masthead {
+  position: sticky; top: 0; z-index: 80; height: var(--header-h);
+  background: var(--color-bg); border-bottom: 1px solid transparent;
+  transition: transform var(--dur-base) var(--ease-in-out), border-color var(--dur-base);
+}
+.masthead.is-scrolled { border-bottom-color: var(--color-line); }
+.masthead.is-hidden { transform: translateY(-100%); }
+.masthead:focus-within { transform: none; } /* never hide while a keyboard user is in it */
+.masthead__inner { height: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--gutter); }
+.masthead__brand { justify-self: start; display: block; padding-block: 8px; }
+.masthead__logo { height: 40px; width: auto; display: block; }
+.masthead__logo .logo__path { fill: var(--color-text); }
+.masthead__nav, .masthead__cta { display: none; }
+.masthead__nav ul { display: flex; gap: clamp(24px, 3vw, 48px); list-style: none; margin: 0; padding: 0; }
+.masthead__toggle {
+  justify-self: end; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px;
+  border: 0; background: none; color: var(--color-text); font: 600 var(--fs-meta) / 1 var(--font-body);
+  letter-spacing: var(--tracking-meta); text-transform: uppercase; cursor: pointer;
+}
+.masthead__bars { position: relative; width: 22px; height: 10px; }
+.masthead__bars::before, .masthead__bars::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor;
+  transition: transform var(--dur-base) var(--ease-out), top var(--dur-base) var(--ease-out);
+}
+.masthead__bars::before { top: 0; } .masthead__bars::after { top: 8.5px; }
+.masthead__toggle[aria-expanded="true"] .masthead__bars::before { top: 4.25px; transform: rotate(45deg); }
+.masthead__toggle[aria-expanded="true"] .masthead__bars::after { top: 4.25px; transform: rotate(-45deg); }
+.masthead__toggle-label--close { display: none; }
+.masthead__toggle[aria-expanded="true"] .masthead__toggle-label--open { display: none; }
+.masthead__toggle[aria-expanded="true"] .masthead__toggle-label--close { display: inline; }
+@media (min-width: 64em) {
+  .masthead__inner { grid-template-columns: 1fr auto 1fr; }
+  .masthead__logo { height: 50px; }
+  .masthead__nav { display: block; }
+  .masthead__cta { display: inline-flex; justify-self: end; }
+  .masthead__toggle { display: none; }
+}
+
+/* Fullscreen mobile navigation (sits under the masthead, which keeps logo + close) */
+.nav-overlay {
+  position: fixed; inset: var(--header-h) 0 0; z-index: 79; overflow-y: auto;
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-6);
+  padding: var(--space-5) var(--margin) var(--space-5);
+  background: var(--color-immersive); color: var(--color-on-immersive);
+}
+.nav-overlay[hidden] { display: none; }
+.nav-overlay ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); counter-reset: nav; }
+.nav-overlay li { counter-increment: nav; }
+.nav-overlay a.nav-overlay__link {
+  display: flex; align-items: baseline; gap: var(--space-2); min-height: 48px;
+  font: 400 var(--fs-h2) / 1.15 var(--font-display); color: inherit;
+}
+.nav-overlay a.nav-overlay__link::before { content: "0" counter(nav); font: 600 var(--fs-meta) / 1 var(--font-body); letter-spacing: var(--tracking-meta); color: var(--warm-sand); opacity: .7; }
+.nav-overlay a.nav-overlay__link[aria-current="page"] { font-style: italic; }
+.nav-overlay a.nav-overlay__link:hover { font-style: italic; }
+.nav-overlay__foot { display: grid; gap: var(--space-1); font-size: var(--fs-ui); color: color-mix(in srgb, var(--linen) 78%, transparent); }
+.nav-overlay__foot a { color: inherit; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.nav-overlay :focus-visible { outline-color: var(--warm-sand); }
+@media (prefers-reduced-motion: no-preference) {
+  .nav-overlay:not([hidden]) { animation: overlay-in 420ms var(--ease-out) both; }
+  .nav-overlay:not([hidden]) li, .nav-overlay:not([hidden]) .nav-overlay__foot { animation: item-in 640ms var(--ease-out) both; }
+  .nav-overlay li:nth-child(1) { animation-delay: 80ms; }
+  .nav-overlay li:nth-child(2) { animation-delay: 140ms; }
+  .nav-overlay li:nth-child(3) { animation-delay: 200ms; }
+  .nav-overlay li:nth-child(4) { animation-delay: 260ms; }
+  .nav-overlay li:nth-child(5) { animation-delay: 320ms; }
+  .nav-overlay:not([hidden]) .nav-overlay__foot { animation-delay: 400ms; }
+}
+@keyframes overlay-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes item-in { from { opacity: 0; transform: translateY(18px); } }
+@media (min-width: 64em) { .nav-overlay { display: none; } } /* desktop has the inline nav */
+
+/* ---------- 8. Home hero ------------------------------------------------- */
+.hero-v3 { padding-block: var(--space-4) 0; overflow-x: clip; }
+.hero-v3__grid { row-gap: var(--space-2); align-items: end; }
+.hero-v3__aside { margin-top: var(--space-1); }
+@media (min-width: 48em) { .hero-v3 { padding-top: var(--space-5); } .hero-v3__grid { row-gap: var(--space-3); } }
+.hero-v3__eyebrow { grid-column: 1 / -1; color: var(--color-text-muted); margin: 0; }
+.hero-v3__title { grid-column: 1 / -1; margin: 0; color: var(--color-text); text-wrap: balance; }
+.hero-v3__title em { display: block; }
+.hero-v3__aside { grid-column: 1 / -1; display: grid; gap: var(--space-3); justify-items: start; }
+.hero-v3__text { margin: 0; max-width: 34ch; color: var(--color-text-muted); }
+
+/* masked line reveal: overflow clip with room for Greek accents and descenders */
+.mask { display: block; overflow: clip; padding-block: .08em .14em; margin-block: -.08em -.14em; }
+.mask__inner { display: block; }
+
+/* tablet & small desktop: title full width, supporting text offset to the right below it */
+@media (min-width: 48em) {
+  .hero-v3__aside { grid-column: 4 / 9; }
+}
+@media (min-width: 64em) {
+  .hero-v3__grid { row-gap: var(--space-4); }
+  .hero-v3__aside { grid-column: 5 / 13; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--space-5); }
+}
+/* wide desktop: supporting text sits beside the title, bottom-aligned with line 2 */
+@media (min-width: 80em) {
+  .hero-v3 { padding-top: var(--space-6); }
+  .hero-v3__title { grid-column: 1 / 10; grid-row: 2; }
+  .hero-v3__aside { grid-column: 10 / 13; grid-row: 2; grid-template-columns: 1fr; padding-bottom: .5em; }
+}
+
+/* Cinematic frame: full-bleed box whose sides are clipped to the container.
+   "The Expanding Frame" animates --frame-inset to 0 while scrolling, so the
+   frame opens to the edges without any layout shift. */
+.hero-film { margin: var(--space-4) 0 0; }
+@media (min-width: 48em) { .hero-film { margin-top: var(--space-5); } }
+.hero-film__frame {
+  --frame-inset: max(var(--margin), calc((100% - var(--container)) / 2 + var(--margin)));
+  position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden;
+  background: var(--hero-lqip, none) center / cover no-repeat var(--color-immersive);
+  --open: 0;      /* 0 = container width, 1 = full bleed (set by hero.js on scroll) */
+  --reveal: 0;    /* 0–1, top inset used by the entrance reveal */
+  --side: calc(var(--frame-inset) * (1 - var(--open)));
+  clip-path: inset(calc(var(--reveal) * 100%) var(--side) 0 var(--side));
+}
+.hero-film__video, .hero-film__poster, .hero-film__poster img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.hero-film__poster { z-index: 0; }
+.hero-film__video { z-index: 1; }
+.hero-film__caption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2) 0; }
+.hero-film__label { margin: 0; color: var(--color-text-muted); }
+.film-toggle {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 2px;
+  border: 0; background: none; color: var(--color-text); cursor: pointer;
+  font: 600 var(--fs-meta) / 1 var(--font-body); letter-spacing: var(--tracking-meta); text-transform: uppercase;
+}
+.film-toggle__icon { position: relative; width: 28px; height: 28px; border: 1px solid var(--color-line-strong); border-radius: 50%; display: grid; place-items: center; transition: border-color var(--dur-fast); }
+.film-toggle:hover .film-toggle__icon { border-color: var(--color-text); }
+.film-toggle__icon svg { width: 10px; height: 10px; fill: currentColor; }
+.film-toggle .i-play { display: none; }
+.film-toggle[aria-pressed="false"] .i-pause { display: none; }
+.film-toggle[aria-pressed="false"] .i-play { display: block; }
+.no-js .film-toggle { display: none; }
+@media (min-width: 48em) { .hero-film__frame { aspect-ratio: 3 / 2; } }
+@media (min-width: 64em) { .hero-film__frame { aspect-ratio: 2 / 1; } }
+@media (min-width: 80em) { .hero-film { margin-top: var(--space-6); } }
+@media (min-width: 64em) and (max-height: 820px) { .hero-film__frame { aspect-ratio: 21 / 9; } }
+
+/* Hide the animated parts only while JS prepares the entrance (fails open) */
+.js-anim-pending [data-hero] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .js-anim-pending [data-hero] { opacity: 1; } }
+
+/* ---------- 9. Compatibility with legacy (v2) pages ---------------------- */
+/* The v3 masthead is sticky (in flow), the v2 header was fixed: drop the
+   extra top offset v2 page heroes reserved for it. */
+.page-hero, .retreat-hero { padding-top: clamp(3rem, 8vh, 6rem); }
+.retreat-hero { min-height: calc(88svh - var(--header-h)); }

@@ -5,53 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Πολιτική απορρήτου · Soma Retreat Lab</title>
 <meta name="description" content="Πολιτική απορρήτου">
-<meta name="theme-color" content="#efe4d2">
+<meta name="theme-color" content="#F5F3EC">
 <link rel="canonical" href="https://soma-retreat-lab.netlify.app/politiki-aporritou/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Soma Retreat Lab">
 <meta property="og:title" content="Πολιτική απορρήτου · Soma Retreat Lab">
 <meta property="og:description" content="Πολιτική απορρήτου">
-<meta property="og:image" content="https://soma-retreat-lab.netlify.app/assets/media/slovenia-pilates-1440.webp">
+<meta property="og:image" content="https://soma-retreat-lab.netlify.app/assets/media/hero-film-poster-1920.webp">
 <meta property="og:locale" content="el_GR">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<script>(function(d){d.className='js js-anim-pending';setTimeout(function(){d.classList.remove('js-anim-pending')},3500)})(document.documentElement)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..600&family=Noto+Serif+Display:ital,wght@0,300..500;1,300..400&display=swap">
+<script>(function(d){d.className='js js-anim-pending';setTimeout(function(){d.classList.remove('js-anim-pending')},3000)})(document.documentElement)</script>
+<link rel="preload" href="/assets/fonts/gfs-didot-regular.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/v3.css">
 </head>
 <body class="page-politiki-aporritou">
 <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
-<div class="grain" aria-hidden="true"></div>
 
-<header class="site-header" data-header>
-  <a class="brand" href="/" aria-label="Soma Retreat Lab, αρχική"><svg class="logo brand__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma"><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000"/></svg></a>
-  <nav class="site-nav" aria-label="Κύρια πλοήγηση">
-    <ul>
-      <li><a class="link" href="/retreats/">Ταξίδια</a></li>
-      <li><a class="link" href="/omada/">Η ομάδα</a></li>
-      <li><a class="link" href="/praktika/">Πρακτικά</a></li>
-      
-    </ul>
-  </nav>
-  <a class="btn btn--small site-header__cta" href="/epikoinonia/">Επικοινωνία</a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-    <span class="menu-toggle__lines" aria-hidden="true"></span><span class="sr-only">Μενού</span>
-  </button>
+<!-- header.php -->
+<header class="masthead" data-header>
+  <div class="masthead__inner container">
+    <a class="masthead__brand" href="/" aria-label="Soma Retreat Lab, αρχική"><svg class="logo masthead__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma"><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000"/></svg></a>
+    <nav class="masthead__nav" aria-label="Κύρια πλοήγηση">
+      <ul>
+        <li><a class="nav-link" href="/retreats/">Ταξίδια</a></li>
+        <li><a class="nav-link" href="/omada/">Το Soma</a></li>
+        <li><a class="nav-link" href="/praktika/">Πρακτικά</a></li>
+        
+      </ul>
+    </nav>
+    <a class="btn-v3 btn-v3--outline masthead__cta" href="/epikoinonia/">Επικοινωνία<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    <button class="masthead__toggle" type="button" aria-expanded="false" aria-controls="nav-overlay" data-menu-toggle>
+      <span class="masthead__toggle-label--open">Μενού</span><span class="masthead__toggle-label--close">Κλείσιμο</span>
+      <span class="masthead__bars" aria-hidden="true"></span>
+    </button>
+  </div>
 </header>
 
-<div class="mobile-menu" id="mobile-menu" hidden data-mobile-menu>
+<div class="nav-overlay" id="nav-overlay" hidden data-mobile-menu>
   <nav aria-label="Πλοήγηση κινητού">
     <ol>
-      <li><a href="/">Αρχική</a></li>
-      <li><a href="/retreats/">Ταξίδια</a></li>
-      <li><a href="/omada/">Η ομάδα</a></li>
-      <li><a href="/praktika/">Πρακτικά</a></li>
+      <li><a class="nav-overlay__link" href="/">Αρχική</a></li>
+      <li><a class="nav-overlay__link" href="/retreats/">Ταξίδια</a></li>
+      <li><a class="nav-overlay__link" href="/omada/">Το Soma</a></li>
+      <li><a class="nav-overlay__link" href="/praktika/">Πρακτικά</a></li>
       
-      <li><a href="/epikoinonia/">Επικοινωνία</a></li>
+      <li><a class="nav-overlay__link" href="/epikoinonia/">Επικοινωνία</a></li>
     </ol>
   </nav>
-  <p class="mobile-menu__foot">Σε προσκαλούμε να το ζήσεις μαζί μας.</p>
+  <div class="nav-overlay__foot">
+    <p>Σε προσκαλούμε να το ζήσεις μαζί μας.</p>
+    <p><a href="mailto:hello@example.com">hello@example.com</a> · <a href="https://www.instagram.com/" rel="noopener" target="_blank">Instagram</a></p>
+  </div>
 </div>
 
 
@@ -95,7 +101,7 @@
   </div>
   <div class="site-footer__cols">
     <nav aria-label="Πλοήγηση υποσέλιδου">
-      <ul><li><a class="link" href="/">Αρχική</a></li><li><a class="link" href="/retreats/">Ταξίδια</a></li><li><a class="link" href="/omada/">Η ομάδα</a></li><li><a class="link" href="/praktika/">Πρακτικά</a></li><li><a class="link" href="/epikoinonia/">Επικοινωνία</a></li></ul>
+      <ul><li><a class="link" href="/">Αρχική</a></li><li><a class="link" href="/retreats/">Ταξίδια</a></li><li><a class="link" href="/omada/">Το Soma</a></li><li><a class="link" href="/praktika/">Πρακτικά</a></li><li><a class="link" href="/epikoinonia/">Επικοινωνία</a></li></ul>
     </nav>
     <ul>
       <li><a class="link" href="https://www.instagram.com/" rel="noopener" target="_blank">Instagram</a></li>
@@ -108,7 +114,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

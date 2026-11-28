@@ -4,6 +4,13 @@
   "description": "Wellness retreats σε τόπους που αξίζει να ζήσεις. Μικρές ομάδες, ελληνική συνοδεία, ταξίδια που θυμάσαι.",
   "url": "https://soma-retreat-lab.netlify.app",
   "eyebrow": "Soma Retreat Lab · Wellness retreats",
+  "hero": {
+    "line1": "Ταξίδια που σε κάνουν",
+    "line2": "να νιώθεις ζωντανός.",
+    "text": "Κίνηση, εξερεύνηση, νέοι τόποι και εμπειρίες που αξίζει να μοιραζόμαστε.",
+    "cta": "Ανακάλυψε τα ταξίδια",
+    "caption": "The Soma Experience"
+  },
   "tagline": ["Το σώμα γίνεται η γέφυρα.", "Ο νους ησυχάζει.", "Η ψυχή θυμάται."],
   "invite": "Σε προσκαλούμε να το ζήσεις μαζί μας.",
   "instagram": "https://www.instagram.com/",
@@ -11,7 +18,7 @@
   "email": "hello@example.com",
   "nav": [
     { "key": "retreats", "label": "Ταξίδια", "href": "/retreats/" },
-    { "key": "team", "label": "Η ομάδα", "href": "/omada/" },
+    { "key": "team", "label": "Το Soma", "href": "/omada/" },
     { "key": "practical", "label": "Πρακτικά", "href": "/praktika/" }
   ],
   "cta": { "key": "contact", "label": "Επικοινωνία", "href": "/epikoinonia/" },

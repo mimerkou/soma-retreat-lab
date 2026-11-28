@@ -5,115 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soma Retreat Lab · Wellness retreats</title>
 <meta name="description" content="Wellness retreats σε τόπους που αξίζει να ζήσεις. Μικρές ομάδες, ελληνική συνοδεία, ταξίδια που θυμάσαι.">
-<meta name="theme-color" content="#efe4d2">
+<meta name="theme-color" content="#F5F3EC">
 <link rel="canonical" href="https://soma-retreat-lab.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Soma Retreat Lab">
 <meta property="og:title" content="Soma Retreat Lab · Wellness retreats">
 <meta property="og:description" content="Wellness retreats σε τόπους που αξίζει να ζήσεις. Μικρές ομάδες, ελληνική συνοδεία, ταξίδια που θυμάσαι.">
-<meta property="og:image" content="https://soma-retreat-lab.netlify.app/assets/media/slovenia-pilates-1440.webp">
+<meta property="og:image" content="https://soma-retreat-lab.netlify.app/assets/media/hero-film-poster-1920.webp">
 <meta property="og:locale" content="el_GR">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<script>(function(d){d.className='js js-anim-pending';setTimeout(function(){d.classList.remove('js-anim-pending')},3500)})(document.documentElement)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..600&family=Noto+Serif+Display:ital,wght@0,300..500;1,300..400&display=swap">
+<script>(function(d){d.className='js js-anim-pending';setTimeout(function(){d.classList.remove('js-anim-pending')},3000)})(document.documentElement)</script>
+<link rel="preload" href="/assets/fonts/gfs-didot-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/media/hero-film-poster-960.avif" imagesrcset="/assets/media/hero-film-poster-960.avif 960w, /assets/media/hero-film-poster-1920.avif 1920w" imagesizes="100vw" type="image/avif">
 <link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/v3.css">
 </head>
 <body class="page-home">
 <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
-<div class="grain" aria-hidden="true"></div>
 
-<header class="site-header" data-header>
-  <a class="brand" href="/" aria-label="Soma Retreat Lab, αρχική"><svg class="logo brand__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma"><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000"/></svg></a>
-  <nav class="site-nav" aria-label="Κύρια πλοήγηση">
-    <ul>
-      <li><a class="link" href="/retreats/">Ταξίδια</a></li>
-      <li><a class="link" href="/omada/">Η ομάδα</a></li>
-      <li><a class="link" href="/praktika/">Πρακτικά</a></li>
-      
-    </ul>
-  </nav>
-  <a class="btn btn--small site-header__cta" href="/epikoinonia/">Επικοινωνία</a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-    <span class="menu-toggle__lines" aria-hidden="true"></span><span class="sr-only">Μενού</span>
-  </button>
+<!-- header.php -->
+<header class="masthead" data-header>
+  <div class="masthead__inner container">
+    <a class="masthead__brand" href="/" aria-label="Soma Retreat Lab, αρχική"><svg class="logo masthead__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma"><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000"/></svg></a>
+    <nav class="masthead__nav" aria-label="Κύρια πλοήγηση">
+      <ul>
+        <li><a class="nav-link" href="/retreats/">Ταξίδια</a></li>
+        <li><a class="nav-link" href="/omada/">Το Soma</a></li>
+        <li><a class="nav-link" href="/praktika/">Πρακτικά</a></li>
+        
+      </ul>
+    </nav>
+    <a class="btn-v3 btn-v3--outline masthead__cta" href="/epikoinonia/">Επικοινωνία<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    <button class="masthead__toggle" type="button" aria-expanded="false" aria-controls="nav-overlay" data-menu-toggle>
+      <span class="masthead__toggle-label--open">Μενού</span><span class="masthead__toggle-label--close">Κλείσιμο</span>
+      <span class="masthead__bars" aria-hidden="true"></span>
+    </button>
+  </div>
 </header>
 
-<div class="mobile-menu" id="mobile-menu" hidden data-mobile-menu>
+<div class="nav-overlay" id="nav-overlay" hidden data-mobile-menu>
   <nav aria-label="Πλοήγηση κινητού">
     <ol>
-      <li><a href="/">Αρχική</a></li>
-      <li><a href="/retreats/">Ταξίδια</a></li>
-      <li><a href="/omada/">Η ομάδα</a></li>
-      <li><a href="/praktika/">Πρακτικά</a></li>
+      <li><a class="nav-overlay__link" href="/" aria-current="page">Αρχική</a></li>
+      <li><a class="nav-overlay__link" href="/retreats/">Ταξίδια</a></li>
+      <li><a class="nav-overlay__link" href="/omada/">Το Soma</a></li>
+      <li><a class="nav-overlay__link" href="/praktika/">Πρακτικά</a></li>
       
-      <li><a href="/epikoinonia/">Επικοινωνία</a></li>
+      <li><a class="nav-overlay__link" href="/epikoinonia/">Επικοινωνία</a></li>
     </ol>
   </nav>
-  <p class="mobile-menu__foot">Σε προσκαλούμε να το ζήσεις μαζί μας.</p>
+  <div class="nav-overlay__foot">
+    <p>Σε προσκαλούμε να το ζήσεις μαζί μας.</p>
+    <p><a href="mailto:hello@example.com">hello@example.com</a> · <a href="https://www.instagram.com/" rel="noopener" target="_blank">Instagram</a></p>
+  </div>
 </div>
 
 
 <main id="main" class="site-main">
-  <!-- The continuous "journey line" that keeps drawing from the logo as you scroll -->
-  <svg class="journey-line" aria-hidden="true" data-journey><path/></svg>
-
-  <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__copy">
-    <p class="eyebrow" data-reveal>Soma Retreat Lab · Wellness retreats</p>
-    <h1 class="h1 hero__title" id="hero-title" data-split>Το σώμα γίνεται η γέφυρα.</h1>
-    <p class="h3 hero__sub" data-reveal><em>Ο νους ησυχάζει. Η ψυχή θυμάται.</em></p>
-    <div class="hero__actions" data-reveal>
-      <a class="btn" href="/retreats/">Δες τα ταξίδια</a>
-      
-      <a class="next-note" href="/retreats/tenerife-2026/">
-        <span class="next-note__dot" aria-hidden="true"></span>
-        <span class="link">Επόμενο: Τενερίφη, 10–15 Δεκεμβρίου 2026</span>
-        <span class="next-note__days" data-days-to="2026-12-10T08:00:00+02:00"></span>
-      </a>
-      
+  <!-- template-parts/front/hero.php · v3 Stage 01 -->
+<section class="hero-v3" aria-labelledby="hero-title" data-hero-section>
+  <div class="hero-v3__grid grid container">
+    <p class="hero-v3__eyebrow t-meta" data-hero="eyebrow">Soma Retreat Lab · Wellness retreats</p>
+    <h1 class="hero-v3__title t-display" id="hero-title">
+      <span class="mask"><span class="mask__inner" data-hero="line">Ταξίδια που σε κάνουν</span></span>
+      <span class="mask"><em class="mask__inner" data-hero="line">να νιώθεις ζωντανός.</em></span>
+    </h1>
+    <div class="hero-v3__aside" data-hero="aside">
+      <p class="hero-v3__text t-lead">Κίνηση, εξερεύνηση, νέοι τόποι και εμπειρίες που αξίζει να μοιραζόμαστε.</p>
+      <a class="btn-v3" href="/retreats/">Ανακάλυψε τα ταξίδια<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
     </div>
   </div>
-  <!-- The official logo draws itself; the journey line continues from its last stroke -->
-  <div class="hero__mark"><svg class="logo hero__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma" data-logo-draw data-journey-from="249,752"><defs><mask id="soma-reveal-2" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="880"><g fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M356 148C300 170 246 205 241 252C237 294 276 313 311 335C347 358 354 400 331 426C316 446 297 462 280 480"/><path pathLength="1" d="M198 262C204 300 238 330 251 370C263 411 238 441 214 469C187 501 181 546 195 586C210 627 240 652 247 696"/><path pathLength="1" d="M312 446C319 520 313 590 291 651C279 686 262 722 249 752"/></g><rect class="logo__oma" x="360" y="318" width="345" height="125" fill="#fff"/></mask></defs><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000" mask="url(#soma-reveal-2)"/></svg></div>
+
+  <!-- Hero brand film. TEMPORARY: montage of generic placeholder photos (see tools/make-hero-film.cjs);
+       replace with the real Soma brand film. In WordPress: hero video + poster fields in the Customizer. -->
+  <figure class="hero-film" data-hero-film>
+    <div class="hero-film__frame" data-frame style="--hero-lqip:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoYAA4APu1kqk2ppaQiMAgBMB2JaACdMoMYNc0AnBiJ3J4cVDrpxgAA/mWTIM2cvNwnErKWLS+vjX6ixhApDtVKa9LAHqJNl96njz2TT3Po2ogOTY6xGdGEs9T2JiokFqVTg4wbo9GWGqQgAAA=)">
+      <picture class="hero-film__poster">
+        <source type="image/avif" srcset="/assets/media/hero-film-poster-960.avif 960w, /assets/media/hero-film-poster-1920.avif 1920w" sizes="100vw">
+        <img src="/assets/media/hero-film-poster-1920.webp" srcset="/assets/media/hero-film-poster-960.webp 960w, /assets/media/hero-film-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <video class="hero-film__video" muted playsinline loop preload="metadata" data-hero-video
+        aria-label="Σύντομο βίντεο χωρίς ήχο: λίμνες, θάλασσα, κίνηση, παρέα και ηφαίστειο">
+        <source src="/assets/media/hero-film-1920.mp4" type="video/mp4" media="(min-width: 1100px)">
+        <source src="/assets/media/hero-film-1280.mp4" type="video/mp4">
+      </video>
+    </div>
+    <figcaption class="hero-film__caption container">
+      <p class="hero-film__label t-meta">The Soma Experience</p>
+      <button class="film-toggle" type="button" aria-pressed="true" data-film-toggle>
+        <span class="film-toggle__text" data-film-label>Παύση</span>
+        <span class="film-toggle__icon" aria-hidden="true">
+          <svg class="i-pause" viewBox="0 0 10 10"><rect x="1.5" y="1" width="2.2" height="8"/><rect x="6.3" y="1" width="2.2" height="8"/></svg>
+          <svg class="i-play" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>
+        </span>
+      </button>
+    </figcaption>
+  </figure>
 </section>
 
-<!-- Photo strip: one moment from every retreat, in travel order -->
-<section class="strip" aria-label="Στιγμές από τα ταξίδια μας">
-  <ul class="strip__list">
-    
-    <li class="strip__item strip__item--0">
-      <a href="/retreats/slovenia-2026/" class="strip__link" data-mask data-parallax="0">
-        <picture class="media " style="--lqip:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JZAAAKyWgDYHyAAD+hjfms5zEUtjufn2ru8NkaxOZ/4NyM1eMVrzGlx5mKBvtk7xAAA==);aspect-ratio:1440/1920"><source type="image/avif" srcset="/assets/media/slovenia-pilates-480.avif 480w, /assets/media/slovenia-pilates-960.avif 960w, /assets/media/slovenia-pilates-1440.avif 1440w" sizes="(min-width: 900px) 24vw, 46vw"><source type="image/webp" srcset="/assets/media/slovenia-pilates-480.webp 480w, /assets/media/slovenia-pilates-960.webp 960w, /assets/media/slovenia-pilates-1440.webp 1440w" sizes="(min-width: 900px) 24vw, 46vw"><img src="/assets/media/slovenia-pilates-960.webp" alt="Pilates στο λιβάδι δίπλα στη λίμνη Bled" width="1440" height="1920" loading="lazy" decoding="async" data-full="/assets/media/slovenia-pilates-1440.webp"></picture>
-      </a>
-      <p class="strip__caption"><span>Σλοβενία</span> 28 Απριλίου – 3 Μαΐου 2026</p>
-    </li>
-    
-    <li class="strip__item strip__item--1">
-      <a href="/retreats/foinikounta-2026/" class="strip__link" data-mask data-parallax="1">
-        <picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaACdMoADTqGKKY3skAD+6N0H3gGXbIdCG/OTJxt45DDIXvTBnqqncjab63XMcZ8zW8WO+DRTDlgYoTxftcAA);aspect-ratio:1126/1268"><source type="image/avif" srcset="/assets/media/mavrovouni-sup-480.avif 480w, /assets/media/mavrovouni-sup-960.avif 960w, /assets/media/mavrovouni-sup-1126.avif 1126w" sizes="(min-width: 900px) 24vw, 46vw"><source type="image/webp" srcset="/assets/media/mavrovouni-sup-480.webp 480w, /assets/media/mavrovouni-sup-960.webp 960w, /assets/media/mavrovouni-sup-1126.webp 1126w" sizes="(min-width: 900px) 24vw, 46vw"><img src="/assets/media/mavrovouni-sup-960.webp" alt="SUP yoga από ψηλά: σανίδες σε σχήμα λουλουδιού στη θάλασσα της Φοινικούντας" width="1126" height="1268" loading="lazy" decoding="async" data-full="/assets/media/mavrovouni-sup-1126.webp"></picture>
-      </a>
-      <p class="strip__caption"><span>Φοινικούντα</span> 28–29 Αυγούστου 2026</p>
-    </li>
-    
-    <li class="strip__item strip__item--2">
-      <a href="/retreats/morocco-2026/" class="strip__link" data-mask data-parallax="2">
-        <picture class="media " style="--lqip:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoQABMAPu1iqU2ppaOiMAgBMB2JYgCdMoACsOLzJFo9RpQAypIesDbMGxsKdz2wpy0KfpTMmSEuwV92HxtHwUpUZ4FTfVX4AAA=);aspect-ratio:3492/4096"><source type="image/avif" srcset="/assets/media/morocco-sunset-quad-480.avif 480w, /assets/media/morocco-sunset-quad-960.avif 960w, /assets/media/morocco-sunset-quad-1600.avif 1600w" sizes="(min-width: 900px) 24vw, 46vw"><source type="image/webp" srcset="/assets/media/morocco-sunset-quad-480.webp 480w, /assets/media/morocco-sunset-quad-960.webp 960w, /assets/media/morocco-sunset-quad-1600.webp 1600w" sizes="(min-width: 900px) 24vw, 46vw"><img src="/assets/media/morocco-sunset-quad-960.webp" alt="Βόλτα με γουρούνα στην παραλία της Εσαουίρα στο ηλιοβασίλεμα" width="3492" height="4096" loading="lazy" decoding="async" data-full="/assets/media/morocco-sunset-quad-1600.webp"></picture>
-      </a>
-      <p class="strip__caption"><span>Μαρόκο</span> 6–11 Οκτωβρίου 2026</p>
-    </li>
-    
-    <li class="strip__item strip__item--3">
-      <a href="/retreats/tenerife-2026/" class="strip__link" data-mask data-parallax="3">
-        <picture class="media " style="--lqip:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAwCdASoQABMAPu1mqk4ppaOiMAgBMB2JZQC7AALws2EnQAD+VWUrv/WULtnKmnZAgLjBQUK8I8OVUNSRnxn7tagPZKOGG8btcJ1ludL1pcAA);aspect-ratio:720/845"><source type="image/avif" srcset="/assets/media/tenerife-gigantes-480.avif 480w, /assets/media/tenerife-gigantes-720.avif 720w" sizes="(min-width: 900px) 24vw, 46vw"><source type="image/webp" srcset="/assets/media/tenerife-gigantes-480.webp 480w, /assets/media/tenerife-gigantes-720.webp 720w" sizes="(min-width: 900px) 24vw, 46vw"><img src="/assets/media/tenerife-gigantes-720.webp" alt="Οι βράχοι Los Gigantes πάνω από τον Ατλαντικό στην Τενερίφη" width="720" height="845" loading="lazy" decoding="async" data-full="/assets/media/tenerife-gigantes-720.webp"></picture>
-      </a>
-      <p class="strip__caption"><span>Τενερίφη</span> 10–15 Δεκεμβρίου 2026</p>
-    </li>
-    
-  </ul>
-</section>
 
+  <!-- Below: v2.0 sections, kept temporarily until their own v3 stage -->
   <section class="manifesto" aria-labelledby="manifesto-title">
   <p class="eyebrow" data-reveal>Soma σημαίνει σώμα</p>
   <h2 class="h2 manifesto__text" id="manifesto-title" data-words>Ταξιδεύουμε σε μικρές ομάδες, σε τόπους που αξίζει να ζήσεις. Κινούμε το σώμα κάθε πρωί, αφήνουμε το μυαλό να ησυχάσει και γυρίζουμε πίσω <em>πιο γεμάτοι απ’ ό,τι φύγαμε.</em></h2>
@@ -322,7 +313,7 @@
 </section>
 
   <section class="invite" aria-labelledby="invite-title">
-  <div class="invite__mark" data-draw-on-scroll><svg class="logo invite__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma" data-logo-draw data-journey-from="249,752"><defs><mask id="soma-reveal-3" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="880"><g fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M356 148C300 170 246 205 241 252C237 294 276 313 311 335C347 358 354 400 331 426C316 446 297 462 280 480"/><path pathLength="1" d="M198 262C204 300 238 330 251 370C263 411 238 441 214 469C187 501 181 546 195 586C210 627 240 652 247 696"/><path pathLength="1" d="M312 446C319 520 313 590 291 651C279 686 262 722 249 752"/></g><rect class="logo__oma" x="360" y="318" width="345" height="125" fill="#fff"/></mask></defs><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000" mask="url(#soma-reveal-3)"/></svg></div>
+  <div class="invite__mark" data-draw-on-scroll><svg class="logo invite__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma" data-logo-draw data-journey-from="249,752"><defs><mask id="soma-reveal-2" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="880"><g fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M356 148C300 170 246 205 241 252C237 294 276 313 311 335C347 358 354 400 331 426C316 446 297 462 280 480"/><path pathLength="1" d="M198 262C204 300 238 330 251 370C263 411 238 441 214 469C187 501 181 546 195 586C210 627 240 652 247 696"/><path pathLength="1" d="M312 446C319 520 313 590 291 651C279 686 262 722 249 752"/></g><rect class="logo__oma" x="360" y="318" width="345" height="125" fill="#fff"/></mask></defs><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000" mask="url(#soma-reveal-2)"/></svg></div>
   <h2 class="h2 invite__title" id="invite-title" data-split>Σε προσκαλούμε να το ζήσεις <em>μαζί μας.</em></h2>
   <p class="invite__sub" data-reveal>Λίγες θέσεις, ελληνική συνοδεία και ένα πρόγραμμα που αφήνει χώρο να απολαύσεις κάθε στιγμή.</p>
   <p data-reveal><a class="btn" href="/epikoinonia/">Επικοινωνία</a></p>
@@ -337,7 +328,7 @@
   </div>
   <div class="site-footer__cols">
     <nav aria-label="Πλοήγηση υποσέλιδου">
-      <ul><li><a class="link" href="/">Αρχική</a></li><li><a class="link" href="/retreats/">Ταξίδια</a></li><li><a class="link" href="/omada/">Η ομάδα</a></li><li><a class="link" href="/praktika/">Πρακτικά</a></li><li><a class="link" href="/epikoinonia/">Επικοινωνία</a></li></ul>
+      <ul><li><a class="link" href="/">Αρχική</a></li><li><a class="link" href="/retreats/">Ταξίδια</a></li><li><a class="link" href="/omada/">Το Soma</a></li><li><a class="link" href="/praktika/">Πρακτικά</a></li><li><a class="link" href="/epikoinonia/">Επικοινωνία</a></li></ul>
     </nav>
     <ul>
       <li><a class="link" href="https://www.instagram.com/" rel="noopener" target="_blank">Instagram</a></li>
@@ -350,7 +341,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="/assets/js/hero.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

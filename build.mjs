@@ -205,6 +205,7 @@ const base = {
     retreats: all.length,
     countries: new Set(all.map(r => r.country)).size,
   },
+  heroFilm: readJSON(path.join(PUB, 'assets/media/hero-film.json')),
   activityTypes: data.activityTypes,
   activities: data.activities,
   gallery: data.gallery,
