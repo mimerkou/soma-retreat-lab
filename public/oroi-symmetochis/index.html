@@ -91,36 +91,40 @@
   </article>
 </main>
 
-<!-- footer.php · v3 Stage 03 · The Final Signature
-     Deep Earth. Only confirmed details: no invented contact data or social URLs
-     (the e-mail in site.json is still a placeholder and is not shown). -->
+<!-- footer.php · v3 Stage 03.1 · The Final Signature
+     Deep Earth, four columns: brand · explore · information · contact. Phone and
+     e-mail are DEVELOPMENT PLACEHOLDERS (plain text, no tel:/mailto: links) and
+     must be replaced before launch. -->
 <footer class="signature">
   <div class="signature__inner">
-    <div class="signature__brand">
+    <div class="signature__col signature__brand">
       <a class="signature__logo-link" href="/" aria-label="Soma Retreat Lab, αρχική"><svg class="logo signature__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma"><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000"/></svg></a>
       <p class="signature__phrase">The Art of Feeling Alive.</p>
+      <a class="signature__link signature__social" href="https://www.instagram.com/soma.retreatlab/" rel="noopener" target="_blank">Ακολουθήστε μας στο Instagram<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a>
     </div>
-    <nav class="signature__nav" aria-label="Πλοήγηση υποσέλιδου">
-      <div class="signature__group">
-        <p class="signature__label t-meta">Soma</p>
-        <ul>
-          <li><a class="signature__link" href="/retreats/">Ταξίδια</a></li>
-          <li><a class="signature__link" href="/omada/">Το Soma</a></li>
-          <li><a class="signature__link" href="/praktika/">Συχνές ερωτήσεις</a></li>
-          <li><a class="signature__link" href="/epikoinonia/">Επικοινωνία</a></li>
-        </ul>
-      </div>
-      <div class="signature__group">
-        <p class="signature__label t-meta">Ακολούθησέ μας</p>
-        <ul>
-          <li><a class="signature__link" href="https://www.instagram.com/soma.retreatlab/" rel="noopener" target="_blank">Instagram<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a></li>
-        </ul>
-      </div>
-      <div class="signature__group">
-        <p class="signature__label t-meta">Πληροφορίες</p>
-        <ul><li><a class="signature__link" href="/politiki-aporritou/">Πολιτική απορρήτου</a></li><li><a class="signature__link" href="/oroi-symmetochis/">Όροι συμμετοχής</a></li></ul>
-      </div>
+    <nav class="signature__col" aria-labelledby="foot-explore">
+      <p class="signature__label t-meta" id="foot-explore">Εξερεύνησε</p>
+      <ul>
+        <li><a class="signature__link" href="/retreats/">Ταξίδια</a></li>
+        <li><a class="signature__link" href="/omada/">Το Soma</a></li>
+        <li><a class="signature__link" href="/epikoinonia/">Επικοινωνία</a></li>
+        <li><a class="signature__link" href="/praktika/">Συχνές ερωτήσεις</a></li>
+      </ul>
     </nav>
+    <nav class="signature__col" aria-labelledby="foot-info">
+      <p class="signature__label t-meta" id="foot-info">Πληροφορίες</p>
+      <ul>
+        <li><a class="signature__link" href="/oroi-symmetochis/">Όροι συμμετοχής</a></li>
+        <li><a class="signature__link" href="/politiki-aporritou/">Πολιτική απορρήτου</a></li>
+      </ul>
+    </nav>
+    <div class="signature__col">
+      <p class="signature__label t-meta">Επικοινωνία</p>
+      <ul class="signature__contact" data-placeholder="contact">
+        <li>+30 69X XXX XXXX</li>
+        <li>hello@example.com</li>
+      </ul>
+    </div>
   </div>
   <div class="signature__base">
     <p>© <span data-year>2026</span> Soma Retreat Lab</p>

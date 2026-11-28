@@ -686,8 +686,13 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .people-v3__eyebrow { color: var(--color-text); }
 .portrait__name { margin-top: 14px; font: 400 var(--fs-h3) / 1.1 var(--font-display); color: var(--color-text); }
 .people-v3__foot { max-width: 46ch; margin: var(--space-6) auto 0; }
-.people-v3__body { margin: 0 0 var(--space-2); font-size: var(--fs-lead); line-height: 1.55; color: var(--color-text); }
-@media (min-width: 64em) { .portrait:nth-child(2) { margin-top: var(--space-7); } }
+.people-v3__body { margin: 0 0 var(--space-2); font-size: var(--fs-lead); line-height: 1.55; color: var(--color-text); text-wrap: pretty; }
+@media (min-width: 64em) {
+  .portrait:nth-child(2) { margin-top: var(--space-7); }
+  /* Stage 03.1: two balanced lines on desktop (no forced breaks) */
+  .people-v3__foot { max-width: 680px; }
+  .people-v3__body { text-wrap: balance; }
+}
 
 /* ---------- 15. Soma Moments · The Memory Wall ---------------------------- */
 .moments { max-width: var(--container); margin-inline: auto; padding: var(--space-8) var(--margin) var(--space-7); }
@@ -743,46 +748,46 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 }
 
 /* ---------- 16. A Personal Invitation ------------------------------------- */
+/* Stage 03.1: typography only (decorative line removed), title on the shared H2 scale */
 .invite-v3 {
   background: var(--atlantic-green); color: var(--linen); text-align: center;
-  padding: clamp(96px, 11vw, 160px) var(--margin);
+  padding: var(--section-y, var(--space-8)) var(--margin);
 }
-.invite-v3__flow { display: block; width: 40px; height: 96px; margin: 0 auto var(--space-5); fill: none; stroke: var(--warm-sand); stroke-width: 1.25; stroke-linecap: round; overflow: visible; }
-.invite-v3__flow path { vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.invite-v3__title { margin: 0 auto; max-width: 16ch; font: 400 var(--fs-h1) / 1.08 var(--font-display); letter-spacing: -.01em; color: var(--linen); }
+.invite-v3__title { margin: 0 auto; max-width: 18ch; font: 400 var(--fs-h2) / var(--lh-heading) var(--font-display); letter-spacing: -.01em; color: var(--linen); text-wrap: balance; }
 .invite-v3__title em { font-style: italic; color: var(--warm-sand); }
-.invite-v3__body { max-width: 46ch; margin: var(--space-4) auto 0; font-size: var(--fs-lead); line-height: 1.55; color: color-mix(in srgb, var(--linen) 86%, transparent); }
-.invite-v3__cta { margin-top: var(--space-4); }
+.invite-v3__body { max-width: 44ch; margin: var(--space-3) auto 0; font-size: var(--fs-lead); line-height: 1.55; color: color-mix(in srgb, var(--linen) 86%, transparent); text-wrap: pretty; }
+.invite-v3__cta { margin-top: var(--space-3); }
 .invite-v3 :focus-visible { outline-color: var(--warm-sand); }
 
 /* ---------- 17. Footer · The Final Signature ------------------------------ */
-.signature { background: var(--deep-earth); color: var(--linen); padding: var(--space-7) var(--margin) var(--space-4); }
+/* Stage 03.1: four columns (brand · explore · information · contact) */
+.signature { background: var(--deep-earth); color: var(--linen); padding: var(--space-6) var(--margin) var(--space-3); }
 .signature__inner {
-  max-width: var(--container); margin-inline: auto; display: grid; gap: var(--space-6);
-  padding-bottom: var(--space-5); border-bottom: 1px solid color-mix(in srgb, var(--linen) 14%, transparent);
+  max-width: var(--container); margin-inline: auto; display: grid; gap: var(--space-5) var(--gutter);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-bottom: var(--space-5); border-bottom: 1px solid rgb(245 243 236 / .14);
 }
+.signature__brand { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; }
 .signature__logo-link { display: inline-block; }
-.signature__logo { height: 64px; width: auto; display: block; }
+.signature__logo { height: 52px; width: auto; display: block; }
 .signature__logo .logo__path { fill: var(--linen); }
-.signature__phrase { margin: var(--space-3) 0 0; font: italic 400 clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem) / 1.1 var(--font-display); color: var(--warm-sand); }
-.signature__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--gutter); }
-.signature__nav .signature__group:first-child { grid-row: span 2; }
-.signature__label { margin: 0 0 var(--space-2); color: color-mix(in srgb, var(--soft-stone) 72%, transparent); }
-.signature ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.signature__link { display: inline-flex; align-items: center; min-height: 36px; color: var(--linen); text-decoration: none; transition: color 220ms var(--ease-out); }
+.signature__phrase { margin: 14px 0 0; font: italic 400 1rem / 1.4 var(--font-display); letter-spacing: .01em; color: var(--warm-sand); }
+.signature__social { margin-top: 6px; }
+.signature__label { margin: 0 0 12px; color: rgb(209 209 196 / .75); }
+.signature ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.signature__link { display: inline-flex; align-items: center; min-height: 40px; color: var(--linen); text-decoration: none; transition: color 220ms var(--ease-out); }
 .signature__link:hover { color: var(--warm-sand); }
 .signature__link:focus-visible { outline: 2px solid var(--warm-sand); outline-offset: 3px; border-radius: 2px; }
+.signature__contact li { display: flex; align-items: center; min-height: 40px; color: rgb(245 243 236 / .82); font-variant-numeric: tabular-nums; }
 .signature__base {
   max-width: var(--container); margin-inline: auto; padding-top: var(--space-3);
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--space-4);
-  font-size: .8125rem; color: color-mix(in srgb, var(--soft-stone) 80%, transparent);
+  font-size: .8125rem; line-height: 1.5; color: rgb(209 209 196 / .8);
 }
 .signature__base p { margin: 0; }
-.signature__base .signature__link { min-height: 0; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--linen) 40%, transparent); }
-@media (min-width: 48em) {
-  .signature__nav { grid-template-columns: 1.3fr 1fr 1.2fr; }
-  .signature__nav .signature__group:first-child { grid-row: auto; }
-}
+.signature__base .signature__link { min-height: 0; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; text-decoration-color: rgb(245 243 236 / .4); }
 @media (min-width: 64em) {
-  .signature__inner { grid-template-columns: 5fr 7fr; align-items: end; }
+  .signature { padding-top: var(--space-7); }
+  .signature__inner { grid-template-columns: 1.6fr 1fr 1fr 1fr; align-items: start; }
+  .signature__brand { grid-column: auto; }
 }

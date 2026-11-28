@@ -6,7 +6,6 @@
      No newsletter sign-up is simulated. Data: site.json → home.invitation, retreats.json. -->
 {{#with site.home.invitation}}
 <section class="invite-v3" aria-labelledby="invite-title" data-invite>
-  <svg class="invite-v3__flow" viewBox="0 0 40 120" aria-hidden="true" focusable="false"><path data-invite-flow pathLength="1" d="M22 2 C 8 30, 34 52, 20 78 C 12 94, 18 108, 20 118"/></svg>
   <h2 class="invite-v3__title" id="invite-title">
     {{#each title}}<span class="line-mask"><span class="line-mask__i" data-line>{{this}}</span></span> {{/each}}<span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span>
   </h2>

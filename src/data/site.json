@@ -199,11 +199,14 @@
   ],
   "footer": {
     "signature": "The Art of Feeling Alive.",
+    "instagramLabel": "Ακολουθήστε μας στο Instagram",
+    "phone": "+30 69X XXX XXXX",
+    "emailText": "hello@example.com",
+    "_comment": "phone / emailText: DEVELOPMENT PLACEHOLDERS (κείμενο, όχι tel:/mailto:). Αντικατάσταση πριν από το launch.",
     "credit": {
       "label": "Δημιουργία ιστοσελίδας",
       "name": "Μιχάλης Μερκούρης",
       "url": "https://michalismerkouris.com/"
-    },
-    "_comment": "Μόνο επιβεβαιωμένα στοιχεία. Το email (site.email) είναι placeholder και δεν εμφανίζεται στο footer."
+    }
   }
 }

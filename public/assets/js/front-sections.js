@@ -311,12 +311,6 @@
       });
     });
 
-    // Invitation: the organic line draws itself before the words
-    const flow = document.querySelector('[data-invite-flow]');
-    if (flow) {
-      gsap.fromTo(flow, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut',
-        scrollTrigger: { trigger: flow, start: 'top 85%', once: true } });
-    }
   };
   mm.add('(prefers-reduced-motion: no-preference)', stage3);
 })();
