@@ -1,17 +1,28 @@
-# Soma Retreat Lab v3.0 · Stage 02
-## Destination, Philosophy & Cinematic Chapters
+# Stage 02 Report · Destination, Philosophy & Cinematic Chapters
 
-*28 Νοεμβρίου 2026 · branch `main` · review: https://soma-retreat-lab.netlify.app/*
+*v3.0 · 28/11/2026 · branch `main` · review: https://soma-retreat-lab.netlify.app/*
+*Κατάσταση: **Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση του Μιχάλη***
 
 ---
 
-## 0. Πώς δουλέψαμε
+## 0. Στόχοι
+- Τρεις νέες ενότητες της αρχικής μετά το εγκεκριμένο hero:
+  - **Destination Takeover**
+  - **More Than a Journey**
+  - **Living Canvas · Cinematic Chapters**
+- Κάθε ενότητα με διαφορετική σχεδιαστική τυπολογία. Κανένα επαναλαμβανόμενο split κειμένου/εικόνας.
+- Δυναμική προβολή του επόμενου retreat από τα δεδομένα του JSON, με έλεγχο πραγματικής ημερομηνίας που δεν εξαρτάται από παλιό build.
+- Το δεύτερο signature motion του site (μετά το Expanding Frame), με ξεχωριστή, ήρεμη εμπειρία στο mobile.
+- Αντικατάσταση των αντίστοιχων ενοτήτων της v2 (χωρίς διπλή παρουσίαση).
+- Ανέγγιχτα: header, hero, Expanding Frame, Travelling Line, παλέτα, γραμματοσειρές, logo.
+
+## 0.1 Πώς δουλέψαμε
 - Ενεργοποιήθηκε το skill «Advanced Web Design & Development» και διαβάστηκαν όλα τα modules: SKILL, 01-discovery, 02-creative-direction, 03-ui-ux, 04-frontend, 05-qa, anti-generic, platforms/custom.
 - Ροή: Creative Director → Art Director → UI/UX → Motion → Frontend → QA.
-- Κατάταξη: **M / CREATE μέσα σε εγκεκριμένο σύστημα**. Το header, το hero, η παλέτα, οι γραμματοσειρές, το logo και το Travelling Line CTA δεν άλλαξαν.
+- Κατάταξη: **M / CREATE μέσα σε εγκεκριμένο σύστημα**.
+- Οι σημαντικές αποφάσεις, με εναλλακτικές και κατάσταση, βρίσκονται στο `DECISION-LOG.md` (D-050…D-062).
 
 ---
-
 ## 1. Ρυθμός σελίδας (τρεις διαφορετικές τυπολογίες)
 
 | # | Ενότητα | Τυπολογία | Ένταση |
@@ -92,7 +103,7 @@
 
 ---
 
-## 6. Προσωρινά media assets
+## 6. Προσωρινά media assets (πλήρης κατάλογος: `ASSET-INVENTORY.md`)
 
 | Slug | Πηγή | Χρήση | Κατάσταση |
 | --- | --- | --- | --- |
@@ -161,16 +172,52 @@
 
 ---
 
-## 8. Παραδοτέα
-- Screenshots: `docs/v3/stage-02/screenshots/`. Περιλαμβάνουν full-page 1440 και 390, κάθε ενότητα σε desktop και mobile, τις τρεις καταστάσεις και τις δύο μεταβάσεις των chapters, και όλα τα viewports.
-- Screen recording: `docs/v3/stage-02/stage-02-motion-1440.mp4` (51″). Περιλαμβάνει κύλιση από το hero ως το τέλος των chapters και επιστροφή προς τα πάνω.
-- Static σύνθεση χωρίς animations: `screenshots/full-page-1440-static.jpg` και `full-page-390-static.jpg` (reduced motion).
-- Deployment: βλ. ενότητα 9.
 
-## 9. Deployment
-- Commit 66ce6d4 στο main, push στο origin/main.
+## 8. Animations και micro-interactions (σύνοψη)
+| Ενότητα | Κίνηση | Τεχνική | Reduced motion |
+| --- | --- | --- | --- |
+| Destination | Zoom-out 1.08→1, parallax ±4%, masked reveal του τίτλου, fade του block κειμένου | GSAP scrub + timeline μία φορά | Στατικό |
+| Philosophy | Masked reveal των γραμμών του τίτλου, parallax σε δύο επίπεδα (frames ±28/48px, εικόνες ±4%), Flow Line που ζωγραφίζεται (μόνο desktop) | GSAP scrub, `stroke-dashoffset` με `pathLength=1` | Στατικό, η γραμμή εμφανίζεται ολόκληρη |
+| Ambient video | Play μόνο όταν είναι ορατό, pause/play μέσα στο frame | IntersectionObserver | Χωρίς autoplay |
+| Living Canvas | Pin 1.3 viewport heights, aperture 01→02, curtain 02→03, masked τίτλοι, δείκτης και segments συγχρονισμένα | Μία scrubbed timeline, `clip-path`, transforms | Κάθετη ροή, χωρίς pin |
+| CTA | The Travelling Line (light και on-dark) | Pure CSS | 1ms |
+
+## 9. Responsive συμπεριφορά
+| Πλάτος | Destination | Philosophy | Living Canvas |
+| --- | --- | --- | --- |
+| ≥1024px | 72% του διαθέσιμου viewport. Τίτλος κάτω αριστερά, aside κάτω δεξιά | 12 στήλες: φωτογραφία 1–7, δεξιά στήλη frame → Flow Line → κείμενο | Pin, canvas σε όλη την οθόνη κάτω από το header |
+| 768–1023px | 84%, κάθετη σύνθεση πάνω στην εικόνα | 8 στήλες, το frame επικαλύπτει τη γωνία της φωτογραφίας | Κάθετη ροή, media 16:10 |
+| <768px | 84% (min 520px), crop που δείχνει το Teide | Η φωτογραφία φτάνει ως την άκρη, το frame 62% επικαλύπτει κάτω δεξιά με Linen περίγραμμα | Κάθετη ροή, media 4:5, στοίχιση αριστερά/κέντρο/δεξιά |
+
+Οι αλλαγές breakpoint γίνονται μέσω `gsap.matchMedia()`, με πλήρες revert. Ελέγχθηκε η αλλαγή desktop → 390px → desktop.
+
+## 10. Εκκρεμότητες
+- **Έγκριση του Stage 02** από τον Μιχάλη.
+- Αντικατάσταση ή έγκριση άδειας για τις 5 generic φωτογραφίες (`ASSET-INVENTORY.md`).
+- Οριζόντιο footage, αν θέλουμε βίντεο στις σκηνές του canvas.
+- Έλεγχος σε Safari, Firefox, πραγματικές συσκευές και screen reader.
+- Lighthouse / PageSpeed στο live URL.
+
+## 11. Screenshots
+`docs/screenshots/stage-02/`
+- **`viewports/`:** 71 εικόνες. Για κάθε viewport (1920×1080, 1440×900, 1366×768, 1366×650, 1280×720, 1024×768, 768×1024, 390×844, 360×640):
+  - destination, philosophy
+  - τα τρία chapter states και οι δύο μεταβάσεις (desktop), ή η κάθετη ροή του canvas (tablet/mobile)
+  - η κατάσταση μετά το canvas
+- **Static σύνθεση χωρίς animations:**
+  - `viewports/full-page-1440-static.jpg`, `viewports/full-page-390-static.jpg`
+  - `viewports/reduced-motion-*`
+- **Screen recording:** `stage-02-motion-1440.mp4` (51″). Κύλιση από το hero ως το τέλος των chapters και επιστροφή προς τα πάνω.
+
+## 12. Deployment
+- Commit `66ce6d4` στο main και push στο origin/main.
 - Το https://soma-retreat-lab.netlify.app/ σερβίρει τη νέα έκδοση. Επιβεβαιώθηκε με:
-  - τα markup των τριών ενοτήτων και το front-sections.js στο HTML,
+  - τα markup των τριών ενοτήτων και το `front-sections.js` στο HTML,
   - απάντηση 200 για τα νέα assets,
-  - real-browser έλεγχο στο live URL στα 1440×900 και 390×844: χωρίς overflow, pin ενεργό στο desktop, κανένα error από το Stage 02.
+  - έλεγχο σε πραγματικό browser στο live URL στα 1440×900 και 390×844: χωρίς overflow, pin ενεργό στο desktop, κανένα error από το Stage 02.
 - Στα logs του headless Chrome εμφανίζονται ως «failed» τα αιτήματα του hero film. Είναι διακομμένα range requests του video player και όχι σπασμένα αρχεία: το HEAD επιστρέφει 200. Προέρχονται από το Stage 01.
+
+## 13. Git commits
+- `66ce6d4` v3 Stage 02: Destination, Philosophy & Cinematic Chapters
+- `4a2963e` Stage 02 report: deployment confirmation
+- Αναδιοργάνωση της τεκμηρίωσης: βλ. το commit «docs: project documentation structure»

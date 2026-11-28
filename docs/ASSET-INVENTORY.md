@@ -1,0 +1,89 @@
+# Soma Retreat Lab · Asset Inventory
+
+*Τελευταία ενημέρωση: Stage 02, 28/11/2026*
+
+## Κανόνες
+- **Originals:** τα αρχικά αρχεία στα `images/`, `videos/`, `text/`, `images-generic/` **δεν τροποποιούνται ποτέ** και είναι gitignored.
+- **Web κόπιες:** παράγονται με scripts στο `public/assets/media/` και καταγράφονται στο `manifest.json`. Τα scripts είναι:
+  - `tools/optimize-media.cjs`: AVIF + WebP σε 3–4 πλάτη και LQIP.
+  - `tools/make-hero-film.cjs`
+  - `tools/make-ambient-loop.cjs`
+- **Generic φωτογραφίες** (`images-generic/`): είναι **προσωρινό υλικό**.
+  - Άγνωστη προέλευση και άδεια, χωρίς metadata ή credits.
+  - Δεν παρουσιάζονται ποτέ ως πραγματικοί συμμετέχοντες ή πραγματικά retreats του Soma.
+  - Πριν από δημόσια κυκλοφορία χρειάζονται άδεια ή αντικατάσταση.
+- **Επανάληψη:** η ίδια φωτογραφία δεν επαναλαμβάνεται σε διαφορετικές ενότητες της αρχικής.
+
+**Κατάσταση ανά asset:**
+- **Αυθεντικό:** υλικό του Soma, από το Instagram.
+- **Generic · προσωρινό:** πρέπει να αντικατασταθεί ή να αδειοδοτηθεί.
+- **Παράγωγο:** φτιάχτηκε από άλλα assets.
+
+---
+
+## 1. Ταυτότητα
+
+| Asset | Αρχείο | Πηγή | Κατάσταση |
+| --- | --- | --- | --- |
+| Logo | `public/assets/img/soma-logo.svg` (byte-identical με `images/soma-logo.svg`) και `soma-logo-sprite.svg` (ίδια path data, παράγεται από το build) | Πελάτης | Αυθεντικό, οριστικό |
+| GFS Didot regular/italic | `public/assets/fonts/gfs-didot-*.woff2` | Greek Font Society, CTAN, OFL 1.1 (`OFL-GFS-Didot.txt`) | Οριστικό |
+| Manrope variable | `public/assets/fonts/manrope-*.woff2` | Google Fonts, OFL 1.1 | Οριστικό |
+
+## 2. Αρχική σελίδα · v3
+
+| Ενότητα | Slug / αρχείο | Πηγή (original) | Περιεχόμενο | Κατάσταση | Ενέργεια |
+| --- | --- | --- | --- | --- | --- |
+| Hero film | `hero-film-1920.mp4` (3.6 MB), `hero-film-1280.mp4` (1.7 MB), posters | Montage 17″ από 8 generic φωτογραφίες (§2.1) | Λίμνες, θάλασσα, κίνηση, παρέα, ηφαίστειο | Παράγωγο από generic · προσωρινό | Αντικατάσταση με πραγματικό brand film: οριζόντιο, 16:9, 1080p/4K, χωρίς κείμενα |
+| Destination | `tenerife-teide-cover` | `images-generic/Concept C-04.jpg` (2048×1151) | Teide και πευκοδάση, δραματικός ουρανός | Generic · προσωρινό | Πραγματική πανοραμική φωτογραφία Τενερίφης |
+| Philosophy (μεγάλη) | `phil-lake-jump` | `images-generic/Concept A-13.jpg` (1738×1152) | Τρεις φίλοι πηδούν σε λίμνη | Generic · προσωρινό | Πραγματική στιγμή από retreat, ή άδεια |
+| Philosophy (ambient) | `ambient-water.mp4` (576×720, 6″, 537 KB) + poster | `videos/1795813269786.publer.com.mp4` (λίμνη Bled, Instagram Soma) | Νερό λίμνης. Crop μόνο στο κάτω μέρος, χωρίς τη λεζάντα | **Αυθεντικό** (retreat Σλοβενίας) | — |
+| Κεφ. 01 Κινήσου | `chapter-move` | `images-generic/Concept A-02.jpg` (2048×1365) | Διάταση σε βράχια, ηλιοβασίλεμα | Generic · προσωρινό | Πραγματικό yoga/pilates/surf |
+| Κεφ. 02 Ανακάλυψε | `chapter-explore` | `images-generic/Concept C-08.jpg` (1800×1200) | Πεζοπόροι σε κορυφογραμμή | Generic · προσωρινό | Πραγματική εξερεύνηση |
+| Κεφ. 03 Μοιράσου | `chapter-share` | `images-generic/Photography & Video Direction_03-The People.jpg` (1410×940, trim 4px δεξιά λόγω φωτεινής γραμμής στην άκρη) | Γέλια γύρω από τραπέζι | Generic · προσωρινό | Πραγματικό δείπνο/παρέα από retreat |
+
+### 2.1 Φωτογραφίες του hero film (montage, `tools/make-hero-film.cjs`)
+Όλες από `images-generic/`, με αυτή τη σειρά:
+1. `Section 05 - Places We've Been_01-Σλοβενία.jpg` (Bled)
+2. `Concept A-05.jpg` (yoga σε βράχια)
+3. `Photography & Video Direction_01-The Place.jpg` (ακτογραμμή)
+4. `Concept A-01.jpg` (surfers)
+5. `Section 07 - Real Moments_05.jpg` (SUP από ψηλά)
+6. `04-connect.jpg` (τραπέζι)
+7. `Photography & Video Direction_03-The Details.jpg` (πόδια στην άμμο)
+8. `Concept C-01.jpg` (Teide πάνω από τα σύννεφα)
+
+Αυτές οι 8 φωτογραφίες δεν χρησιμοποιούνται σε άλλη ενότητα της αρχικής.
+
+## 3. Αυθεντικό υλικό Soma (Instagram) σε χρήση
+
+**Σελίδες retreat και legacy ενότητες:**
+- **Σλοβενία:** `slovenia-*`, 17 slugs από `images/*.publer.com.jpg`. Vintgar, Bled, Άλπεις, pilates, δείπνο, κύκνοι, κρύσταλλο.
+- **Μαρόκο:** `morocco-*`, 6 slugs από `images/snapgram.io_*.jpg`. Εσαουίρα, γουρούνες, άλογα, surf crew.
+- **Φοινικούντα:** `mavrovouni-sup` (φωτ. **Nikos Tsiak**: χρειάζεται επιβεβαίωση δικαιωμάτων) και `mavrovouni-flower`. Το `mavrovouni-flower` είναι καρέ από βίντεο.
+- **Τενερίφη:** `tenerife-gigantes`, `tenerife-teresitas`, `tenerife-palms`. Καρέ από βίντεο του Instagram, χαμηλής ανάλυσης.
+- **Γενικά:** `garden-mats`.
+
+**Βίντεο σε χρήση:**
+- `essaouira-beach.mp4`
+- `vintgar-water.mp4` (σελίδες retreat)
+
+**Αξιολόγηση των αυθεντικών βίντεο:**
+- Υπάρχουν 41 αρχεία, 24 μοναδικά. Όλα είναι **κάθετα 9:16, ως 720p**, και τα περισσότερα έχουν κείμενα Instagram πάνω στην εικόνα.
+- Είναι ακατάλληλα για οριζόντια cinematic frames. Γι' αυτό δεν μπήκαν στο hero ούτε στο Living Canvas.
+
+## 4. Δεν χρησιμοποιούνται
+| Αρχείο | Λόγος |
+| --- | --- |
+| `images-generic/Section 07 - Real Moments_01.jpg` | Ορατό brand τρίτου («SURF CASCAIS») |
+| `images-generic/Concept A-07.jpg` | 414px, πολύ μικρή |
+| `images-generic/Section 03 - Your Next Escape.jpg` (Los Gigantes) | 1400px, αρκετά μικρή για full-bleed. Υποψήφια για σελίδα Τενερίφης |
+
+## 5. Τι χρειάζεται από τον πελάτη
+1. **Brand film:** οριζόντιο, 16:9, 1080p/4K, χωρίς κείμενα. Ιδανικά πλάνα από όλα τα retreats.
+2. **Φωτογραφίες υψηλής ανάλυσης**, με δικαιώματα χρήσης, για:
+   - Τενερίφη (πανοραμική)
+   - κίνηση (yoga/pilates/surf/SUP)
+   - εξερεύνηση
+   - παρέα και τραπέζι
+3. **Επιβεβαίωση δικαιωμάτων** για τη φωτογραφία του Nikos Tsiak.
+4. **Οριζόντια βίντεο** (προαιρετικά), για τις σκηνές του Living Canvas.
