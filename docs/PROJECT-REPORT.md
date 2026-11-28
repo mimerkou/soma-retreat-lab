@@ -1,6 +1,6 @@
 Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |# Soma Retreat Lab · Project Report
 
-*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 03*
+*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 03.1*
 *Repo: https://github.com/mimerkou/soma-retreat-lab (branch `main`) · Review URL: https://soma-retreat-lab.netlify.app/*
 
 Αυτό είναι το κεντρικό έγγραφο του project. Τα υπόλοιπα αρχεία του φακέλου `docs/` το συμπληρώνουν (βλ. §8). Θα χρησιμοποιηθεί ως βάση για το τελικό Project Design & Development Report προς τον πελάτη.
@@ -19,7 +19,7 @@
 | **Ροή εργασίας** | Πρωτότυπο HTML/CSS/JS σε GitHub + Netlify → custom WordPress theme |
 | **Plugins** | Κανένα πληρωμένο (όχι ACF Pro). Native CPT, `register_post_meta`, meta boxes |
 | **Στόχος χρόνου** | Online σε περίπου 15 ημέρες από τις 27/11/2026 |
-| **Τρέχουσα φάση** | v3.0, staged process. Τα Stage 01, 02 και 02.1 έχουν εγκριθεί. Το Stage 03 (δεύτερο μισό της αρχικής + footer) είναι υλοποιημένο και αναμένει review. Οι εσωτερικές σελίδες δεν έχουν επανασχεδιαστεί ακόμα |
+| **Τρέχουσα φάση** | v3.0, staged process. Τα Stage 01, 02 και 02.1 έχουν εγκριθεί. Το desktop του Stage 03 εγκρίθηκε με διορθώσεις, ενώ η mobile έκδοση απορρίφθηκε. Το Stage 03.1 (διορθώσεις desktop + mobile rebuild) αναμένει έλεγχο σε πραγματική συσκευή. Οι εσωτερικές σελίδες δεν έχουν ξεκινήσει |
 | **Production** | `main` → Netlify (site id `f1c26d65-…`), build `node build.mjs`, publish `public/` |
 
 ---
@@ -37,6 +37,7 @@
 | 28/11 | Τεκμηρίωση | Φάκελος `docs/` | `bcff79d` |
 | 28/11 | v3.0 Stage 02.1 | Τελικές βελτιώσεις: απόσταση hero → προορισμός, νέα media στη φιλοσοφία, ροή του Living Canvas | βλ. `STAGE-02-REPORT.md` §14 |
 | 28/11 | v3.0 Stage 03 | Travel Collection, Human Portraits, Memory Wall, Personal Invitation, Final Signature (footer) | βλ. `STAGE-03-REPORT.md` |
+| 28/11 | v3.0 Stage 03.1 | Desktop refinements (people, invitation, footer) και πλήρες mobile rebuild της αρχικής | βλ. `STAGE-03.1-REPORT.md` |
 
 **Σύνοψη των εκδόσεων:**
 - **v1.0 / v1.1:** απορρίφθηκαν από τον Μιχάλη. Αιτίες: δεν κλιμακωνόταν σε πολλά retreats, το logo δεν ήταν ίδιο με το original, υπήρχαν απότομες αλλαγές χρωμάτων, hover εικόνες πάνω σε κείμενο και 3D σφαίρα χωρίς λόγο.
@@ -116,7 +117,8 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 ### Αποφάσεις
 - [x] Έγκριση του Stage 02 (28/11).
 - [x] Έγκριση του Stage 02.1 (28/11).
-- [ ] Review του Stage 03.
+- [x] Review του Stage 03 (desktop εγκρίθηκε με διορθώσεις, mobile απορρίφθηκε).
+- [ ] Έλεγχος του Stage 03.1 σε πραγματικό κινητό από τον Μιχάλη.
 - [ ] **Τιμή Μαρόκου:** «800 € + αεροπορικά» ή «1.100 € τελική»; Τα posts διαφέρουν.
 - [ ] Αν θα μείνουν τα βίντεο οθόνης (7,5 MB + 6,2 MB) μέσα στο repo ή θα μεταφερθούν αλλού.
 
@@ -132,7 +134,7 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 - [ ] Domain και hosting για το WordPress.
 
 ### Τεχνικά
-- [ ] Έλεγχος σε Safari/WebKit και Firefox. Ως τώρα έχει γίνει μόνο Chromium.
+- [ ] Έλεγχος σε Safari/WebKit και Firefox. Ως τώρα έχει γίνει μόνο Chromium (ο WebKit της Playwright δεν είναι εγκατεστημένος).
 - [ ] Έλεγχος σε πραγματικές συσκευές iOS/Android.
 - [ ] Έλεγχος με screen reader (NVDA / VoiceOver).
 - [ ] Lighthouse / PageSpeed Insights στο live URL (δεν έχει μετρηθεί).
@@ -165,8 +167,10 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 | `STAGE-01-REPORT.md` | Header & hero |
 | `STAGE-02-REPORT.md` | Destination, Philosophy & Cinematic Chapters (+ 02.1) |
 | `STAGE-03-REPORT.md` | Journeys, People & Memories + footer |
+| `STAGE-03.1-REPORT.md` | Desktop refinements και mobile rebuild |
+| `MOBILE-AUDIT-REPORT.md` | Mobile audit: προβλήματα, αιτίες, μετρήσεις πριν και μετά |
 | `ASSET-INVENTORY.md` | Όλα τα media, προέλευση, χρήση, τι πρέπει να αντικατασταθεί |
-| `screenshots/stage-01/`, `stage-02/`, `stage-02.1/`, `stage-03/` | Screenshots και recordings ανά stage |
+| `screenshots/stage-01/`, `stage-02/`, `stage-02.1/`, `stage-03/`, `stage-03.1/` | Screenshots και recordings ανά stage |
 | `archive/` | Οι αρχικές αναφορές του Stage 01 και η αναφορά της v2.0, όπως παραδόθηκαν τότε |
 
 ---

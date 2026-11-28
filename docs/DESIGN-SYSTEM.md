@@ -1,6 +1,6 @@
 # Soma Retreat Lab · Design System
 
-*Πηγή αλήθειας: `public/assets/css/v3.css` · Τελευταία ενημέρωση: Stage 03, 28/11/2026*
+*Πηγή αλήθειας: `public/assets/css/v3.css` · Τελευταία ενημέρωση: Stage 03.1, 28/11/2026*
 
 Το v3.css φορτώνεται μετά το legacy `main.css`. Τα tokens της v2 δείχνουν στα αντίστοιχα της v3, οπότε όλο το site έχει μία παλέτα και μία οικογένεια γραμματοσειρών. Στο WordPress τα tokens μπορούν να περάσουν στο `theme.json` (palette, fontFamilies, fontSizes, spacing).
 
@@ -85,6 +85,40 @@
 - **Breakpoints:** 48em (768px), 64em (1024px), 80em (1280px).
 
 ---
+
+## 3.1 Responsive tokens (Stage 03.1 · μόνο < 1024px)
+Ορίζονται στο `v3.css` §18.1 μέσα σε `@media (max-width: 63.99em)`. Το desktop (≥ 1024px) δεν επηρεάζεται.
+
+| Token | Κινητό (< 768px) | Tablet (768–1023px) | Ρόλος |
+| --- | --- | --- | --- |
+| `--gutter-page` | `clamp(20px, 5.6vw, 24px)` (320 → 20, 390 → 22, 430 → 24) | 40px | **Text gutter.** Κανένα κείμενο πιο κοντά στην άκρη |
+| `--margin` | = `--gutter-page` | = `--gutter-page` | Padding των sections |
+| `--section-y` | `clamp(52px, 15vw, 64px)` | 80px | Κάθετος ρυθμός ανάμεσα στα sections |
+| `--fs-hero` | `clamp(2.25rem, 1.7rem + 2.6vw, 2.75rem)` (36 → 44) | ίδιο | H1 |
+| `--fs-h2` | `clamp(1.75rem, 1.35rem + 2vw, 2.25rem)` (28 → 36) | ίδιο | H2 όλων των sections, και της πρόσκλησης |
+| `--fs-h3` | `clamp(1.375rem, 1.2rem + .8vw, 1.625rem)` (22 → 26) | ίδιο | Τίτλοι ταξιδιών, ονόματα |
+| `--fs-lead` | 17px | ίδιο | Lead |
+| Body | 16px / 1.6 | ίδιο | Κείμενο |
+| `--header-h` | 60px | 60px | Header |
+
+**Κανόνες:**
+- Τα full-bleed media επιτρέπονται: hero frame, εξώφυλλο προορισμού, κεφάλαια canvas. Τα κείμενα πάνω τους έχουν εσωτερικό padding `--gutter-page`.
+- Το `--edge` μένει **μόνο** ως περίμετρος των media στο desktop. Δεν χρησιμοποιείται για κείμενο.
+- Δεν υπάρχει global `overflow-x: clip/hidden`. Οριζόντιο overflow επιτρέπεται μόνο μέσα στο `.trips__viewport`.
+- Χρώματα με διαφάνεια γράφονται σε `rgb()` και όχι σε `color-mix()`, για συμβατότητα με παλιότερο Safari.
+- Touch targets ≥ 44×44px: burger, links του menu (64px), controls και CTA.
+
+### Mobile header & menu
+- **Burger:** δύο γραμμές 1.5px Deep Earth, 28px και 18px, στοιχισμένες δεξιά, σε button 44×44.
+  - Στο άνοιγμα γίνονται X (24px, ±45°) σε 400ms με `cubic-bezier(.65,0,.35,1)`.
+  - Το `aria-label` αλλάζει μεταξύ «Άνοιγμα μενού» και «Κλείσιμο μενού».
+- **Menu:**
+  - Natural Linen, κάτω από το header, με hairline στο πάνω μέρος.
+  - Links Didot 28–36px σε γραμμές 64px, με αρίθμηση σε Clay και λεπτές διαχωριστικές γραμμές. Στο κάτω μέρος, Instagram.
+  - Fade 400ms και κλιμακωτή είσοδος των links. Στο κλείσιμο παίζει η έξοδος και μετά μπαίνει το `hidden`.
+  - Scroll lock σε `html` και `body`. Το Tab κινείται μόνο ανάμεσα στο toggle και τα links. Κλείνει με Escape και όταν η οθόνη γίνει ≥ 1024px.
+  - Bottom padding `max(48px, env(safe-area-inset-bottom))`.
+  - Με reduced motion όλα γίνονται στιγμιαία.
 
 ## 4. Shape & motion tokens
 - **Radius:** `--radius: 2px`, μόνο σε focus rings. Χωρίς σκιές και χωρίς glass.
