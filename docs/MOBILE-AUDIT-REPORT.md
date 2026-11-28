@@ -1,4 +1,4 @@
-# Mobile Audit Report · Stage 03.1
+# Mobile Audit Report · Stage 03.1 (+ Stage 04 re-audit)
 
 *28/11/2026 · αρχική σελίδα · πριν και μετά το mobile rebuild*
 
@@ -102,3 +102,34 @@
 ## 6. Before / after screenshots
 - **Πριν:** `docs/screenshots/stage-03.1/before/` (full page και menu, 9 viewports).
 - **Μετά:** `docs/screenshots/stage-03.1/after/` (full page, menu, κάθε section ανά viewport).
+
+---
+
+## 7. Stage 04 re-audit (28/11)
+Στόχος ήταν η **προστασία** της εγκεκριμένης mobile εμπειρίας. Ίδια μέθοδος με τα §1 / §5 (Chrome, mobile emulation, πλήρης κύλιση, DOM μετρήσεις), συν πραγματική οπτική επιθεώρηση των screenshots.
+
+| Viewport | Page width = viewport | Κείμενα < 20px από την άκρη | Κατάσταση |
+| --- | --- | --- | --- |
+| 320×568 · 360×640 · 375×667 · 390×844 · 393×852 · 412×915 · 430×932 | ναι, σε όλα | 0 | Passed |
+| 768×1024 · 820×1180 | ναι | 0 | Passed |
+| 844×390 (landscape) | ναι (844) | — | Passed: hero frame 844×250, χωρίς overflow |
+
+**Μοναδική οπτική αλλαγή στο mobile (Stage 04):** μόνο το σημείο αλλαγής γραμμής (`text-wrap`, non-breaking « · »). Τίποτα άλλο.
+- Eyebrow hero στα 320: «SOMA RETREAT LAB · / WELLNESS RETREATS» αντί για ορφανό «RETREATS».
+- Υπότιτλος Τενερίφης: «Ένα καλοκαίρι / μέσα στον χειμώνα.» αντί για ορφανό «χειμώνα.».
+- 3ο κεφάλαιο, κείμενο και meta: ισορροπημένες γραμμές, χωρίς γραμμή που αρχίζει με «·».
+
+**Interaction (επανέλεγχος):**
+- **Menu:** γρήγορα διαδοχικά taps (1 / 2 / 5 / 7). Η τελική κατάσταση συμφωνεί πάντα: `aria-expanded`, `is-open`, scroll lock, label. Escape: κλείνει και επιστρέφει το focus.
+- **Menu contact row:** σε μία γραμμή στα 320–430, 28px κάτω από τα links, 14px, κανένα `tel:`.
+- **Breakpoint switch:** desktop → 390 → desktop στην ίδια σελίδα. Στα 390: 0 pin spacers, page width 390. Πίσω στο desktop επανέρχονται 2 pins.
+- **Reduced motion (390):** 0 ScrollTriggers, όλα τα κείμενα ορατά, βίντεο σε παύση.
+- **Βίντεο, swipe, landscape:** όπως στο §5. Ίδια αποτελέσματα.
+
+**Δεν ελέγχθηκε:**
+- πραγματικές συσκευές iOS / Android;
+- WebKit / Safari (ο browser δεν είναι εγκατεστημένος, το download θέλει έγκριση: P-006);
+- Firefox;
+- screen readers.
+
+**Screenshots:** `docs/screenshots/stage-04/reference/` (πριν), `final/` (μετά: sections, full, menu, landscape).

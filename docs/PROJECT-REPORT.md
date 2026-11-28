@@ -1,6 +1,6 @@
-Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |# Soma Retreat Lab · Project Report
+# Soma Retreat Lab · Project Report
 
-*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 03.1*
+*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 04*
 *Repo: https://github.com/mimerkou/soma-retreat-lab (branch `main`) · Review URL: https://soma-retreat-lab.netlify.app/*
 
 Αυτό είναι το κεντρικό έγγραφο του project. Τα υπόλοιπα αρχεία του φακέλου `docs/` το συμπληρώνουν (βλ. §8). Θα χρησιμοποιηθεί ως βάση για το τελικό Project Design & Development Report προς τον πελάτη.
@@ -19,7 +19,7 @@
 | **Ροή εργασίας** | Πρωτότυπο HTML/CSS/JS σε GitHub + Netlify → custom WordPress theme |
 | **Plugins** | Κανένα πληρωμένο (όχι ACF Pro). Native CPT, `register_post_meta`, meta boxes |
 | **Στόχος χρόνου** | Online σε περίπου 15 ημέρες από τις 27/11/2026 |
-| **Τρέχουσα φάση** | v3.0, staged process. Τα Stage 01, 02 και 02.1 έχουν εγκριθεί. Το desktop του Stage 03 εγκρίθηκε με διορθώσεις, ενώ η mobile έκδοση απορρίφθηκε. Το Stage 03.1 (διορθώσεις desktop + mobile rebuild) αναμένει έλεγχο σε πραγματική συσκευή. Οι εσωτερικές σελίδες δεν έχουν ξεκινήσει |
+| **Τρέχουσα φάση** | v3.0, staged process. Τα Stage 01–03.1 έχουν εγκριθεί αισθητικά (desktop και mobile). Το **Stage 04** (κλείδωμα αρχικής, design system, QA) ολοκληρώθηκε και αναμένει την τελική αξιολόγηση σε desktop και σε πραγματικό κινητό. Οι εσωτερικές σελίδες δεν έχουν ξεκινήσει |
 | **Production** | `main` → Netlify (site id `f1c26d65-…`), build `node build.mjs`, publish `public/` |
 
 ---
@@ -38,6 +38,8 @@
 | 28/11 | v3.0 Stage 02.1 | Τελικές βελτιώσεις: απόσταση hero → προορισμός, νέα media στη φιλοσοφία, ροή του Living Canvas | βλ. `STAGE-02-REPORT.md` §14 |
 | 28/11 | v3.0 Stage 03 | Travel Collection, Human Portraits, Memory Wall, Personal Invitation, Final Signature (footer) | βλ. `STAGE-03-REPORT.md` |
 | 28/11 | v3.0 Stage 03.1 | Desktop refinements (people, invitation, footer) και πλήρες mobile rebuild της αρχικής | βλ. `STAGE-03.1-REPORT.md` |
+| 28/11 | Mobile menu row | Instagram │ τηλέφωνο κάτω από τα links | `7a38663` |
+| 28/11 | v3.0 Stage 04 | Homepage lock, design system (19 ενότητες), QA σε 15 viewports, σενάρια A–G, a11y, performance, noindex | `2adaed6` + checkpoint 2 · `STAGE-04-REPORT.md` |
 
 **Σύνοψη των εκδόσεων:**
 - **v1.0 / v1.1:** απορρίφθηκαν από τον Μιχάλη. Αιτίες: δεν κλιμακωνόταν σε πολλά retreats, το logo δεν ήταν ίδιο με το original, υπήρχαν απότομες αλλαγές χρωμάτων, hover εικόνες πάνω σε κείμενο και 3D σφαίρα χωρίς λόγο.
@@ -56,13 +58,15 @@
 | 2 | Destination Takeover | 02 / 02.1 | Εγκεκριμένο |
 | 3 | More Than a Journey | 02 / 02.1 | Εγκεκριμένο |
 | 4 | Living Canvas · Cinematic Chapters | 02 / 02.1 | Εγκεκριμένο |
-| 5 | The Travel Collection | 03 | Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση |
-| 6 | Human Portraits | 03 | Υλοποιημένο (placeholders πορτρέτων), αναμένει έγκριση |
-| 7 | The Memory Wall | 03 | Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση |
-| 8 | A Personal Invitation | 03 | Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση |
-| 9 | Footer · The Final Signature (όλες οι σελίδες) | 03 | Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση |
+| 5 | The Travel Collection | 03 / 03.1 | Εγκεκριμένο · Stage 04: QA |
+| 6 | Human Portraits | 03 / 03.1 | Εγκεκριμένο (placeholders πορτρέτων) · Pending client content |
+| 7 | The Memory Wall | 03 / 03.1 | Εγκεκριμένο · Stage 04: QA |
+| 8 | A Personal Invitation | 03 / 03.1 | Εγκεκριμένο · Stage 04: QA |
+| 9 | Footer · The Final Signature (όλες οι σελίδες) | 03 / 03.1 | Εγκεκριμένο · placeholders τηλεφώνου και email |
 
-Οι εσωτερικές σελίδες (`/retreats/`, `/retreats/<slug>/`, `/omada/`, `/praktika/`, `/epikoinonia/`, νομικά, 404) έχουν το header v3 και την τυπογραφία/παλέτα v3, αλλά διάταξη v2. Θα επανασχεδιαστούν σε επόμενα stages.
+**Stage 04:** όλη η αρχική κλειδώθηκε και ελέγχθηκε (`HOMEPAGE-QA-REPORT.md`). Θεωρείται **οριστικά εγκεκριμένη μόνο** μετά την τελική αξιολόγηση του Μιχάλη σε desktop και σε πραγματικό κινητό.
+
+Οι εσωτερικές σελίδες (`/retreats/`, `/retreats/<slug>/`, `/omada/`, `/praktika/`, `/epikoinonia/`, νομικά, 404) έχουν το header v3 και την τυπογραφία/παλέτα v3, αλλά διάταξη v2. **Δεν είναι ολοκληρωμένες.** Θα επανασχεδιαστούν σε επόμενα stages, με βάση το `DESIGN-SYSTEM.md` §19. Πραγματική κατάσταση ανά σελίδα: `HOMEPAGE-QA-REPORT.md` §10.
 
 ---
 
@@ -81,7 +85,9 @@ src/
   template-parts/front/destination.html   (Stage 02)
   template-parts/front/philosophy.html    (Stage 02)
   template-parts/front/experience.html    (Stage 02)
+  template-parts/front/travel-collection.html, people.html, moments.html, invitation.html  (Stage 03)
   template-parts/global/soma-link.html, travelling-line.html  (Travelling Line CTA)
+tests/scenarios.mjs               QA fixtures A–G → tests/.out/ (gitignored, ΔΕΝ δημοσιεύεται)
 public/
   assets/css/main.css             legacy (v2) styles, tokens remapped στο v3
   assets/css/v3.css               v3 design system και ενότητες
@@ -118,7 +124,10 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 - [x] Έγκριση του Stage 02 (28/11).
 - [x] Έγκριση του Stage 02.1 (28/11).
 - [x] Review του Stage 03 (desktop εγκρίθηκε με διορθώσεις, mobile απορρίφθηκε).
-- [ ] Έλεγχος του Stage 03.1 σε πραγματικό κινητό από τον Μιχάλη.
+- [x] Έγκριση του Stage 03.1 και του mobile menu row (28/11).
+- [ ] **Τελική αξιολόγηση της αρχικής (Stage 04) σε desktop και πραγματικό κινητό.**
+- [ ] Έγκριση για το download του WebKit (Safari QA), P-006.
+- [ ] Hero video ως LCP στο desktop (P-011), legacy CSS (P-005).
 - [ ] **Τιμή Μαρόκου:** «800 € + αεροπορικά» ή «1.100 € τελική»; Τα posts διαφέρουν.
 - [ ] Αν θα μείνουν τα βίντεο οθόνης (7,5 MB + 6,2 MB) μέσα στο repo ή θα μεταφερθούν αλλού.
 
@@ -127,18 +136,20 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 - [ ] **Πραγματικό brand film:** οριζόντιο, 16:9, 1080p ή 4K, χωρίς κείμενα. Το hero film σήμερα είναι προσωρινό montage από generic φωτογραφίες.
 - [ ] **Πραγματικές φωτογραφίες** Τενερίφης, κίνησης, εξερεύνησης και παρέας, για αντικατάσταση των generic (`ASSET-INVENTORY.md`).
 - [ ] **Άδειες χρήσης** για κάθε generic φωτογραφία που θα μείνει, και για τη φωτογραφία του Nikos Tsiak.
-- [ ] Email και τηλέφωνο/WhatsApp (σήμερα placeholders, γι' αυτό δεν εμφανίζονται στο footer). Το Instagram έχει μπει.
+- [ ] Email και τηλέφωνο/WhatsApp. Σήμερα είναι placeholders ως απλό κείμενο (footer, mobile menu), χωρίς `tel:`/`mailto:`. Το Instagram έχει μπει.
+- [ ] Πλήρης λίστα: **`CLIENT-ASSETS-REQUIREMENTS.md`**.
 - [ ] Τενερίφη: τιμή, πρόγραμμα, τι περιλαμβάνεται.
 - [ ] Η ομάδα: κείμενα και φωτογραφίες.
 - [ ] Όροι συμμετοχής, πολιτική ακυρώσεων και στοιχεία επιχείρησης για τα νομικά.
 - [ ] Domain και hosting για το WordPress.
 
 ### Τεχνικά
-- [ ] Έλεγχος σε Safari/WebKit και Firefox. Ως τώρα έχει γίνει μόνο Chromium (ο WebKit της Playwright δεν είναι εγκατεστημένος).
+- [ ] Έλεγχος σε Safari/WebKit και Firefox. Ως τώρα έχει γίνει μόνο Chromium. Ο WebKit της Playwright δεν είναι εγκατεστημένος και το download θέλει έγκριση (P-006).
 - [ ] Έλεγχος σε πραγματικές συσκευές iOS/Android.
 - [ ] Έλεγχος με screen reader (NVDA / VoiceOver).
 - [ ] Lighthouse / PageSpeed Insights στο live URL (δεν έχει μετρηθεί).
-- [ ] Δύο legacy προειδοποιήσεις GSAP στο `main.js` (targets που δεν υπάρχουν πια). Δεν είναι errors. Θα καθαριστούν όταν επανασχεδιαστούν οι αντίστοιχες ενότητες.
+- [x] Legacy προειδοποιήσεις GSAP στο `main.js`: καθαρίστηκαν στο Stage 04 (0 warnings).
+- [ ] **Στο launch:** αφαίρεση `noindex` (`site.json → prototype: false` + block `X-Robots-Tag` στο `netlify.toml`), canonical / `site.url` στο τελικό domain, sitemap, OG εικόνα, favicon PNG (`HOMEPAGE-QA-REPORT.md` §9).
 - [ ] WordPress: CPT, meta boxes, enqueue, handler φόρμας.
 
 ### Επόμενα stages (προτεινόμενα, όχι εγκεκριμένα)
@@ -162,15 +173,18 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 | --- | --- |
 | `PROJECT-REPORT.md` | Αυτό το έγγραφο: σύνοψη, κατάσταση, αρχιτεκτονική, ανοιχτά |
 | `CREATIVE-DIRECTION.md` | Concept, αρχές, mood, typography/imagery/motion direction, ρυθμός σελίδας |
-| `DESIGN-SYSTEM.md` | Tokens, τυπογραφία, grid, components, motion, accessibility |
+| `DESIGN-SYSTEM.md` | **Κλειδωμένο design system** (19 ενότητες): tokens, μετρημένη τυπογραφία, spacing, grid, components, Soma Motion Language, κανόνες εσωτερικών σελίδων |
 | `DECISION-LOG.md` | Αποφάσεις, εναλλακτικές, απορρίψεις, κατάσταση κάθε απόφασης |
 | `STAGE-01-REPORT.md` | Header & hero |
 | `STAGE-02-REPORT.md` | Destination, Philosophy & Cinematic Chapters (+ 02.1) |
 | `STAGE-03-REPORT.md` | Journeys, People & Memories + footer |
 | `STAGE-03.1-REPORT.md` | Desktop refinements και mobile rebuild |
+| `STAGE-04-REPORT.md` | Homepage lock, design system, διορθώσεις Stage 04 |
+| `HOMEPAGE-QA-REPORT.md` | Πλήρες QA της αρχικής: visual, responsive, motion, σενάρια A–G, a11y, performance, SEO, αρχιτεκτονική |
+| `CLIENT-ASSETS-REQUIREMENTS.md` | Τι χρειάζεται από τον πελάτη πριν από το launch (assets, κείμενα, δικαιώματα, αναλογίες) |
 | `MOBILE-AUDIT-REPORT.md` | Mobile audit: προβλήματα, αιτίες, μετρήσεις πριν και μετά |
 | `ASSET-INVENTORY.md` | Όλα τα media, προέλευση, χρήση, τι πρέπει να αντικατασταθεί |
-| `screenshots/stage-01/`, `stage-02/`, `stage-02.1/`, `stage-03/`, `stage-03.1/` | Screenshots και recordings ανά stage |
+| `screenshots/stage-01/`, `stage-02/`, `stage-02.1/`, `stage-03/`, `stage-03.1/`, `stage-04/` | Screenshots και recordings ανά stage |
 | `archive/` | Οι αρχικές αναφορές του Stage 01 και η αναφορά της v2.0, όπως παραδόθηκαν τότε |
 
 ---

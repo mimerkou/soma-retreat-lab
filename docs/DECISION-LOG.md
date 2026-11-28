@@ -162,6 +162,21 @@
 | D-119 | `color-mix()` → ισοδύναμα `rgb()` | — | Συμβατότητα με iOS κάτω από 16.2 (εκτίμηση, δεν ελέγχθηκε σε Safari) | Υλοποιήθηκε |
 | D-120 | Mobile menu: σειρά «Instagram │ +30 69X XXX XXXX» 28px κάτω από τα links, με λεπτά outline icons, Manrope 14px, Deep Earth, διαχωριστικό 16px. Το τηλέφωνο είναι κείμενο, όχι `tel:` | Instagram ως υπογραμμισμένο link στο κάτω μέρος του menu (Stage 03.1) → **Αντικαταστάθηκε** | Brief του Μιχάλη. Το τηλέφωνο είναι placeholder | Εγκρίθηκε (Brief) · Υλοποιήθηκε · Επαληθεύτηκε (320–430, χωρίς overflow) |
 
+## F4. Stage 04: homepage lock, design system και QA
+| ID | Απόφαση | Εναλλακτικές / απορρίψεις | Γιατί | Κατάσταση |
+| --- | --- | --- | --- | --- |
+| D-121 | Το Stage 04 είναι **κλείδωμα, όχι redesign**. Reference screenshots στο commit `7a38663` πριν από κάθε αλλαγή. Μόνο μικρές, επιβεβαιωμένες διορθώσεις. Ό,τι μεγαλύτερο γίνεται πρόταση (P-005…P-010) | — | Brief Stage 04 | Εγκρίθηκε (Brief) · Υλοποιήθηκε |
+| D-122 | Τα retreats με `published: false` ή `status` draft/cancelled **αφαιρούνται στην πηγή** (`build.mjs → isPublic`): χωρίς σελίδα, χωρίς Destination, χωρίς CTA, χωρίς Collection | Φίλτρο μόνο στη Collection (ως τώρα) → **Αντικαταστάθηκε** | Το scenario F έδειξε μελλοντικό draft/ακυρωμένο retreat στο Destination και στο CTA της πρόσκλησης | Πρόταση · Υλοποιήθηκε · Επαληθεύτηκε (F) |
+| D-123 | QA fixtures: `tests/scenarios.mjs` + διακόπτες `SOMA_RETREATS` / `SOMA_OUT` / `SOMA_NOW` στο build. Έξοδος στο `tests/.out/` (gitignored, έξω από το `public/`). Το build αρνείται έξοδο μέσα στο `public/` | Αλλαγή του πραγματικού `retreats.json` → **Απορρίφθηκε** | Brief: απομονωμένα fixtures, ποτέ στο production | Εγκρίθηκε (Brief) · Υλοποιήθηκε · Επαληθεύτηκε (το production build παράγει ίδια HTML) |
+| D-124 | Το prototype **δεν ευρετηριάζεται**: `<meta name="robots" content="noindex, nofollow">` σε κάθε σελίδα (`site.json → prototype: true`) **και** `X-Robots-Tag` header στο `netlify.toml`. Χωρίς `robots.txt` disallow, ώστε οι crawlers να βλέπουν το noindex | `robots.txt` Disallow → **Απορρίφθηκε** (εμποδίζει την ανάγνωση του noindex) | Brief Stage 04 | Εγκρίθηκε (Brief) · Υλοποιήθηκε · **Αλλάζει στο launch** |
+| D-125 | Typography lock: `text-wrap: balance` σε τίτλους, eyebrows, meta, υπότιτλους και `pretty` σε κείμενο. Τα « · » δένονται με non-breaking space στην προηγούμενη λέξη. **Καμία** αλλαγή μεγέθους, βάρους ή χρώματος | `<br>` στο HTML → **Απορρίφθηκε** (σπάει σε άλλα πλάτη) | Ορφανές λέξεις στα 320–375 (eyebrow hero, υπότιτλος Τενερίφης, κείμενο και meta 3ου κεφαλαίου) | Πρόταση · Υλοποιήθηκε · Επαληθεύτηκε (320 / 390) |
+| D-126 | Desktop hero: `min-height` αντί για `height` | — | Με text zoom 200% το κείμενο ξεχείλιζε 160px κάτω από το hero (WCAG 1.4.4). Στο κανονικό μέγεθος δεν αλλάζει τίποτα | Πρόταση · Υλοποιήθηκε · Επαληθεύτηκε |
+| D-127 | Το scrim του hero ακολουθεί το frame με `translate`, όχι με `bottom/left/right` | Και το overlay σε translate → **Απορρίφθηκε** (δεν βελτίωνε, το frame μεγαλώνει με `--grow`) | Desktop CLS στο scroll 0.08 → 0.017. Οπτικά ίδιο | Πρόταση · Υλοποιήθηκε · Επαληθεύτηκε |
+| D-128 | Links της Collection με `aria-label="Τίτλος, ημερομηνίες"` | — | Το όνομα διαβαζόταν «036–11 Οκτωβρίου 2026 Μαρόκο» (αριθμός κεφαλαίου κολλημένος στην ημερομηνία) | Πρόταση · Υλοποιήθηκε |
+| D-129 | Καθαρή κονσόλα: guards σε άδεια GSAP targets του legacy `main.js`. Το preload του hero poster με τα ίδια `sizes` με το `<img>` | — | 5 GSAP warnings και 1 warning «preloaded but not used» | Πρόταση · Υλοποιήθηκε · Επαληθεύτηκε (0 warnings, 3 viewports) |
+| D-130 | Επικοινωνία: το placeholder email ως απλό κείμενο (ήταν `mailto:`) | — | Κανόνας: καμία λειτουργική `tel:`/`mailto:` σε μη επιβεβαιωμένα στοιχεία | Εγκρίθηκε (κανόνας) · Υλοποιήθηκε · Επαληθεύτηκε (0 `mailto:`/`tel:` στο `public/`) |
+| D-131 | Το `DESIGN-SYSTEM.md` κλειδώνεται σε 19 ενότητες με μετρημένα typography tokens και τη «Soma Motion Language» | — | Βάση για εσωτερικές σελίδες και WordPress | Εγκρίθηκε (Brief) · Υλοποιήθηκε · Αναμένει review |
+
 ## G. Υλικό
 
 | ID | Απόφαση | Εναλλακτικές / απορρίψεις | Γιατί | Κατάσταση |
@@ -178,3 +193,10 @@
 | P-002 | Έλεγχος σε Safari/Firefox και πραγματικές συσκευές πριν από το launch | Προτάθηκε |
 | P-003 | Lighthouse / PageSpeed στο live URL | Προτάθηκε |
 | P-004 | Το screen recording (7,5 MB) να μεταφερθεί εκτός repo, αν το repo μεγαλώσει πολύ | Προτάθηκε |
+| P-005 | Το legacy `main.css` (34 KB) χρησιμοποιείται 8% στην αρχική. Στο WordPress: διαχωρισμός ανά template ή αφαίρεση όσων δεν χρειάζονται μετά το redesign των εσωτερικών | Προτάθηκε |
+| P-006 | Εγκατάσταση του Playwright WebKit (download του browser) για έλεγχο Safari. **Χρειάζεται ρητή έγκριση του Μιχάλη για το download** | Αναμένει έγκριση |
+| P-007 | Lighthouse ή PageSpeed Insights στο live URL (δεν είναι εγκατεστημένο τοπικά) | Προτάθηκε |
+| P-008 | Token H4 για εσωτερικές σελίδες (Manrope 600, 18px, 1.3) | Προτάθηκε |
+| P-009 | Υπόλοιπο CLS στο scroll 0.017 από το overlay του hero (label, toggle). Κάτω από το όριο 0.1, γι' αυτό δεν αλλάζει | Προτάθηκε (αποδοχή) |
+| P-010 | Τελική ανθρώπινη αξιολόγηση σε desktop και πραγματικό κινητό (iOS Safari, Android Chrome) πριν το «οριστικά εγκεκριμένο» | Αναμένει τον Μιχάλη |
+| P-011 | Hero video ως LCP στο desktop σε αργό δίκτυο (lab ≈ 3.2–3.7″, throttled). Επιλογές: έναρξη του video μετά το πρώτο paint, ή μικρότερη πρώτη πηγή. Αλλάζει τη στρατηγική του hero, άρα θέλει έγκριση | Αναμένει έγκριση |

@@ -1,7 +1,7 @@
 # Soma Retreat Lab · Creative Direction
 
-*Ισχύει από: v3.0 (Stage 01) · Τελευταία ενημέρωση: Stage 03, 28/11/2026*
-*Κατάσταση: η κατεύθυνση δόθηκε στο brief του Μιχάλη για τη v3.0. Το Stage 01 που την εφαρμόζει έχει εγκριθεί.*
+*Ισχύει από: v3.0 (Stage 01) · Τελευταία ενημέρωση: Stage 04, 28/11/2026*
+*Κατάσταση: η κατεύθυνση δόθηκε στο brief του Μιχάλη για τη v3.0. Τα Stage 01–03.1 που την εφαρμόζουν έχουν εγκριθεί αισθητικά (desktop και mobile). Το Stage 04 **δεν άλλαξε την κατεύθυνση**: την κλείδωσε στο `DESIGN-SYSTEM.md`.*
 
 ---
 
@@ -26,8 +26,8 @@
 ## 3. Χρώμα
 - **Παλέτα:** Natural Linen, Deep Earth, Sunbaked Clay, Atlantic Green, Warm Sand, Wild Sage, Soft Stone. Τιμές και ρόλοι στο `DESIGN-SYSTEM.md`.
 - **Βάση:** σταθερό φόντο Natural Linen. **Το χρώμα δεν αλλάζει με το scroll** (η αλλαγή χρωμάτων απορρίφθηκε στη v1.1).
-- **Accent:** το Sunbaked Clay, με φειδώ: italic έμφαση στους τίτλους, Flow Line, traveller του CTA, focus.
-- **Σκούρες επιφάνειες:** προέρχονται από τις ίδιες τις φωτογραφίες και το Atlantic Green (μενού κινητού, φόντο canvas πριν φορτώσουν τα media).
+- **Accent:** το Sunbaked Clay, με φειδώ: italic έμφαση στους τίτλους, Flow Line (μόνο στη φιλοσοφία, από το Stage 03.1), traveller του CTA, αριθμοί, focus.
+- **Σκούρες επιφάνειες:** προέρχονται από τις ίδιες τις φωτογραφίες και το Atlantic Green (πρόσκληση, φόντο canvas πριν φορτώσουν τα media).
 
 ## 4. Τυπογραφία
 - **GFS Didot** (regular + italic) για display και τίτλους. Ελληνική γραμματοσειρά με ιστορικό βάρος και κομψό italic.
@@ -98,3 +98,10 @@
 - Sliders, tabs, hover image replacement.
 
 Αναλυτικά με αιτιολόγηση: `DECISION-LOG.md`.
+
+## 10. Stage 04: τι κλειδώθηκε
+- **Καμία αλλαγή** κατεύθυνσης, χρωμάτων, γραμματοσειρών, φωτογραφιών ή σειράς ενοτήτων.
+- **Ρυθμός «αναπνοή / βύθιση»:** καταγράφηκε ως κανόνας για τις εσωτερικές σελίδες (`DESIGN-SYSTEM.md` §2, §19).
+- **Mobile menu:** Natural Linen (όχι Atlantic Green, που ίσχυε ως το Stage 03). Animated burger, και σειρά Instagram │ τηλέφωνο κάτω από τα links.
+- **Χωρίς επερχόμενο retreat:** το Destination Takeover αφαιρείται και το hero περνά κατευθείαν στη φιλοσοφία. Η σελίδα μένει πλήρης (scenario C, `screenshots/stage-04/scenarios/`). Η πρόσκληση γίνεται «Κράτησέ με ενήμερο».
+- **Soma Motion Language:** `DESIGN-SYSTEM.md` §14.
