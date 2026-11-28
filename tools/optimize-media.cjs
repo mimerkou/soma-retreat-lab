@@ -53,7 +53,7 @@ const IMAGES = {
   // v3 · Stage 02. TEMPORARY creative assets from /images-generic (unknown provenance,
   // not Soma retreats): to be replaced by real Soma photography before launch.
   'tenerife-teide-cover':  ['images-generic/Concept C-04.jpg', 'Το ηφαίστειο Teide πάνω από τα πευκοδάση της Τενερίφης, κάτω από δραματικό ουρανό', { widths: [640, 1024, 1600, 2048] }],
-  'phil-lake-jump':        ['images-generic/Concept A-13.jpg', 'Τρεις φίλοι πηδούν ταυτόχρονα στα νερά μιας λίμνης', { widths: [640, 1024, 1600] }],
+  'phil-friends-meadow':   ['images-generic/Section 02 - The Soma Experience.jpg', 'Φίλες αγκαλιάζονται και γελούν καθισμένες στο γρασίδι ενός λιβαδιού', { top: 0.22, bottom: 0.336, widths: [640, 1024, 1280] }],
   'chapter-move':          ['images-generic/Concept A-02.jpg', 'Γυναίκα σε διάταση πάνω σε βράχια δίπλα στη θάλασσα, στο ηλιοβασίλεμα', { widths: [640, 1024, 1600, 2048] }],
   'chapter-explore':       ['images-generic/Concept C-08.jpg', 'Δύο πεζοπόροι σε κορυφογραμμή ανάμεσα σε ψηλά βουνά, με τον ήλιο απέναντί τους', { widths: [640, 1024, 1600, 1800] }],
   'chapter-share':         ['images-generic/Photography & Video Direction_03-The People.jpg', 'Φίλοι γελούν γύρω από ένα τραπέζι στο ζεστό φως του σούρουπου', { widths: [640, 1024, 1400], right: 4 }],

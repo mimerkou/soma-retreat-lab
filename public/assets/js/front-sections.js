@@ -115,16 +115,26 @@
     const segs = [...s.querySelectorAll('[data-canvas-seg]')];
     const fills = segs.map(a => a.querySelector('.canvas__seg-fill'));
 
+    // Next scenes' photos load before their mask opens (never a dark empty frame),
+    // without weighing on the initial page load.
+    const preload = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      s.querySelectorAll('.scene__img img').forEach(img => { img.loading = 'eager'; });
+      preload.disconnect();
+    }, { rootMargin: '150% 0px' });
+    preload.observe(s);
+
     // scenes 2 and 3 wait behind closed masks; their copy waits below its mask
-    gsap.set(layer[1], { clipPath: 'inset(50% 0% 50% 0%)' });
-    gsap.set(layer[2], { clipPath: 'inset(100% 0% 0% 0%)' });
-    gsap.set(media[1], { scale: 1.28 });
-    gsap.set(media[2], { yPercent: 14, scale: 1.12 });
-    gsap.set([title[1], title[2]], { yPercent: 130, opacity: 0 });
-    gsap.set([support[1], support[2]], { opacity: 0, y: 18 });
+    // (masks are set by the fromTo tweens below: explicit four-value insets, so the
+    // browser never collapses them to a shorthand GSAP would interpolate wrongly)
+    gsap.set(media[1], { scale: 1.22 });
+    gsap.set(media[2], { yPercent: 12, scale: 1.12 });
+    gsap.set([title[1], title[2]], { yPercent: 120, opacity: 0 });
+    gsap.set([support[1], support[2]], { opacity: 0, y: 16 });
+    gsap.set(layer, { '--dim': 0 });
 
     const labels = [0, 1.2, 2.45];       // where each chapter is fully composed
-    const shownAt = [0, 0.85, 2.1];      // where each title appears (indicator switches)
+    const shownAt = [0, 0.8, 2];         // where each title arrives (indicator switches)
     let current = -1;
     const update = t => {
       const idx = t >= shownAt[2] ? 2 : t >= shownAt[1] ? 1 : 0;
@@ -135,11 +145,15 @@
       }
     };
 
+    // Stage 02.1: one continuous take. Every photo is always drifting (no static
+    // holds), the outgoing scene recedes and dims while the next one opens over
+    // it, and copy hands over inside the transition (exit starts just before the
+    // mask, entry lands while the mask is still finishing). Same total length.
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: s, start: () => 'top ' + headerH(), end: () => '+=' + Math.round(innerHeight * 1.3),
-        pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true,
+        pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: self => {
           const t = self.progress * tl.duration();
           update(t);
@@ -148,24 +162,28 @@
       },
     });
 
-    tl.to(media[0], { scale: 1.06, duration: 0.35 }, 0)
+    tl
+      // 01 · slow drift, then recedes under the opening aperture
+      .to(media[0], { scale: 1.1, yPercent: -2, duration: 1.1 }, 0)
+      .to(layer[0], { '--dim': 0.45, duration: 0.7, ease: 'power1.in' }, 0.38)
+      .to(support[0], { opacity: 0, y: -12, duration: 0.28, ease: 'power1.in' }, 0.26)
+      .to(title[0], { yPercent: -110, opacity: 0, duration: 0.34, ease: 'power2.in' }, 0.28)
       // 01 → 02 · a widescreen aperture opens from the horizon line, with depth
-      .to(title[0], { yPercent: -130, opacity: 0, duration: 0.3, ease: 'power2.in' }, 0.3)
-      .to(support[0], { opacity: 0, y: -14, duration: 0.25, ease: 'power1.in' }, 0.3)
-      .to(layer[1], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power2.inOut' }, 0.35)
-      .to(media[1], { scale: 1, duration: 1, ease: 'power2.out' }, 0.35)
-      .to(media[0], { scale: 1.16, yPercent: -3, duration: 0.8, ease: 'power2.inOut' }, 0.35)
-      .to(title[1], { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, 0.85)
-      .to(support[1], { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1)
+      .fromTo(layer[1], { clipPath: 'inset(50% 0% 50% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'power3.inOut', immediateRender: true }, 0.35)
+      .to(media[1], { scale: 1, duration: 0.9, ease: 'power2.out' }, 0.35)
+      .to(title[1], { yPercent: 0, opacity: 1, duration: 0.42, ease: 'power3.out' }, 0.78)
+      .to(support[1], { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out' }, 0.9)
+      .to(media[1], { scale: 1.05, duration: 1.2 }, 1.25)
       // 02 → 03 · the warm scene rises from below like a curtain, with parallax
-      .to(title[1], { yPercent: -130, opacity: 0, duration: 0.3, ease: 'power2.in' }, 1.55)
-      .to(support[1], { opacity: 0, y: -14, duration: 0.25, ease: 'power1.in' }, 1.55)
-      .to(layer[2], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power2.inOut' }, 1.6)
-      .to(media[2], { yPercent: 0, scale: 1, duration: 1, ease: 'power2.out' }, 1.6)
-      .to(media[1], { yPercent: -8, scale: 1.06, duration: 0.8, ease: 'power2.inOut' }, 1.6)
-      .to(title[2], { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, 2.1)
-      .to(support[2], { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 2.25)
-      .to({}, { duration: 0.25 }, 2.45); // short rest on the last chapter, then the page flows on
+      .to(support[1], { opacity: 0, y: -12, duration: 0.28, ease: 'power1.in' }, 1.48)
+      .to(title[1], { yPercent: -110, opacity: 0, duration: 0.34, ease: 'power2.in' }, 1.5)
+      .to(media[1], { yPercent: -6, duration: 0.8, ease: 'power2.inOut' }, 1.55)
+      .to(layer[1], { '--dim': 0.4, duration: 0.7, ease: 'power1.in' }, 1.58)
+      .fromTo(layer[2], { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'power3.inOut', immediateRender: true }, 1.55)
+      .to(media[2], { yPercent: 0, scale: 1, duration: 0.9, ease: 'power2.out' }, 1.55)
+      .to(title[2], { yPercent: 0, opacity: 1, duration: 0.42, ease: 'power3.out' }, 1.98)
+      .to(support[2], { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out' }, 2.1)
+      .to(media[2], { scale: 1.04, duration: 0.25 }, 2.45); // keeps breathing to the end (total 2.7 as before)
     update(0);
 
     // chapter segments = navigation synced with the timeline
@@ -181,6 +199,7 @@
 
     return () => {
       segs.forEach(a => { a.removeEventListener('click', onSeg); a.removeAttribute('aria-current'); });
+      preload.disconnect();
       s.classList.remove('is-pinned');
     };
   });

@@ -1,6 +1,6 @@
 # Soma Retreat Lab · Asset Inventory
 
-*Τελευταία ενημέρωση: Stage 02, 28/11/2026*
+*Τελευταία ενημέρωση: Stage 02.1, 28/11/2026*
 
 ## Κανόνες
 - **Originals:** τα αρχικά αρχεία στα `images/`, `videos/`, `text/`, `images-generic/` **δεν τροποποιούνται ποτέ** και είναι gitignored.
@@ -35,8 +35,8 @@
 | --- | --- | --- | --- | --- | --- |
 | Hero film | `hero-film-1920.mp4` (3.6 MB), `hero-film-1280.mp4` (1.7 MB), posters | Montage 17″ από 8 generic φωτογραφίες (§2.1) | Λίμνες, θάλασσα, κίνηση, παρέα, ηφαίστειο | Παράγωγο από generic · προσωρινό | Αντικατάσταση με πραγματικό brand film: οριζόντιο, 16:9, 1080p/4K, χωρίς κείμενα |
 | Destination | `tenerife-teide-cover` | `images-generic/Concept C-04.jpg` (2048×1151) | Teide και πευκοδάση, δραματικός ουρανός | Generic · προσωρινό | Πραγματική πανοραμική φωτογραφία Τενερίφης |
-| Philosophy (μεγάλη) | `phil-lake-jump` | `images-generic/Concept A-13.jpg` (1738×1152) | Τρεις φίλοι πηδούν σε λίμνη | Generic · προσωρινό | Πραγματική στιγμή από retreat, ή άδεια |
-| Philosophy (ambient) | `ambient-water.mp4` (576×720, 6″, 537 KB) + poster | `videos/1795813269786.publer.com.mp4` (λίμνη Bled, Instagram Soma) | Νερό λίμνης. Crop μόνο στο κάτω μέρος, χωρίς τη λεζάντα | **Αυθεντικό** (retreat Σλοβενίας) | — |
+| Philosophy (μεγάλη) | `phil-friends-meadow` (Stage 02.1) | `images-generic/Section 02 - The Soma Experience.jpg` (1280×1920, crop 3:2 στα πρόσωπα: top 22%, bottom 33.6%) | Φίλες αγκαλιάζονται και γελούν στο γρασίδι ενός λιβαδιού | Generic · προσωρινό | Πραγματική στιγμή από retreat, ή άδεια |
+| Philosophy (ambient) | `ambient-together.mp4` (360×450, 6″, ~513 KB) + poster (Stage 02.1) | `videos/1795814020415.publer.com.mp4` (Instagram Soma, retreat Σλοβενίας, 360×480) | Η ομάδα περπατά και γελά σε δασικό δρόμο. Crop 4:5 στη φυσική ανάλυση, seamless loop (cross-fade 0.6″) | **Αυθεντικό** | Η ανάλυση είναι χαμηλή (360px). Σε οθόνες retina φαίνεται λίγο μαλακό. Αντικατάσταση όταν υπάρξει πρωτότυπο υψηλότερης ανάλυσης |
 | Κεφ. 01 Κινήσου | `chapter-move` | `images-generic/Concept A-02.jpg` (2048×1365) | Διάταση σε βράχια, ηλιοβασίλεμα | Generic · προσωρινό | Πραγματικό yoga/pilates/surf |
 | Κεφ. 02 Ανακάλυψε | `chapter-explore` | `images-generic/Concept C-08.jpg` (1800×1200) | Πεζοπόροι σε κορυφογραμμή | Generic · προσωρινό | Πραγματική εξερεύνηση |
 | Κεφ. 03 Μοιράσου | `chapter-share` | `images-generic/Photography & Video Direction_03-The People.jpg` (1410×940, trim 4px δεξιά λόγω φωτεινής γραμμής στην άκρη) | Γέλια γύρω από τραπέζι | Generic · προσωρινό | Πραγματικό δείπνο/παρέα από retreat |
@@ -74,6 +74,9 @@
 ## 4. Δεν χρησιμοποιούνται
 | Αρχείο | Λόγος |
 | --- | --- |
+| `images-generic/Concept A-13.jpg` (πρώην `phil-lake-jump`) | Αντικαταστάθηκε στο Stage 02.1: λιγότερο νερό στην αρχική, περισσότερη ανθρώπινη εμπειρία |
+| `videos/1795813269786.publer.com.mp4` (πρώην `ambient-water`, λίμνη Bled) | Αντικαταστάθηκε στο Stage 02.1: έδειχνε μόνο νερό |
+| `videos/1795813695190.publer.com.mp4` (pilates στο λιβάδι) | Εξετάστηκε για το 02.1. Η λεζάντα Instagram πιάνει το κάτω 35% του κάδρου, δίπλα στους ανθρώπους, και κάθε πλάνο κρατά 2–3″ |
 | `images-generic/Section 07 - Real Moments_01.jpg` | Ορατό brand τρίτου («SURF CASCAIS») |
 | `images-generic/Concept A-07.jpg` | 414px, πολύ μικρή |
 | `images-generic/Section 03 - Your Next Escape.jpg` (Los Gigantes) | 1400px, αρκετά μικρή για full-bleed. Υποψήφια για σελίδα Τενερίφης |

@@ -380,7 +380,12 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 /* ---------- 10. Destination Takeover ------------------------------------- */
 /* Panoramic cover inset by the same perimeter as the header/hero (--edge), so it
    reads as the next "frame" after the opened hero film, not a second hero. */
-.dest { padding: var(--edge) var(--edge) 0; }
+/* Stage 02.1: a controlled Linen breath between the two cinematic compositions
+   (32–40 mobile · 48–56 tablet · 64–80 desktop). Lives on this section, after the
+   hero's pin spacer, so the Expanding Frame and its spacer are unaffected. */
+.dest { padding: clamp(32px, 9vw, 40px) var(--edge) 0; }
+@media (min-width: 48em) { .dest { padding-top: clamp(48px, 5.5vw, 56px); } }
+@media (min-width: 64em) { .dest { padding-top: clamp(64px, 5vw, 80px); } }
 .dest__item {
   position: relative; isolation: isolate; overflow: hidden; display: block;
   height: clamp(520px, calc((100svh - var(--header-h)) * .84), 720px);
@@ -565,8 +570,10 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .canvas__seg:focus-visible { outline: 2px solid var(--linen); outline-offset: -2px; }
 
 .is-pinned .scene { position: absolute; inset: 0; display: block; color: var(--linen); }
-.is-pinned .scene__layer { position: absolute; inset: 0; height: auto; aspect-ratio: auto; }
+.is-pinned .scene__layer { position: absolute; inset: 0; height: auto; aspect-ratio: auto; isolation: isolate; } /* keeps the dim veil inside its own scene */
 .is-pinned .scene__media { inset: -2px; } /* no sub-pixel seam while scaled */
+/* outgoing scene recedes into shadow while the next one opens over it */
+.is-pinned .scene__layer::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(16 22 20); opacity: var(--dim, 0); pointer-events: none; }
 .is-pinned .scene__copy { display: block; position: absolute; z-index: 2; --p: clamp(28px, 3.4vw, 60px); }
 .is-pinned .scene__num { display: none; }
 .is-pinned .scene__title { margin: 0 0 clamp(14px, 1.6vw, 24px); }

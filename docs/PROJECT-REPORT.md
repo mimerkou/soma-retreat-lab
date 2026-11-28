@@ -1,6 +1,6 @@
-# Soma Retreat Lab · Project Report
+Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |Εγκεκριμένο (Stage 02). Οι βελτιώσεις 02.1 περιμένουν review |# Soma Retreat Lab · Project Report
 
-*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 02*
+*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 02.1*
 *Repo: https://github.com/mimerkou/soma-retreat-lab (branch `main`) · Review URL: https://soma-retreat-lab.netlify.app/*
 
 Αυτό είναι το κεντρικό έγγραφο του project. Τα υπόλοιπα αρχεία του φακέλου `docs/` το συμπληρώνουν (βλ. §8). Θα χρησιμοποιηθεί ως βάση για το τελικό Project Design & Development Report προς τον πελάτη.
@@ -19,7 +19,7 @@
 | **Ροή εργασίας** | Πρωτότυπο HTML/CSS/JS σε GitHub + Netlify → custom WordPress theme |
 | **Plugins** | Κανένα πληρωμένο (όχι ACF Pro). Native CPT, `register_post_meta`, meta boxes |
 | **Στόχος χρόνου** | Online σε περίπου 15 ημέρες από τις 27/11/2026 |
-| **Τρέχουσα φάση** | v3.0, staged process. Το Stage 01 έχει εγκριθεί. Το Stage 02 είναι υλοποιημένο και αναμένει review |
+| **Τρέχουσα φάση** | v3.0, staged process. Τα Stage 01 και Stage 02 έχουν εγκριθεί. Οι τελικές βελτιώσεις του Stage 02.1 είναι υλοποιημένες και περιμένουν review. Το Stage 03 δεν έχει ξεκινήσει |
 | **Production** | `main` → Netlify (site id `f1c26d65-…`), build `node build.mjs`, publish `public/` |
 
 ---
@@ -34,6 +34,8 @@
 | 28/11 | v2.0 «Ημερολόγιο» | Ήρεμο editorial design, χωρίς εναλλαγή χρωμάτων και χωρίς 3D | `05f2428` |
 | 28/11 | v3.0 Stage 01 | Design system, header, cinematic hero (4 γύροι βελτιώσεων) | `8dafba9` → `29ad16f` |
 | 28/11 | v3.0 Stage 02 | Destination Takeover, More Than a Journey, Living Canvas | `66ce6d4`, `4a2963e` |
+| 28/11 | Τεκμηρίωση | Φάκελος `docs/` | `bcff79d` |
+| 28/11 | v3.0 Stage 02.1 | Τελικές βελτιώσεις: απόσταση hero → προορισμός, νέα media στη φιλοσοφία, ροή του Living Canvas | βλ. `STAGE-02-REPORT.md` §14 |
 
 **Σύνοψη των εκδόσεων:**
 - **v1.0 / v1.1:** απορρίφθηκαν από τον Μιχάλη. Αιτίες: δεν κλιμακωνόταν σε πολλά retreats, το logo δεν ήταν ίδιο με το original, υπήρχαν απότομες αλλαγές χρωμάτων, hover εικόνες πάνω σε κείμενο και 3D σφαίρα χωρίς λόγο.
@@ -49,9 +51,9 @@
 | Σειρά | Ενότητα | Stage | Κατάσταση |
 | --- | --- | --- | --- |
 | 1 | Header + Asymmetric Split Hero + Expanding Frame + Travelling Line CTA | 01 | Εγκεκριμένο |
-| 2 | Destination Takeover | 02 | Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση |
-| 3 | More Than a Journey | 02 | Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση |
-| 4 | Living Canvas · Cinematic Chapters | 02 | Υλοποιημένο και ελεγμένο στον browser, αναμένει έγκριση |
+| 2 | Destination Takeover | 02 | Εγκεκριμένο (Stage 02). Οι βελτιώσεις του 02.1 περιμένουν review |
+| 3 | More Than a Journey | 02 | Εγκεκριμένο (Stage 02). Οι βελτιώσεις του 02.1 περιμένουν review |
+| 4 | Living Canvas · Cinematic Chapters | 02 | Εγκεκριμένο (Stage 02). Οι βελτιώσεις του 02.1 περιμένουν review |
 | 5 | Ημερολόγιο (προηγούμενα retreats) | — | Προσωρινά η ενότητα v2 |
 | 6 | Gallery / memories | — | Προσωρινά η ενότητα v2 |
 | 7 | Closing invitation | — | Προσωρινά η ενότητα v2 |
@@ -110,9 +112,10 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 ## 6. Ανοιχτά θέματα
 
 ### Αποφάσεις
-- [ ] Έγκριση του Stage 02.
+- [x] Έγκριση του Stage 02 (28/11).
+- [ ] Review των βελτιώσεων Stage 02.1.
 - [ ] **Τιμή Μαρόκου:** «800 € + αεροπορικά» ή «1.100 € τελική»; Τα posts διαφέρουν.
-- [ ] Αν θα μείνει το βίντεο οθόνης (7,5 MB) μέσα στο repo ή θα μεταφερθεί αλλού.
+- [ ] Αν θα μείνουν τα βίντεο οθόνης (7,5 MB + 6,2 MB) μέσα στο repo ή θα μεταφερθούν αλλού.
 
 ### Υλικό από τον πελάτη
 - [ ] **Πραγματικό brand film:** οριζόντιο, 16:9, 1080p ή 4K, χωρίς κείμενα. Το hero film σήμερα είναι προσωρινό montage από generic φωτογραφίες.
