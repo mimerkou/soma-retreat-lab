@@ -177,7 +177,15 @@
   Γι' αυτό τα attributes είναι `data-countlabel` / `data-retreat-year` / `data-filter-year`.
 
 ## 11. Git και αρχεία
-- **Commit:** «Stage 05.1: Editorial Travel Library + motion quality pass» (βλ. `git log`).
+- **Commits:**
+  - `b542683`: «Stage 05.1: Editorial Travel Library + motion quality pass».
+  - `dd19f5d`: μια σελίδα εκτός εύρους (π.χ. `/retreats/page/7/`) διορθώνει το URL στη σελίδα που φαίνεται.
+- **Live (28/11, μετά το `dd19f5d`):**
+  - Chrome 1440 / 390: 0 overflow, 0 console messages.
+  - Motion samples ίδια με τα τοπικά (intro, Editorial Shift enter / leave, reduced motion).
+  - Mobile menu μετά από κύλιση: 3/3.
+  - Το `/retreats/page/4/` πηγαίνει στο `/retreats/`.
+  - `/docs/…` και `/tests/.out/…` → 404.
 - **Αρχεία:**
   - `build.mjs`, `netlify.toml`;
   - `src/templates/archive-retreat.html`, `src/template-parts/archive/{past,entry}.html`, `src/data/site.json`;
