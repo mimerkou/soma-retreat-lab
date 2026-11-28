@@ -5,9 +5,9 @@
   "url": "https://soma-retreat-lab.netlify.app",
   "eyebrow": "Soma Retreat Lab · Wellness retreats",
   "hero": {
-    "line1": "Ταξίδια που σε κάνουν",
-    "line2": "να νιώθεις ζωντανός.",
-    "text": "Κίνηση, εξερεύνηση, νέοι τόποι και εμπειρίες που αξίζει να μοιραζόμαστε.",
+    "title": "Ταξίδια που σε κάνουν",
+    "titleEm": "να νιώθεις ζωντανός.",
+    "text": "Κίνηση, εξερεύνηση και εμπειρίες που αξίζει να μοιραζόμαστε.",
     "cta": "Ανακάλυψε τα ταξίδια",
     "caption": "The Soma Experience"
   },
@@ -18,8 +18,7 @@
   "email": "hello@example.com",
   "nav": [
     { "key": "retreats", "label": "Ταξίδια", "href": "/retreats/" },
-    { "key": "team", "label": "Το Soma", "href": "/omada/" },
-    { "key": "practical", "label": "Πρακτικά", "href": "/praktika/" }
+    { "key": "team", "label": "Η φιλοσοφία μας", "href": "/omada/" }
   ],
   "cta": { "key": "contact", "label": "Επικοινωνία", "href": "/epikoinonia/" },
   "legal": [

@@ -25,17 +25,16 @@
 
 <!-- header.php -->
 <header class="masthead" data-header>
-  <div class="masthead__inner container">
+  <div class="masthead__inner">
     <a class="masthead__brand" href="/" aria-label="Soma Retreat Lab, αρχική"><svg class="logo masthead__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma"><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000"/></svg></a>
     <nav class="masthead__nav" aria-label="Κύρια πλοήγηση">
       <ul>
         <li><a class="nav-link" href="/retreats/">Ταξίδια</a></li>
-        <li><a class="nav-link" href="/omada/">Το Soma</a></li>
-        <li><a class="nav-link" href="/praktika/">Πρακτικά</a></li>
+        <li><a class="nav-link" href="/omada/">Η φιλοσοφία μας</a></li>
         
       </ul>
     </nav>
-    <a class="btn-v3 btn-v3--outline masthead__cta" href="/epikoinonia/">Επικοινωνία<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    <a class="text-link masthead__cta" href="/epikoinonia/"><span class="text-link__label">Επικοινωνία</span><svg class="text-link__arrow" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
     <button class="masthead__toggle" type="button" aria-expanded="false" aria-controls="nav-overlay" data-menu-toggle>
       <span class="masthead__toggle-label--open">Μενού</span><span class="masthead__toggle-label--close">Κλείσιμο</span>
       <span class="masthead__bars" aria-hidden="true"></span>
@@ -48,8 +47,7 @@
     <ol>
       <li><a class="nav-overlay__link" href="/" aria-current="page">Αρχική</a></li>
       <li><a class="nav-overlay__link" href="/retreats/">Ταξίδια</a></li>
-      <li><a class="nav-overlay__link" href="/omada/">Το Soma</a></li>
-      <li><a class="nav-overlay__link" href="/praktika/">Πρακτικά</a></li>
+      <li><a class="nav-overlay__link" href="/omada/">Η φιλοσοφία μας</a></li>
       
       <li><a class="nav-overlay__link" href="/epikoinonia/">Επικοινωνία</a></li>
     </ol>
@@ -62,48 +60,42 @@
 
 
 <main id="main" class="site-main">
-  <!-- template-parts/front/hero.php · v3 Stage 01 -->
-<section class="hero-v3" aria-labelledby="hero-title" data-hero-section>
-  <div class="hero-v3__grid grid container">
-    <p class="hero-v3__eyebrow t-meta" data-hero="eyebrow">Soma Retreat Lab · Wellness retreats</p>
-    <h1 class="hero-v3__title t-display" id="hero-title">
-      <span class="mask"><span class="mask__inner" data-hero="line">Ταξίδια που σε κάνουν</span></span>
-      <span class="mask"><em class="mask__inner" data-hero="line">να νιώθεις ζωντανός.</em></span>
-    </h1>
-    <div class="hero-v3__aside" data-hero="aside">
-      <p class="hero-v3__text t-lead">Κίνηση, εξερεύνηση, νέοι τόποι και εμπειρίες που αξίζει να μοιραζόμαστε.</p>
-      <a class="btn-v3" href="/retreats/">Ανακάλυψε τα ταξίδια<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+  <!-- template-parts/front/hero.php · v3 Stage 01 · Asymmetric split hero, video first -->
+<section class="hero-split" aria-labelledby="hero-title" data-hero-section>
+  <div class="hero-split__copy" data-hero-copy>
+    <p class="hero-split__eyebrow t-meta" data-hero="eyebrow">Soma Retreat Lab · Wellness retreats</p>
+    <div class="hero-split__body">
+      <h1 class="hero-split__title" id="hero-title" data-hero="title">Ταξίδια που σε κάνουν <em>να νιώθεις ζωντανός.</em></h1>
+      <p class="hero-split__text" data-hero="text">Κίνηση, εξερεύνηση και εμπειρίες που αξίζει να μοιραζόμαστε.</p>
+      <a class="text-link text-link--cta" href="/retreats/" data-hero="cta"><span class="text-link__label">Ανακάλυψε τα ταξίδια</span><svg class="text-link__arrow" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
     </div>
   </div>
 
-  <!-- Hero brand film. TEMPORARY: montage of generic placeholder photos (see tools/make-hero-film.cjs);
-       replace with the real Soma brand film. In WordPress: hero video + poster fields in the Customizer. -->
-  <div class="hero-film" data-hero-film>
-    <figure class="hero-film__frame" data-frame style="--hero-lqip:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoYAA4APu1kqk2ppaQiMAgBMB2JaACdMoMYNc0AnBiJ3J4cVDrpxgAA/mWTIM2cvNwnErKWLS+vjX6ixhApDtVKa9LAHqJNl96njz2TT3Po2ogOTY6xGdGEs9T2JiokFqVTg4wbo9GWGqQgAAA=)">
-      <picture class="hero-film__poster">
-        <source type="image/avif" srcset="/assets/media/hero-film-poster-960.avif 960w, /assets/media/hero-film-poster-1920.avif 1920w" sizes="100vw">
-        <img src="/assets/media/hero-film-poster-1920.webp" srcset="/assets/media/hero-film-poster-960.webp 960w, /assets/media/hero-film-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
-      </picture>
-      <video class="hero-film__video" muted playsinline loop preload="metadata" data-hero-video
-        aria-label="Σύντομο βίντεο χωρίς ήχο: λίμνες, θάλασσα, κίνηση, παρέα και ηφαίστειο">
-        <source src="/assets/media/hero-film-1920.mp4" type="video/mp4" media="(min-width: 1100px)">
-        <source src="/assets/media/hero-film-1280.mp4" type="video/mp4">
-      </video>
-      <span class="hero-film__scrim" aria-hidden="true"></span>
-      <!-- Overlays sit inside the frame and follow its clipped edges (var(--side)) during the Expanding Frame -->
-      <div class="hero-film__overlay" data-film-overlay>
-        <figcaption class="hero-film__label t-meta">The Soma Experience</figcaption>
-        <a class="scroll-cue" href="#after-hero" aria-label="Κύλισε στο περιεχόμενο"><span class="scroll-cue__line" aria-hidden="true"></span></a>
-        <button class="film-toggle" type="button" aria-pressed="true" data-film-toggle>
-          <span class="film-toggle__text" data-film-label>Παύση</span>
-          <span class="film-toggle__icon" aria-hidden="true">
-            <svg class="i-pause" viewBox="0 0 10 10"><rect x="1.5" y="1" width="2.2" height="8"/><rect x="6.3" y="1" width="2.2" height="8"/></svg>
-            <svg class="i-play" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>
-          </span>
-        </button>
-      </div>
-    </figure>
-  </div>
+  <!-- Hero brand film. TEMPORARY: montage of generic placeholder photos (tools/make-hero-film.cjs);
+       replace with the real Soma brand film. WordPress: video + poster fields in the Customizer. -->
+  <figure class="hero-split__frame" data-frame style="--hero-lqip:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoYAA4APu1kqk2ppaQiMAgBMB2JaACdMoMYNc0AnBiJ3J4cVDrpxgAA/mWTIM2cvNwnErKWLS+vjX6ixhApDtVKa9LAHqJNl96njz2TT3Po2ogOTY6xGdGEs9T2JiokFqVTg4wbo9GWGqQgAAA=)">
+    <picture class="hero-split__poster">
+      <source type="image/avif" srcset="/assets/media/hero-film-poster-960.avif 960w, /assets/media/hero-film-poster-1920.avif 1920w" sizes="(min-width: 64em) 66vw, 100vw">
+      <img src="/assets/media/hero-film-poster-1920.webp" srcset="/assets/media/hero-film-poster-960.webp 960w, /assets/media/hero-film-poster-1920.webp 1920w" sizes="(min-width: 64em) 66vw, 100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <video class="hero-split__video" muted playsinline loop preload="metadata" data-hero-video
+      aria-label="Σύντομο βίντεο χωρίς ήχο: λίμνες, θάλασσα, κίνηση, παρέα και ηφαίστειο">
+      <source src="/assets/media/hero-film-1920.mp4" type="video/mp4" media="(min-width: 1100px)">
+      <source src="/assets/media/hero-film-1280.mp4" type="video/mp4">
+    </video>
+    <span class="hero-split__scrim" aria-hidden="true"></span>
+    <div class="hero-split__overlay" data-film-overlay>
+      <figcaption class="hero-split__label t-meta">The Soma Experience</figcaption>
+      <a class="scroll-cue" href="#after-hero" aria-label="Κύλισε στο περιεχόμενο"><span class="scroll-cue__line" aria-hidden="true"></span></a>
+      <button class="film-toggle" type="button" aria-pressed="true" data-film-toggle>
+        <span class="film-toggle__text" data-film-label>Παύση</span>
+        <span class="film-toggle__icon" aria-hidden="true">
+          <svg class="i-pause" viewBox="0 0 10 10"><rect x="1.5" y="1" width="2.2" height="8"/><rect x="6.3" y="1" width="2.2" height="8"/></svg>
+          <svg class="i-play" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>
+        </span>
+      </button>
+    </div>
+  </figure>
 </section>
 <span id="after-hero" tabindex="-1"></span>
 
@@ -332,9 +324,10 @@
   </div>
   <div class="site-footer__cols">
     <nav aria-label="Πλοήγηση υποσέλιδου">
-      <ul><li><a class="link" href="/">Αρχική</a></li><li><a class="link" href="/retreats/">Ταξίδια</a></li><li><a class="link" href="/omada/">Το Soma</a></li><li><a class="link" href="/praktika/">Πρακτικά</a></li><li><a class="link" href="/epikoinonia/">Επικοινωνία</a></li></ul>
+      <ul><li><a class="link" href="/">Αρχική</a></li><li><a class="link" href="/retreats/">Ταξίδια</a></li><li><a class="link" href="/omada/">Η φιλοσοφία μας</a></li><li><a class="link" href="/epikoinonia/">Επικοινωνία</a></li></ul>
     </nav>
     <ul>
+      <li><a class="link" href="/praktika/">Συχνές ερωτήσεις</a></li>
       <li><a class="link" href="https://www.instagram.com/" rel="noopener" target="_blank">Instagram</a></li>
       <li><a class="link" href="mailto:hello@example.com">hello@example.com</a></li>
     </ul>

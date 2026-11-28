@@ -31,8 +31,8 @@
     const y = scrollY;
     header.classList.toggle('is-scrolled', y > 40);
     const menuOpen = toggle.getAttribute('aria-expanded') === 'true';
-    if (!menuOpen && y > 400 && y > lastY + 2) header.classList.add('is-hidden');
-    else if (y < lastY - 2 || y < 400) header.classList.remove('is-hidden');
+    if (!menuOpen && y > 120 && y > lastY + 2) header.classList.add('is-hidden');
+    else if (y < lastY - 2 || y < 120) header.classList.remove('is-hidden');
     lastY = y;
   };
   addEventListener('scroll', onScrollHeader, { passive: true });
