@@ -139,3 +139,7 @@
 Είναι διαθέσιμα για τη σελίδα της Τενερίφης, αν επιβεβαιωθούν προέλευση και δικαιώματα.
 
 **Icons:** `public/assets/img/arc-icons.svg`, outline icons σχεδιασμένα για το project (mountain, wave, pilates, spa). Χωρίς τρίτους.
+
+## 8. Stage 05.2
+- **The Soma Way:** `morocco-beach-quads` (αυθεντικό, Μαρόκο) και `slovenia-savasana` (αυθεντικό, Σλοβενία). Δεν χρησιμοποιούνται στην αρχική.
+- **The World of Soma:** `public/assets/img/world-of-soma.svg`, από Natural Earth 1:50m (public domain) μέσω world-atlas@2.0.2 (`tools/data/`). Παράγεται με `tools/make-world-map.cjs`. Οι φωτογραφίες του panel είναι τα `archiveImage` των retreats.

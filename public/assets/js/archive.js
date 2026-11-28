@@ -99,6 +99,74 @@
     history.replaceState({ arc: L.state }, '', asked.page !== L.state.page ? L.url(L.state.page, L.state.year) + location.hash : location.href);
   }
 
+  /* ---------- 2b. The World of Soma: markers, selector, panel (Stage 05.2) ------- */
+  var world = page.querySelector('[data-world]');
+  if (world) {
+    var now = Date.now();
+    var stops = [].slice.call(world.querySelectorAll('[data-stop]'));
+    var opts = [].slice.call(world.querySelectorAll('[data-select]'));
+    var pins = [].slice.call(world.querySelectorAll('[data-pin]'));
+    var stateOf = function (el) {
+      var s = Date.parse(el.getAttribute('data-starts')), e = Date.parse(el.getAttribute('data-ends'));
+      return s > now ? 'next' : (e < now ? 'done' : 'now');
+    };
+    // status per stop (shared date rule) → panel label + marker style; text comes from the legend
+    var legend = { done: 'Ολοκληρωμένο', next: 'Επερχόμενο', now: 'Σε εξέλιξη' };
+    var bySlug = {};
+    stops.forEach(function (el) {
+      var st = stateOf(el); bySlug[el.getAttribute('data-stop')] = st;
+      el.classList.add('is-' + st);
+      el.querySelector('[data-stop-status-text]').textContent = legend[st];
+      // no call to join a retreat that has already ended or started: the CTA stays informational
+    });
+    pins.forEach(function (p) {
+      var sl = p.getAttribute('data-pin').split(' ');
+      var st = sl.map(function (s) { return bySlug[s]; });
+      p.classList.add(st.indexOf('now') > -1 ? 'is-now' : (st.indexOf('next') > -1 ? 'is-next' : 'is-done'));
+    });
+    var select = function (slug, focusPanel) {
+      stops.forEach(function (el) {
+        var on = el.getAttribute('data-stop') === slug;
+        el.classList.toggle('is-active', on);
+        el.hidden = !on && !el.classList.contains('is-active');
+        if (on) el.hidden = false;
+      });
+      // keep the previous one in the DOM a moment for the cross-fade, then hide it from AT
+      setTimeout(function () { stops.forEach(function (el) { if (!el.classList.contains('is-active')) el.hidden = true; }); }, 460);
+      opts.forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-select') === slug)); });
+      pins.forEach(function (p) { p.setAttribute('aria-pressed', String(p.getAttribute('data-pin').split(' ').indexOf(slug) > -1)); });
+    };
+    // default: the soonest upcoming, else the one in progress, else the most recent completed
+    var order = stops.map(function (el) { return { slug: el.getAttribute('data-stop'), s: Date.parse(el.getAttribute('data-starts')), e: Date.parse(el.getAttribute('data-ends')), st: stateOf(el) }; });
+    var pick = order.filter(function (o) { return o.st === 'next'; }).sort(function (a, b) { return a.s - b.s; })[0]
+      || order.filter(function (o) { return o.st === 'now'; })[0]
+      || order.slice().sort(function (a, b) { return b.e - a.e; })[0];
+    if (pick) select(pick.slug);
+    // a marker can hold several retreats: pick the next one there, else the latest
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () {
+        var here = order.filter(function (o) { return p.getAttribute('data-pin').split(' ').indexOf(o.slug) > -1; });
+        var cur = here.filter(function (o) { return o.st !== 'done'; }).sort(function (a, b) { return a.s - b.s; })[0] || here.sort(function (a, b) { return b.e - a.e; })[0];
+        if (here.length > 1 && p.getAttribute('aria-pressed') === 'true') { // a second tap cycles through the retreats of the place
+          var i = here.map(function (o) { return o.slug; }).indexOf(world.querySelector('.arc-stop.is-active').getAttribute('data-stop'));
+          cur = here[(i + 1) % here.length];
+        }
+        select(cur.slug);
+      });
+    });
+    opts.forEach(function (o) { o.addEventListener('click', function () { select(o.getAttribute('data-select')); }); });
+  }
+
+  /* ---------- 2c. Before We Go: accordion (Stage 05.2) ------------------------------ */
+  page.querySelectorAll('[data-acc-btn]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var item = b.closest('[data-acc]'), open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      item.classList.toggle('is-open', open);
+      if (ST) setTimeout(function () { ST.refresh(); }, 500);
+    });
+  });
+
   /* ---------- 3. Load and scroll reveals ----------------------------------------- */
   var release = function () { root.classList.remove('arc-pre'); };
   if (!gsap || !ST) { release(); return; }
@@ -137,8 +205,19 @@
           scrollTrigger: { trigger: parts[0], start: 'top 92%', once: true } });
       }
     }
+    // The Soma Way photos and the map: calm clip / fade reveals, once
+    q('[data-way-media]').forEach(function (m) {
+      gsap.fromTo(m, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.05, ease: 'power2.inOut', clearProps: 'clipPath',
+        scrollTrigger: { trigger: m, start: 'top 88%', once: true } });
+    });
+    var map = page.querySelector('[data-world-map]');
+    if (map) {
+      gsap.fromTo(map, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 1, ease: EASE, clearProps: 'transform', scrollTrigger: { trigger: map, start: 'top 85%', once: true } });
+      var pinEls = q('.arc-pin', map);
+      if (pinEls.length) gsap.fromTo(pinEls, { autoAlpha: 0, scale: .6 }, { autoAlpha: 1, scale: 1, duration: .7, ease: EASE, stagger: .12, delay: .35, clearProps: 'transform', scrollTrigger: { trigger: map, start: 'top 85%', once: true } });
+    }
     // section headings: masked lines + supporting copy, once
-    q('.arc-up, .arc-now, .arc-empty, .arc-past, .arc-note').forEach(function (sec) {
+    q('.arc-up, .arc-now, .arc-empty, .arc-way, .arc-world, .arc-past, .arc-before, .arc-note').forEach(function (sec) {
       var lines = q('[data-line]', sec), ups = q('[data-reveal-up]', sec);
       if (!lines.length && !ups.length) return;
       if (lines.length) gsap.set(lines, { yPercent: 110 });
@@ -177,7 +256,7 @@
     release();
     if (intro) fade(q('[data-line], [data-reveal-up], .arc-intro__anchors', intro), null, 0.7);
     if (media) fade([media], media, 0.8);
-    q('.arc-up, .arc-now, .arc-empty, .arc-past, .arc-note').forEach(function (sec) {
+    q('.arc-up, .arc-now, .arc-empty, .arc-way, .arc-world, .arc-past, .arc-before, .arc-note').forEach(function (sec) {
       fade(q('[data-line], [data-reveal-up]', sec), sec, 0.6);
     });
     var entries = q('[data-past]:not([hidden])');

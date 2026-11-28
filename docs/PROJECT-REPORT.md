@@ -1,6 +1,6 @@
 # Soma Retreat Lab · Project Report
 
-*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 05.1*
+*Τελευταία ενημέρωση: 28 Νοεμβρίου 2026 · μετά το Stage 05.2 (client demo)*
 *Repo: https://github.com/mimerkou/soma-retreat-lab (branch `main`) · Review URL: https://soma-retreat-lab.netlify.app/*
 
 Αυτό είναι το κεντρικό έγγραφο του project. Τα υπόλοιπα αρχεία του φακέλου `docs/` το συμπληρώνουν (βλ. §8). Θα χρησιμοποιηθεί ως βάση για το τελικό Project Design & Development Report προς τον πελάτη.
@@ -40,7 +40,9 @@
 | 28/11 | v3.0 Stage 03.1 | Desktop refinements (people, invitation, footer) και πλήρες mobile rebuild της αρχικής | βλ. `STAGE-03.1-REPORT.md` |
 | 28/11 | Mobile menu row | Instagram │ τηλέφωνο κάτω από τα links | `7a38663` |
 | 28/11 | Μετά το Stage 04 | Burger bug μετά από κύλιση (fix), χρώμα 2ης παραγράφου φιλοσοφίας, «Soma Retreat Lab» στο footer, πραγματικό τηλέφωνο | βλ. `STAGE-04-REPORT.md` §8 |
-| 28/11 | v3.0 Stage 05.1 | Editorial Travel Library (grid 4:5, 9/σελίδα, crawlable pagination, φίλτρο έτους) + Motion Quality Pass σε όλη τη σελίδα Ταξίδια + reduced motion ανά interaction | `STAGE-05.1-REPORT.md` |
+| 28/11 | v3.0 Stage 05.2 | Ταξίδια: The Soma Way, The World of Soma (χάρτης Natural Earth), Before We Go · κοινή typography scale · Client Preview Mode για το demo | `STAGE-05.2-REPORT.md` |
+| 28/11 | v3.0 Stage 05.1 | Editorial Travel Library (grid 4:5, 9/σελίδα, crawlable pagination, φίλτρο έτους) + Motion Quality Pass σε όλη τη σελίδα Ταξίδια + reduced motion ανά interaction | `STAGE-05.2-REPORT.md` | Εμπλουτισμός Ταξιδιών, typography consistency, interactive map, Client Preview Mode (και πώς απενεργοποιείται) |
+| `STAGE-05.1-REPORT.md` |
 | 28/11 | v3.0 Stage 05 | Σελίδα «Ταξίδια» (Beyond the Destination) + επίσημο κείμενο Τενερίφης στην αρχική | `STAGE-05-REPORT.md` |
 | 28/11 | v3.0 Stage 04 | Homepage lock, design system (19 ενότητες), QA σε 15 viewports, σενάρια A–G, a11y, performance, noindex | `2adaed6` + checkpoint 2 · `STAGE-04-REPORT.md` |
 
@@ -203,3 +205,6 @@ docs/                             τεκμηρίωση (ΔΕΝ δημοσιεύ�
 - **Τα πραγματικά αποτελέσματα QA**, όπως καταγράφηκαν τότε.
 
 Όπου κάτι δεν ελέγχθηκε, το γράφουμε ρητά.
+
+## 10. Client Preview Mode (ενεργό από 28/11)
+Για το demo στον Κωνσταντίνο μόνο η αρχική και τα Ταξίδια είναι πλοηγήσιμα. Όλα τα links φαίνονται, αλλά όσα οδηγούν σε μη έτοιμες σελίδες είναι ανενεργά (`site.json → preview`). **Απενεργοποίηση:** `"enabled": false` → `node build.mjs` → push. Λεπτομέρειες: `STAGE-05.2-REPORT.md` §6.

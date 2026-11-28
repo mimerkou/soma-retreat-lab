@@ -525,3 +525,18 @@
 10. **Φόρμες** (Επικοινωνία): labels, μηνύματα σφάλματος στα ελληνικά, honeypot, χωρίς paid plugin. Το `?retreat=next` προεπιλέγει «μελλοντικά ταξίδια».
 11. **Πριν από κάθε σελίδα:** reference screenshots, QA στα 15 viewports, reduced motion, keyboard και **Motion Quality Pass** (§14.11).
 12. **Λίστες που μεγαλώνουν** (archive, journal): grid ίδιου component, 9 ανά σελίδα, crawlable `/…/page/N/`, φίλτρα μόνο όταν βοηθούν πραγματικά (π.χ. έτος με 2+ έτη). Όχι infinite scroll, όχι slider για ολόκληρο το archive.
+
+## 20. Stage 05.2: συμπληρώσεις
+- **Κοινή typography scale (υποχρεωτική):**
+  - H1 κάθε σελίδας = `--fs-hero` (mobile) / `--fs-hero-desk` (desktop), line-height 1.08;
+  - H2 = `--fs-h2`;
+  - H3 / τίτλοι καρτών / ημερομηνίες σε σύνθεση = `--fs-h3`;
+  - lead = `--fs-lead`, body = `--fs-body`, meta = `--fs-meta`.
+
+  Display μεγέθη μόνο πάνω σε εικόνα (αρχική).
+- **Νέα components:**
+  - `.arc-way` (editorial δύο φωτογραφιών);
+  - `.arc-world` (χάρτης: `.arc-pin` buttons 44×44 με ring και label, `.arc-world__opt` selector, `.arc-stop` panel με cross-fade σε σταθερό grid cell);
+  - `.arc-acc` (accordion με `grid-template-rows`, +/−).
+- **Χάρτης:** `tools/make-world-map.cjs` → `world-of-soma.svg` + `map.json`. Χρώματα: γη Soft Stone, σύνορα Linen, φόντο Warm Sand, markers Atlantic Green / Clay.
+- **Client Preview Mode:** `site.json → preview` (βλ. STAGE-05.2 §6).

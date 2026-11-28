@@ -207,6 +207,17 @@
 | D-152 | Motion Quality Pass υποχρεωτικό σε κάθε νέα σελίδα (μετρήσεις, recording, reduced motion) | — | Brief 05.1 | Εγκρίθηκε (Brief) · Καταγράφηκε (DS §14) |
 | D-153 | Data attributes: `data-retreat-year` / `data-filter-year` / `data-countlabel` | `data-year` / `data-count` → **Απορρίφθηκε** (το footer script και το legacy main.js γράφουν πάνω τους, βρέθηκε στο QA) | Σταθερότητα | Υλοποιήθηκε |
 
+## F7. Stage 05.2: Ταξίδια enrichment και client demo
+| ID | Απόφαση | Εναλλακτικές / απορρίψεις | Γιατί | Κατάσταση |
+| --- | --- | --- | --- | --- |
+| D-154 | Η αρχική είναι το master της τυπογραφίας. Τα Ταξίδια χρησιμοποιούν μόνο τα κοινά tokens. Νέο token `--fs-hero-desk` (ίδια τιμή με το H1 του hero) | Display μεγέθη στο featured και H1 έως 80px → **Απορρίφθηκε** από τον Μιχάλη | Συνοχή | Εγκρίθηκε (Brief) · Υλοποιήθηκε · Επαληθεύτηκε (αρχική αμετάβλητη) |
+| D-155 | Νέα σειρά: Εισαγωγή · Επερχόμενα · The Soma Way · The World of Soma · Βιβλιοθήκη · Before We Go · Σημείωση | — | Brief 05.2 | Εγκρίθηκε (Brief) · Υλοποιήθηκε |
+| D-156 | Χάρτης από Natural Earth 1:50m (public domain), δικός μας decoder και προβολή Lambert conformal conic, στατικό SVG + HTML markers. Χωρίς mapping library | Google Maps / Leaflet / D3 → **Απορρίφθηκε** (brief, βάρος) | Ακρίβεια, ταχύτητα, έλεγχος αισθητικής | Υλοποιήθηκε · Επαληθεύτηκε |
+| D-157 | `geo {lat, lon, precision}` στο retreats.json. Ενδεικτικό σημείο όταν δεν υπάρχει επιβεβαιωμένη τοποθεσία (Τενερίφη), με ορατή σημείωση | — | Brief: μην υπονοείς ξενοδοχείο ή διαδρομή | Υλοποιήθηκε |
+| D-158 | Κατάσταση στους markers και με σχήμα (δαχτυλίδι για επερχόμενο, διακεκομμένο για σε εξέλιξη), όχι μόνο με χρώμα | — | Accessibility | Υλοποιήθηκε |
+| D-159 | Before We Go: απάντηση μόνο όπου υπάρχουν επιβεβαιωμένα στοιχεία. Τα υπόλοιπα ρητά «εκκρεμεί» | Γενικές απαντήσεις → **Απορρίφθηκε** (επινόηση πολιτικής) | Brief | Υλοποιήθηκε · Pending client content |
+| D-160 | Client Preview Mode: build-time rewrite σε `href="#"` + `data-preview-href` + `aria-disabled`, και `preventDefault` μόνο σε αυτά. Ρύθμιση στο `site.json → preview` | Αφαίρεση links / Coming Soon → **Απορρίφθηκε** (brief) | Ο πελάτης βλέπει όλη τη μελλοντική δομή | Εγκρίθηκε (Brief) · Υλοποιήθηκε · Επαληθεύτηκε · **Απενεργοποίηση πριν το launch** |
+
 ## G. Υλικό
 
 | ID | Απόφαση | Εναλλακτικές / απορρίψεις | Γιατί | Κατάσταση |

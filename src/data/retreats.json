@@ -3,6 +3,7 @@
   "retreats": [
     {
       "slug": "tenerife-2026",
+      "geo": {"lat":28.27,"lon":-16.64,"precision":"region","_note":"Ενδεικτικό σημείο στο κέντρο του νησιού (Teide). Δεν υπάρχει επιβεβαιωμένη τοποθεσία."},
       "end": "2026-12-15T23:59:00+00:00",
       "status": "upcoming",
       "published": true,
@@ -50,6 +51,7 @@
     },
     {
       "slug": "morocco-2026",
+      "geo": {"lat":31.51,"lon":-9.77,"precision":"place","_note":"Εσαουίρα (πρώτος σταθμός, από τα επίσημα κείμενα)."},
       "published": true,
       "end": "2026-10-11T23:59:00+01:00",
       "collectionImage": "morocco-sunset-quad",
@@ -82,6 +84,7 @@
     },
     {
       "slug": "foinikounta-2026",
+      "geo": {"lat":36.8,"lon":21.81,"precision":"place","_note":"Φοινικούντα, Μεσσηνία."},
       "published": true,
       "end": "2026-08-29T23:59:00+03:00",
       "collectionImage": "mavrovouni-sup",
@@ -113,6 +116,7 @@
     },
     {
       "slug": "slovenia-2026",
+      "geo": {"lat":46.37,"lon":14.11,"precision":"place","_note":"Λίμνη Bled."},
       "published": true,
       "end": "2026-05-03T23:59:00+02:00",
       "collectionImage": "slovenia-river",

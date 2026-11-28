@@ -272,7 +272,16 @@ function page(tpl, out, pageCtx, extra = {}) {
   const cta = { ...site.cta, active: site.cta.key === pageCtx.nav };
   const ctx = { ...base, ...extra, nav, cta, page: pageCtx };
   logoId = 0;
-  const html = renderFile(tpl, [ctx]);
+  let html = renderFile(tpl, [ctx]);
+  // Stage 05.2 · Client Preview Mode (site.json → preview): on the demo pages, every internal
+  // link to an unfinished page keeps its look and its real address (data-preview-href), but
+  // gets href="#" + aria-disabled; main.js stops the jump. Disable: preview.enabled = false.
+  const pv = site.preview;
+  if (pv && pv.enabled && (pv.pages.includes(pageCtx.url) || pageCtx.url.startsWith('/retreats/page/'))) {
+    const live = h => /^(#|https?:|mailto:|tel:)/.test(h) || pv.live.includes(h.replace(/[?#].*$/, '')) || pv.livePrefix.some(p => h.startsWith(p));
+    html = html.replace(/<a\b([^>]*?)\shref="([^"'<>+]*)"/g, (m, pre, h) => live(h) ? m
+      : `<a${pre} href="#" data-preview-href="${h}" aria-disabled="true"`);
+  }
   const file = path.join(OUT, out);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
@@ -287,6 +296,29 @@ page('templates/front-page.html', 'index.html',
 // archive.js re-applies the same rule with the visitor's clock (+ ?year=) and swaps
 // pages in place with history.pushState; netlify.toml rewrites unknown /retreats/page/*
 // to /retreats/ so a page that only exists at visit time still opens.
+// Stage 05.2 · «The World of Soma»: every public retreat with geo {lat, lon} becomes a map
+// point, projected with the same Lambert conformal conic as tools/make-world-map.cjs
+// (src/data/map.json). Retreats at the same place share one marker. Points outside the
+// frame stay in the selector (offMap). Status is decided in the browser (shared date rule).
+const MAP = readJSON(path.join(SRC, 'data/map.json'));
+const mapPoint = (lat, lon) => {
+  const r = d => d * Math.PI / 180, { lon0, lat0, lat1, lat2 } = MAP.proj;
+  const p1 = r(lat1), p2 = r(lat2), p0 = r(lat0);
+  const n = Math.log(Math.cos(p1) / Math.cos(p2)) / Math.log(Math.tan(Math.PI / 4 + p2 / 2) / Math.tan(Math.PI / 4 + p1 / 2));
+  const F = Math.cos(p1) * Math.pow(Math.tan(Math.PI / 4 + p1 / 2), n) / n;
+  const rho0 = F / Math.pow(Math.tan(Math.PI / 4 + p0 / 2), n), rho = F / Math.pow(Math.tan(Math.PI / 4 + r(lat) / 2), n);
+  const t = n * (r(lon) - r(lon0));
+  const x = (rho * Math.sin(t) - MAP.minX) * MAP.scale, y = (MAP.maxY - (rho0 - rho * Math.cos(t))) * MAP.scale;
+  return { x: +(x / MAP.width * 100).toFixed(2), y: +(y / MAP.height * 100).toFixed(2), off: x < 8 || y < 8 || x > MAP.width - 8 || y > MAP.height - 8 };
+};
+const worldStops = all.filter(r => r.geo && isFinite(r.geo.lat) && isFinite(r.geo.lon))
+  .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
+  .map((r, i) => ({ ...arc(r), ...mapPoint(r.geo.lat, r.geo.lon), place: r.geo.lat.toFixed(1) + ',' + r.geo.lon.toFixed(1), order: i + 1, indicative: r.geo.precision === 'region' }));
+const worldMarkers = [];
+worldStops.forEach(st => { let m = worldMarkers.find(k => k.place === st.place); if (!m) { m = { place: st.place, x: st.x, y: st.y, off: st.off, label: st.title, slugs: [], side: st.x < 22 ? 'r' : (st.x > 78 ? 'l' : '') }; worldMarkers.push(m); } m.slugs.push(st.slug); });
+worldMarkers.forEach(m => { m.slugList = m.slugs.join(' '); });
+const world = worldStops.length ? { stops: worldStops, markers: worldMarkers.filter(m => !m.off), route: worldStops.filter(st => !st.off).map(st => (st.x * MAP.width / 100).toFixed(1) + ',' + (st.y * MAP.height / 100).toFixed(1)).join(' '), width: MAP.width, height: MAP.height } : null;
+
 const PER_PAGE = 9;
 const pastNow = archive.past.filter(r => Date.parse(r.endsAt) < BUILT_AT);
 const pastPages = Math.max(1, Math.ceil(pastNow.length / PER_PAGE));
@@ -314,7 +346,7 @@ for (let n = 1; n <= pastPages; n++) {
     { title: n === 1 ? `Ταξίδια · ${site.name}` : `Ταξίδια · Σελίδα ${n} · ${site.name}`,
       description: 'Τα retreats του Soma Retreat Lab: τα επόμενα ταξίδια κίνησης, εξερεύνησης και ευεξίας, και όσα έχουμε ήδη ζήσει μαζί.',
       nav: 'retreats', url: pageUrl(n), isArchive: true },
-    { archive: { ...archive, past }, arcPager: pager(n, pastPages), arcYears: years.length > 1 ? years : null,
+    { archive: { ...archive, past }, world, arcPager: pager(n, pastPages), arcYears: years.length > 1 ? years : null,
       arcCount: pastNow.length, arcPerPage: PER_PAGE, arcPageNum: n });
 }
 ordered.forEach((r, i) => {

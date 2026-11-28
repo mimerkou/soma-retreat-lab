@@ -1,0 +1,28 @@
+<!-- template-parts/archive/way.php · «The Soma Way of Travelling» (Stage 05.2)
+     Natural Linen. Asymmetric editorial: row 1 = large landscape photo + Experience,
+     Connection · row 2 = Balance + portrait photo. Photos: authentic Soma material
+     (site.json → archive.way.photoA / photoB). -->
+{{#with way}}
+<section class="arc-way" aria-labelledby="arc-way-title">
+  <header class="arc-way__head">
+    <p class="arc-way__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
+    <h2 class="arc-way__title" id="arc-way-title">
+      <span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span>
+      <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span>
+    </h2>
+  </header>
+  <div class="arc-way__grid">
+    <figure class="arc-way__photo arc-way__photo--a" data-way-media>{{img photoA "(min-width: 64em) 52vw, 100vw" "arc-way__img"}}</figure>
+    <ol class="arc-way__items">
+      {{#each items}}
+      <li class="arc-way__item arc-way__item--{{@num}}" data-reveal-up>
+        <p class="arc-way__label t-meta"><span class="arc-way__num">{{num}}</span> / {{label}}</p>
+        <h3 class="arc-way__item-title">{{title}}</h3>
+        <p class="arc-way__text">{{text}}</p>
+      </li>
+      {{/each}}
+    </ol>
+    <figure class="arc-way__photo arc-way__photo--b" data-way-media>{{img photoB "(min-width: 64em) 34vw, 58vw" "arc-way__img"}}</figure>
+  </div>
+</section>
+{{/with}}

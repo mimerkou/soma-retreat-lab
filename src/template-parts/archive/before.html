@@ -1,0 +1,33 @@
+<!-- template-parts/archive/before.php · «Before We Go» (Stage 05.2)
+     Warm Sand, compact editorial accordion. Only confirmed answers are written as answers;
+     the rest are marked as pending confirmation (site.json → archive.before). The full FAQ
+     page is a later stage. Buttons + regions (aria-expanded / aria-controls), smooth
+     open/close with grid-template-rows. -->
+{{#with before}}
+<section class="arc-before" aria-labelledby="arc-before-title" data-before>
+  <div class="arc-before__inner">
+    <header class="arc-before__head">
+      <p class="arc-before__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
+      <h2 class="arc-before__title" id="arc-before-title">
+        <span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span>
+        <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span>
+      </h2>
+      <div class="arc-before__cta" data-reveal-up>{{#with cta}}{{> template-parts/global/travelling-line.html}}{{/with}}</div>
+    </header>
+    <div class="arc-acc">
+      {{#each items}}
+      <div class="arc-acc__item" data-acc>
+        <h3 class="arc-acc__h"><button class="arc-acc__q" type="button" aria-expanded="false" aria-controls="acc-{{@num}}" id="accq-{{@num}}" data-acc-btn>
+          <span>{{q}}</span><span class="arc-acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="arc-acc__panel" id="acc-{{@num}}" role="region" aria-labelledby="accq-{{@num}}" data-acc-panel>
+          <div class="arc-acc__body">
+            {{#if a}}<p>{{a}}</p>{{/if}}
+            {{#if pending}}<p class="arc-acc__pending">{{site.archive.before.pendingNote}}</p>{{/if}}
+          </div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+{{/with}}

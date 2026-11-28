@@ -22,6 +22,11 @@
     if (img.complete && img.naturalWidth) on(); else img.addEventListener('load', on, { once: true });
   });
 
+  /* ---------- Client Preview Mode (Stage 05.2) ---------------------------
+     Links to unfinished pages are rendered with href="#" + data-preview-href (build.mjs).
+     Stop the jump to the top / the hash change; everything else behaves as before. */
+  document.addEventListener('click', e => { const a = e.target.closest('a[data-preview-href]'); if (a) e.preventDefault(); });
+
   /* ---------- Header + mobile menu --------------------------------------- */
   const header = $('[data-header]');
   const toggle = $('[data-menu-toggle]');
@@ -53,7 +58,7 @@
     }
   };
   toggle.addEventListener('click', () => setMenu(!isOpen()));
-  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  menu.addEventListener('click', e => { if (e.target.closest('a') && !e.target.closest('a[data-preview-href]')) setMenu(false); });
   document.addEventListener('keydown', e => {
     if (!isOpen()) return;
     if (e.key === 'Escape') { setMenu(false, { focusToggle: true }); return; }

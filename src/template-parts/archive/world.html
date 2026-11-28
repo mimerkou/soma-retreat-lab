@@ -1,0 +1,67 @@
+<!-- template-parts/archive/world.php · «The World of Soma» interactive map (Stage 05.2)
+     Base map: Natural Earth 1:50m (public domain) → public/assets/img/world-of-soma.svg
+     (tools/make-world-map.cjs). Markers, route and panel come from retreats.json → geo
+     {lat, lon}; build.mjs projects them (src/data/map.json). One marker per place, one
+     panel entry per retreat. Status (upcoming / in progress / completed) is decided in
+     the browser with the shared date rule; archive.js handles selection. -->
+{{#if world}}
+{{#with site.archive.world}}
+<section class="arc-world" id="kosmos" aria-labelledby="arc-world-title" data-world>
+  <div class="arc-world__inner">
+    <header class="arc-world__head">
+      <p class="arc-world__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
+      <h2 class="arc-world__title" id="arc-world-title">
+        <span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span>
+        <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span>
+      </h2>
+      <p class="arc-world__body" data-reveal-up>{{body}}</p>
+    </header>
+
+    <div class="arc-world__map" data-world-map>
+      <div class="arc-world__frame" style="aspect-ratio:{{world.width}}/{{world.height}}">
+        <div class="arc-world__canvas">
+        <img class="arc-world__land" src="/assets/img/world-of-soma.svg" width="{{world.width}}" height="{{world.height}}" alt="" decoding="async" loading="lazy">
+        <svg class="arc-world__route" viewBox="0 0 {{world.width}} {{world.height}}" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+          <polyline points="{{world.route}}" data-world-route/>
+        </svg>
+        <div class="arc-world__pins" role="group" aria-label="{{mapLabel}}">
+          {{#each world.markers}}
+          <button class="arc-pin{{#if side}} arc-pin--{{side}}{{/if}}" type="button" style="left:{{x}}%;top:{{y}}%" data-pin="{{slugList}}" aria-pressed="false">
+            <span class="arc-pin__ring" aria-hidden="true"></span><span class="arc-pin__dot" aria-hidden="true"></span>
+            <span class="arc-pin__label">{{label}}</span>
+          </button>
+          {{/each}}
+        </div>
+        </div>
+      </div>
+      <ul class="arc-world__legend" aria-hidden="true">
+        <li><span class="arc-key arc-key--done"></span>{{legendDone}}</li>
+        <li><span class="arc-key arc-key--next"></span>{{legendNext}}</li>
+        <li><span class="arc-key arc-key--route"></span>{{legendRoute}}</li>
+      </ul>
+    </div>
+
+    <div class="arc-world__info">
+      <nav class="arc-world__select" aria-label="{{selectorLabel}}">
+        <ul>
+          {{#each world.stops}}<li><button type="button" class="arc-world__opt" data-select="{{slug}}" aria-pressed="false">{{title}}</button></li>{{/each}}
+        </ul>
+      </nav>
+      <div class="arc-world__panel" aria-live="polite" data-world-panel>
+        {{#each world.stops}}
+        <article class="arc-stop" data-stop="{{slug}}" data-starts="{{startsAt}}" data-ends="{{endsAt}}" aria-labelledby="stop-{{slug}}" hidden>
+          <div class="arc-stop__media">{{img archiveImage "(min-width: 64em) 30vw, 100vw" "arc-stop__img"}}</div>
+          <p class="arc-stop__status t-meta" data-stop-status><span class="arc-key" aria-hidden="true"></span><span data-stop-status-text>{{site.archive.world.statusDone}}</span></p>
+          <h3 class="arc-stop__title" id="stop-{{slug}}">{{title}}</h3>
+          <p class="arc-stop__meta t-meta"><time datetime="{{start}}">{{dates}}</time>{{#if location}}<span>{{location}}</span>{{/if}}</p>
+          {{#if indicative}}<p class="arc-stop__note">{{site.archive.world.indicative}}</p>{{/if}}
+          <div class="arc-stop__cta">{{#with site.archive.world.cta}}{{> template-parts/global/travelling-line.html}}{{/with}}</div>
+        </article>
+        {{/each}}
+      </div>
+      <p class="arc-world__credit">{{credit}}</p>
+    </div>
+  </div>
+</section>
+{{/with}}
+{{/if}}
