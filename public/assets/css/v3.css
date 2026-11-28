@@ -152,43 +152,35 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .nav-link--icon { width: 44px; justify-content: center; }
 .nav-link--icon svg { width: 19px; height: 19px; display: block; }
 
-/* Editorial text link · Soma signature component
-   Label + horizontal arrow, one 1px underline under the whole composition
-   (::before, always visible). On hover the arrow slides 6px right and an
-   underline extension (::after, scaleX 0 → 1) grows with it, so the line
-   "follows" the arrow; label, arrow and line turn Clay together. Only
-   transform / colour animate → no layout shift; reverses smoothly.
-   Variants via tokens: default (light) and .editorial-link--on-dark. */
-.editorial-link {
-  --el-fg: var(--color-text);
-  --el-accent: var(--color-accent);
-  --el-line: color-mix(in srgb, var(--el-fg) 38%, transparent);
-  --el-shift: 6px;
-  --el-dur: 320ms;
-  --el-ease: cubic-bezier(.22, 1, .36, 1);
-  position: relative; display: inline-flex; align-items: center; gap: 12px;
-  padding-block: 18px 8px; /* 8px text → underline; 18 + 18 + 8 = 44px touch target */
-  font: 500 .9375rem / 1.2 var(--font-body); letter-spacing: .01em; color: var(--el-fg);
+/* Soma link · "The Travelling Line" — signature CTA (pure CSS)
+   A still 1px Soft Stone track under the whole link; on it a 1.5px Clay
+   traveller (24% of the length) that glides from the left end to the right
+   end on hover/focus and stays there, then returns on leave. The arrow nudges
+   6px right; the label never moves or changes colour. Only transforms
+   animate → no layout shift, no opacity, no infinite loops.
+   Variants via tokens: default (light) and .soma-link--on-dark. */
+.soma-link {
+  --sl-fg: var(--color-text);
+  --sl-track: var(--soft-stone);
+  --sl-accent: var(--color-accent);
+  --sl-ease: cubic-bezier(.22, 1, .36, 1);
+  position: relative; display: inline-flex; align-items: center; gap: 13px;
+  padding-block: 18px 8px; /* 8px text → line; 18 + 18 + 8 = 44px touch target */
+  font: 500 .9375rem / 1.2 var(--font-body); letter-spacing: .01em; color: var(--sl-fg);
   text-decoration: none; -webkit-tap-highlight-color: transparent;
-  transition: color var(--el-dur) var(--el-ease);
 }
-.editorial-link::before, .editorial-link::after {
-  content: ""; position: absolute; bottom: 0; height: 1px; pointer-events: none;
-  transition: transform var(--el-dur) var(--el-ease), background-color var(--el-dur) var(--el-ease);
+.soma-link__arrow { width: 20px; height: 12px; flex: none; display: block; transition: transform 500ms var(--sl-ease); }
+.soma-link__track { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--sl-track); pointer-events: none; }
+.soma-link__traveller {
+  position: absolute; top: 0; left: 0; width: 24%; height: 1.5px; background: var(--sl-accent);
+  transition: transform 550ms var(--sl-ease);
 }
-.editorial-link::before { left: 0; right: 0; background: var(--el-line); }
-.editorial-link::after { left: 100%; width: var(--el-shift); background: var(--el-accent); transform: scaleX(0); transform-origin: left center; }
-.editorial-link__arrow { width: 20px; height: 12px; flex: none; display: block; transition: transform var(--el-dur) var(--el-ease); }
-.editorial-link:hover, .editorial-link:focus-visible { color: var(--el-accent); }
-.editorial-link:hover::before, .editorial-link:focus-visible::before { background: var(--el-accent); }
-.editorial-link:hover::after, .editorial-link:focus-visible::after { transform: scaleX(1); }
-.editorial-link:hover .editorial-link__arrow, .editorial-link:focus-visible .editorial-link__arrow { transform: translateX(var(--el-shift)); }
-.editorial-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; border-radius: 2px; }
-.editorial-link--on-dark { --el-fg: var(--color-on-immersive); --el-accent: var(--warm-sand); }
+.soma-link:hover .soma-link__traveller, .soma-link:focus-visible .soma-link__traveller { transform: translateX(316.6667%); } /* (100 − 24) / 24 → right end */
+.soma-link:hover .soma-link__arrow, .soma-link:focus-visible .soma-link__arrow { transform: translateX(6px); }
+.soma-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; border-radius: 2px; }
+.soma-link--on-dark { --sl-fg: var(--color-on-immersive); --sl-track: color-mix(in srgb, var(--linen) 28%, transparent); --sl-accent: var(--warm-sand); }
 @media (prefers-reduced-motion: reduce) {
-  .editorial-link { --el-shift: 0px; }
-  .editorial-link, .editorial-link::before, .editorial-link__arrow { transition-duration: 1ms; }
-  .editorial-link::after { display: none; }
+  .soma-link__traveller, .soma-link__arrow { transition-duration: 1ms; }
 }
 
 /* ---------- 7. Header (compact, always sticky) -------------------------- */
