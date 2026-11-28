@@ -83,12 +83,12 @@
 
 ## 6. Deployment
 - Push στο `main`. Το Netlify κάνει build `node build.mjs` και δημοσιεύει **μόνο** το `public/`. Τα docs, τα screenshots και τα `tests/` δεν δημοσιεύονται.
-- **Live επαλήθευση (28/11, 14:32, μετά το push του ):**
-  -  στο HTTP header.
-  -  στην HTML.
-  - Το νέο preload του poster, τα νέα ονόματα των καρτών και το §19 του  είναι live.
-  - 0 / στην αρχική και στην Επικοινωνία.
-  - ,  και  → **404** (δεν δημοσιεύονται).
+- **Live επαλήθευση (28/11, 14:32, μετά το push του `1911f04`):**
+  - `X-Robots-Tag: noindex, nofollow` στο HTTP header.
+  - `<meta name="robots" content="noindex, nofollow">` στην HTML.
+  - Το νέο preload του poster, τα νέα ονόματα των καρτών και το §19 του `v3.css` είναι live.
+  - 0 `mailto:` / `tel:` στην αρχική και στην Επικοινωνία.
+  - `/docs/…`, `/tests/…` και `/tests/.out/…` → **404** (δεν δημοσιεύονται).
   - Όλες οι εσωτερικές σελίδες → 200.
   - Chrome στο live URL (1440×900, 390×844): 0 console errors ή warnings, page width = viewport, 0 κείμενα < 20px από την άκρη.
 
