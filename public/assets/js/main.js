@@ -224,7 +224,8 @@
   const intro = () => {
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     const first = $('#main > section, #main > article');
-    gsap.set('.hero__copy, .hero__mark', { opacity: 1 });
+    const legacyHero = $$('.hero__copy, .hero__mark'); // v1 hero (inner pages only)
+    if (legacyHero.length) gsap.set(legacyHero, { opacity: 1 });
     done();
     const heroLogo = $('.hero [data-logo-draw]');
     if (heroLogo) {
@@ -236,8 +237,10 @@
     }
     if (first) {
       const words = $$('[data-split]', first).flatMap(splitWords);
-      tl.from(words, { yPercent: 115, duration: 1.4, stagger: 0.04 }, 0.4)
-        .from($$('[data-reveal]', first), { y: 24, opacity: 0, duration: 1.2, stagger: 0.08 }, 0.9);
+      const reveals = $$('[data-reveal]', first);
+      // guard empty target lists (the v3 home hero has neither): no GSAP console warnings
+      if (words.length) tl.from(words, { yPercent: 115, duration: 1.4, stagger: 0.04 }, 0.4);
+      if (reveals.length) tl.from(reveals, { y: 24, opacity: 0, duration: 1.2, stagger: 0.08 }, 0.9);
       const arch = $('.retreat-hero__arch', first);
       if (arch) tl.fromTo(arch, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'expo.inOut' }, 0)
         .from($('.media', arch), { scale: 1.25, duration: 2.4 }, 0.15);

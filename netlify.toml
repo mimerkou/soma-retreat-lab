@@ -12,3 +12,10 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Stage 04: temporary prototype, keep every URL out of search engines (pages, media, PDFs).
+# REMOVE this block at launch together with site.json → "prototype": true.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -3,6 +3,8 @@
   "name": "Soma Retreat Lab",
   "description": "Wellness retreats σε τόπους που αξίζει να ζήσεις. Μικρές ομάδες, ελληνική συνοδεία, ταξίδια που θυμάσαι.",
   "url": "https://soma-retreat-lab.netlify.app",
+  "_prototype": "Stage 04: true while this is the temporary prototype. Adds noindex,nofollow to every page (plus X-Robots-Tag in netlify.toml). Set to false and remove the header at launch.",
+  "prototype": true,
   "eyebrow": "Soma Retreat Lab · Wellness retreats",
   "hero": {
     "title": "Ταξίδια που σε κάνουν",
@@ -44,7 +46,7 @@
           "num": "01",
           "title": "Κινήσου.",
           "text": "Βρες τη χαρά της κίνησης.",
-          "meta": "Yoga · Pilates · Surf · SUP",
+          "meta": "Yoga · Pilates · Surf · SUP",
           "image": "chapter-move"
         },
         {
@@ -52,7 +54,7 @@
           "num": "02",
           "title": "Ανακάλυψε.",
           "text": "Δες τον κόσμο με διαφορετικά μάτια.",
-          "meta": "Φύση · Πεζοπορία · Πολιτισμός",
+          "meta": "Φύση · Πεζοπορία · Πολιτισμός",
           "image": "chapter-explore"
         },
         {
@@ -60,7 +62,7 @@
           "num": "03",
           "title": "Μοιράσου.",
           "text": "Ζήσε στιγμές που αποκτούν αξία όταν τις μοιράζεσαι.",
-          "meta": "Άνθρωποι · Παρέα · Κοινές εμπειρίες",
+          "meta": "Άνθρωποι · Παρέα · Κοινές εμπειρίες",
           "image": "chapter-share"
         }
       ]

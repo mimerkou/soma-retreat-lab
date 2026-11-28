@@ -331,7 +331,9 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
     --gap: clamp(24px, 2.4vw, 40px);
     --col-l: calc((100% - 2 * var(--pad) - var(--gap)) * .35);            /* copy column width */
     --frame-l: calc(var(--pad) + var(--col-l) + var(--gap));               /* frame left edge */
-    height: calc(100svh - var(--header-h)); min-height: 560px;
+    /* Stage 04: min-height (was height) so the copy can grow under 200% text zoom (WCAG 1.4.4);
+       identical at default text size, where the copy is always shorter than the viewport */
+    min-height: max(560px, calc(100svh - var(--header-h)));
     display: grid; grid-template-columns: var(--col-l) 1fr; column-gap: var(--gap);
     padding: var(--pad);
   }
@@ -355,7 +357,10 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
   }
   /* overlays follow the clipped edges */
   .hero-split__overlay { left: calc(var(--ci-l) + var(--o)); right: calc(var(--ci-r) + var(--o)); bottom: calc(var(--ci-b) + var(--o)); }
-  .hero-split__scrim { bottom: var(--ci-b); left: var(--ci-l); right: var(--ci-r); }
+  /* Stage 04: the scrim follows the bottom edge with a transform instead of bottom/left/right
+     (those registered as layout shifts while scrolling, CLS ≈ 0.08). Its sides are cut by the
+     frame's own clip-path, so it looks identical. */
+  .hero-split__scrim { bottom: 0; left: 0; right: 0; translate: 0 calc(-1 * var(--ci-b)); }
 }
 
 /* Hide the animated parts only while JS prepares the entrance (fails open) */
@@ -1047,3 +1052,16 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
   .signature__inner > .signature__col:last-child { grid-column: auto; }
   .signature__base { flex-direction: row; }
 }
+
+/* ==========================================================================
+   §19 · Stage 04 · Typography lock: line-wrapping only
+   No size, weight, colour or spacing changes. Prevents single orphan words
+   in eyebrows, metadata lines and short display subtitles (seen at 320–375px),
+   and avoids one-word last lines in running text. Browsers without
+   text-wrap support simply wrap as before.
+   ========================================================================== */
+.hero-split__eyebrow, .dest__eyebrow, .phil__eyebrow, .canvas__eyebrow, .trips__eyebrow,
+.people-v3__eyebrow, .moments__eyebrow, .scene__meta, .dest__meta,
+.dest__subtitle, .scene__text, .people-v3__title, .moments__title, .phil__title,
+.trips__title, .signature__phrase { text-wrap: balance; }
+.dest__text, .phil__body p, .moment__caption, .hero-split__text { text-wrap: pretty; }

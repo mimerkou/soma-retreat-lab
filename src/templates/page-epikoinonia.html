@@ -14,7 +14,8 @@
       <ul class="contact__links">
         <li><a class="link h3" href="{{site.instagram}}" rel="noopener" target="_blank">Instagram</a></li>
         <li><a class="link h3" href="{{site.whatsapp}}">WhatsApp</a></li>
-        <li><a class="link h3" href="mailto:{{site.email}}">{{site.email}}</a></li>
+        <!-- Stage 04: e-mail is a DEVELOPMENT PLACEHOLDER → plain text, no mailto: until confirmed -->
+        <li><span class="h3" data-placeholder="email">{{site.email}}</span></li>
       </ul>
       {{#if next}}
       <a class="mini-next" href="{{next.url}}">

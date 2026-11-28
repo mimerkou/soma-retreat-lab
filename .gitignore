@@ -13,3 +13,6 @@ desktop.ini
 /images-generic/
 /Soma Retreat Lab Generic.txt
 
+
+# QA fixtures output (Stage 04): never committed, never deployed
+/tests/.out/

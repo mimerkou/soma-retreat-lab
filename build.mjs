@@ -34,11 +34,16 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
 const PUB = path.join(ROOT, 'public');
+// QA only (Stage 04): SOMA_RETREATS swaps in a test fixture, SOMA_OUT writes the HTML to a
+// directory OUTSIDE public/ and SOMA_NOW fixes the build clock. Netlify sets none of them,
+// so production always builds from src/data/retreats.json into public/. See tests/scenarios.mjs.
+const OUT = process.env.SOMA_OUT ? path.resolve(process.env.SOMA_OUT) : PUB;
+if (OUT !== PUB && (OUT + path.sep).startsWith(PUB + path.sep)) throw new Error('SOMA_OUT must be outside public/');
 const readJSON = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 const media = readJSON(path.join(PUB, 'assets/media/manifest.json'));
 const site = readJSON(path.join(SRC, 'data/site.json'));
-const data = readJSON(path.join(SRC, 'data/retreats.json'));
+const data = readJSON(process.env.SOMA_RETREATS ? path.resolve(process.env.SOMA_RETREATS) : path.join(SRC, 'data/retreats.json'));
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -190,7 +195,12 @@ function renderFile(rel, stack) {
 
 // ---- data shaping (what WP_Query would return) -----------------------------
 const labels = Object.fromEntries(data.activityTypes.map(a => [a.key, a.label]));
-const all = data.retreats.map(r => ({
+// Only public retreats exist for the site (WP_Query with post_status=publish): a retreat
+// with published:false or status draft/cancelled gets no page and appears nowhere.
+// (Stage 04 fix: scenario F showed a future draft/cancelled retreat in the Destination
+// Takeover and the invitation CTA.)
+const isPublic = r => r.published !== false && !['draft', 'cancelled'].includes(r.status);
+const all = data.retreats.filter(isPublic).map(r => ({
   ...r,
   url: `/retreats/${r.slug}/`,
   isUpcoming: r.status === 'upcoming',
@@ -210,7 +220,7 @@ const ordered = [...all].sort((a, b) => a.start.localeCompare(b.start));
 // soonest first (by real instant: `start` carries its UTC offset). The page re-checks
 // this list against the visitor's clock (inline script in destination.html), so an old
 // build never shows a retreat that has already begun.
-const BUILT_AT = Date.now();
+const BUILT_AT = process.env.SOMA_NOW ? Date.parse(process.env.SOMA_NOW) : Date.now();
 const nextCovers = ordered
   .filter(r => r.published !== false && r.cover && Date.parse(r.start) > BUILT_AT)
   .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
@@ -247,7 +257,7 @@ function page(tpl, out, pageCtx, extra = {}) {
   const ctx = { ...base, ...extra, nav, cta, page: pageCtx };
   logoId = 0;
   const html = renderFile(tpl, [ctx]);
-  const file = path.join(PUB, out);
+  const file = path.join(OUT, out);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
   console.log(`  ${out.padEnd(40)} ${Math.round(html.length / 1024)} KB`);

@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{page.title}}</title>
 <meta name="description" content="{{page.description}}">
-<meta name="theme-color" content="#F5F3EC">
+{{#if site.prototype}}<!-- Temporary prototype: keep out of search engines until launch (site.json → prototype) -->
+<meta name="robots" content="noindex, nofollow">
+{{/if}}<meta name="theme-color" content="#F5F3EC">
 <link rel="canonical" href="{{site.url}}{{page.url}}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{site.name}}">
@@ -16,7 +18,7 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script>(function(d){d.className='js js-anim-pending';setTimeout(function(){d.classList.remove('js-anim-pending')},3000)})(document.documentElement)</script>
 <link rel="preload" href="/assets/fonts/gfs-didot-regular.woff2" as="font" type="font/woff2" crossorigin>
-{{#if page.isHome}}<link rel="preload" as="image" href="/assets/media/hero-film-poster-960.avif" imagesrcset="/assets/media/hero-film-poster-960.avif 960w, /assets/media/hero-film-poster-1920.avif 1920w" imagesizes="100vw" type="image/avif">{{/if}}
+{{#if page.isHome}}<link rel="preload" as="image" href="/assets/media/hero-film-poster-960.avif" imagesrcset="/assets/media/hero-film-poster-960.avif 960w, /assets/media/hero-film-poster-1920.avif 1920w" imagesizes="(min-width: 64em) 66vw, 100vw" type="image/avif">{{/if}}
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="stylesheet" href="/assets/css/v3.css">
 </head>
