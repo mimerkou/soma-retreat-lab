@@ -1,0 +1,24 @@
+<!-- template-parts/archive/intro.php · Editorial page introduction (Stage 05)
+     Compact, typography-led: eyebrow, H1 (2nd line italic Clay), body, signature,
+     and a quiet anchor navigation that follows the available content. -->
+{{#with intro}}
+<section class="arc-intro" aria-labelledby="arc-title" data-arc-intro>
+  <div class="arc-intro__grid">
+    <p class="arc-intro__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
+    <h1 class="arc-intro__title" id="arc-title">
+      <span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span>
+      <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span>
+    </h1>
+    <div class="arc-intro__aside" data-reveal-up>
+      <p class="arc-intro__body">{{body}}</p>
+      <p class="arc-intro__signature t-meta" aria-label="Move, Explore, Connect">{{#each signature}}<span>{{this}}</span>{{/each}}</p>
+    </div>
+  </div>
+  <nav class="arc-intro__anchors" aria-label="Ενότητες της σελίδας" data-arc-anchors>
+    <ul>
+      <li data-anchor="upcoming"><a class="arc-anchor" href="#epomena">{{navUpcoming}}<svg viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li data-anchor="past"><a class="arc-anchor" href="#proigoumena">{{navPast}}<svg viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+  </nav>
+</section>
+{{/with}}

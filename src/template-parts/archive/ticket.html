@@ -1,0 +1,29 @@
+<!-- template-parts/archive/ticket.php · Upcoming retreat (featured / second / index)
+     Data: title, location, dates, start/end, duration, format, subtitle, lead,
+     highlights[{title, icon}], archiveImage. Optional fields render only when present.
+     No prices, seats, programme or hotel details (not confirmed). -->
+<article class="arc-ticket" aria-labelledby="ticket-{{slug}}" data-ticket data-starts="{{startsAt}}" data-ends="{{endsAt}}">
+  <div class="arc-ticket__media" data-ticket-media>{{#if @first}}{{img archiveImage "(min-width: 64em) min(1440px, 100vw), 100vw" "arc-ticket__img" "eager"}}{{else}}{{img archiveImage "(min-width: 48em) 42vw, 100vw" "arc-ticket__img"}}{{/if}}</div>
+  <div class="arc-ticket__body">
+    <h3 class="arc-ticket__title" id="ticket-{{slug}}"><a class="arc-ticket__link" href="{{url}}">{{title}}</a></h3>
+    <div class="arc-ticket__when">
+      <p class="arc-ticket__label t-meta">{{site.archive.upcoming.datesLabel}}</p>
+      <p class="arc-ticket__dates"><time datetime="{{start}}">{{dates}}</time></p>
+      <p class="arc-ticket__meta t-meta">{{#if location}}<span>{{location}}</span>{{/if}}<span>{{duration}}{{#if format}} · {{format}}{{/if}}</span></p>
+    </div>
+    <div class="arc-ticket__story">
+      {{#if subtitle}}<p class="arc-ticket__subtitle">{{subtitle}}</p>{{/if}}
+      {{#if lead}}<p class="arc-ticket__text">{{lead}}</p>{{/if}}
+      <div class="arc-ticket__cta">{{#with site.archive.upcoming.cta}}{{> template-parts/global/travelling-line.html}}{{/with}}</div>
+    </div>
+    {{#if highlights}}
+    <div class="arc-ticket__highlights">
+      <p class="arc-ticket__label t-meta" id="hl-{{slug}}">{{site.archive.upcoming.highlightsLabel}}</p>
+      <ul aria-labelledby="hl-{{slug}}">
+        {{#each highlights}}<li>{{#if icon}}<svg class="arc-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/img/arc-icons.svg#{{icon}}"></use></svg>{{/if}}<span>{{title}}</span></li>{{/each}}
+      </ul>
+    </div>
+    {{/if}}
+    <svg class="arc-ticket__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</article>

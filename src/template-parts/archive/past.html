@@ -1,0 +1,20 @@
+<!-- template-parts/archive/past.php · «The Travel Archive» editorial index (Stage 05)
+     Completed retreats, newest first, no limit. Each entry is ONE link (no nested
+     interactive elements). Ready for grouping by year or pagination later
+     (WP: WP_Query ordered by meta end date, paginate_links() when needed). -->
+{{#if archive.past}}
+{{#with past}}
+<section class="arc-past" id="proigoumena" aria-labelledby="arc-past-title" data-arc-past>
+  <header class="arc-past__head">
+    <p class="arc-past__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
+    <h2 class="arc-past__title" id="arc-past-title">
+      <span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span>
+      <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span>
+    </h2>
+  </header>
+  <ol class="arc-index">
+    {{#each archive.past}}{{> template-parts/archive/entry.html}}{{/each}}
+  </ol>
+</section>
+{{/with}}
+{{/if}}

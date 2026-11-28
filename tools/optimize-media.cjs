@@ -53,6 +53,8 @@ const IMAGES = {
   // v3 · Stage 02. TEMPORARY creative assets from /images-generic (unknown provenance,
   // not Soma retreats): to be replaced by real Soma photography before launch.
   'tenerife-teide-cover':  ['images-generic/Concept C-04.jpg', 'Το ηφαίστειο Teide πάνω από τα πευκοδάση της Τενερίφης, κάτω από δραματικό ουρανό', { widths: [640, 1024, 1600, 2048] }],
+  // Stage 05: Retreat archive (featured upcoming). TEMPORARY, origin unknown (images-generic, added 28/11), but shows the real destination: Roques de García and Teide.
+  'tenerife-teide-roques': ['images-generic/Retreat-Tenerife-01_Teide-National-Park.jpg', 'Οι βραχώδεις σχηματισμοί Roques de García μπροστά στο ηφαίστειο Teide, στο Εθνικό Πάρκο της Τενερίφης', { widths: [640, 1024, 1600, 2048] }],
   'phil-friends-meadow':   ['images-generic/Section 02 - The Soma Experience.jpg', 'Φίλες αγκαλιάζονται και γελούν καθισμένες στο γρασίδι ενός λιβαδιού', { top: 0.22, bottom: 0.336, widths: [640, 1024, 1280] }],
   'chapter-move':          ['images-generic/Concept A-02.jpg', 'Γυναίκα σε διάταση πάνω σε βράχια δίπλα στη θάλασσα, στο ηλιοβασίλεμα', { widths: [640, 1024, 1600, 2048] }],
   'chapter-explore':       ['images-generic/Concept C-08.jpg', 'Δύο πεζοπόροι σε κορυφογραμμή ανάμεσα σε ψηλά βουνά, με τον ήλιο απέναντί τους', { widths: [640, 1024, 1600, 1800] }],

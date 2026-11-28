@@ -122,3 +122,20 @@
 | Video μόνο όταν είναι ορατό | Παύση εκτός οθόνης, σεβασμός χειροκίνητης παύσης | Passed |
 | Η ίδια φωτογραφία σε δύο ενότητες | Καμία | Passed |
 | Generic σε ενότητες «πραγματικών ανθρώπων» (Collection, People, Moments) | Καμία | Passed |
+
+## 7. Stage 05: σελίδα Ταξίδια
+| Slug | Αρχείο (original) | Ενότητα | Κατάσταση |
+| --- | --- | --- | --- |
+| `tenerife-teide-roques` (νέο, 640–2048, AVIF/WebP) | `images-generic/Retreat-Tenerife-01_Teide-National-Park.jpg` (2048×1272, προστέθηκε 28/11) | Featured επερχόμενο (Τενερίφη) | **Προσωρινό**, άγνωστη προέλευση και άδεια. Δείχνει τον πραγματικό προορισμό (Roques de García, Teide) |
+| `morocco-horses-beach` | `images/snapgram.io_al2bleyr9cdl.jpg` | Archive · Μαρόκο | Αυθεντικό (δεν χρησιμοποιείται στην αρχική) |
+| `mavrovouni-sup` | `images/snapgram.io_download-file-0xf8d7us.jpg` | Archive · Φοινικούντα (crop 1:1 / 4:3) | Αυθεντικό, **φωτ. Nikos Tsiak: επιβεβαίωση δικαιωμάτων**. Ίδια φωτογραφία με την Collection της αρχικής (δεν υπάρχει άλλη κατάλληλη) |
+| `slovenia-lake` | `images/1795813945413.publer.com.jpg` | Archive · Σλοβενία (crop 1:1 / 4:3) | Αυθεντικό (δεν χρησιμοποιείται στην αρχική) |
+
+**Νέα αρχεία στο `images-generic/` (28/11) που δεν χρησιμοποιήθηκαν:**
+- `Retreat-Tenerife-02_Whale-Watching.jpg` (2048×1365)
+- `Retreat-Tenerife-03_Pilates&Wellness.jpg` (592×488, πολύ μικρό)
+- `Retreat-Tenerife-04_Stay&Relax.jpg` (1024×768). Μοιάζει με ψηφιακή απόδοση (render). **Να μη χρησιμοποιηθεί ως πραγματικός χώρος διαμονής** χωρίς επιβεβαίωση.
+
+Είναι διαθέσιμα για τη σελίδα της Τενερίφης, αν επιβεβαιωθούν προέλευση και δικαιώματα.
+
+**Icons:** `public/assets/img/arc-icons.svg`, outline icons σχεδιασμένα για το project (mountain, wave, pilates, spa). Χωρίς τρίτους.

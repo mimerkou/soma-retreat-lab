@@ -1,0 +1,17 @@
+<!-- template-parts/archive/ongoing.php · Retreat in progress (Stage 05)
+     Neither upcoming nor completed: a clear «Σε εξέλιξη» status and an informational
+     link, no call to join. Kept by the inline script only while start <= now <= end. -->
+{{#if archive.ongoing}}
+<section class="arc-now" aria-label="{{ongoing.label}}" data-arc-ongoing>
+  <ul class="arc-now__list">
+    {{#each archive.ongoing}}
+    <li class="arc-now__item" data-now data-starts="{{startsAt}}" data-ends="{{endsAt}}">
+      <p class="arc-now__status t-meta"><span class="arc-now__dot" aria-hidden="true"></span>{{site.archive.ongoing.label}}</p>
+      <p class="arc-now__title">{{title}}</p>
+      <p class="arc-now__meta t-meta"><span>{{dates}}</span>{{#if location}}<span>{{location}}</span>{{/if}}</p>
+      <a class="arc-now__link" href="{{url}}">{{site.archive.ongoing.link}}<span class="sr-only">: {{title}}</span></a>
+    </li>
+    {{/each}}
+  </ul>
+</section>
+{{/if}}

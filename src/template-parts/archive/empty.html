@@ -1,0 +1,18 @@
+<!-- template-parts/archive/empty.php · No upcoming retreat (Stage 05)
+     Compact, typography-led, Warm Sand. Removed by the inline script when at least one
+     retreat is upcoming. The CTA preselects "future retreats" on the contact form. -->
+{{#with empty}}
+<section class="arc-empty" aria-labelledby="arc-empty-title" data-arc-empty>
+  <div class="arc-empty__inner">
+    <p class="arc-empty__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
+    <h2 class="arc-empty__title" id="arc-empty-title">
+      <span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span>
+      <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span>
+    </h2>
+    <div class="arc-empty__aside" data-reveal-up>
+      <p class="arc-empty__body">{{body}}</p>
+      {{#with cta}}{{> template-parts/global/travelling-line.html}}{{/with}}
+    </div>
+  </div>
+</section>
+{{/with}}

@@ -1,6 +1,6 @@
 # Soma Retreat Lab · Design System
 
-*Πηγή αλήθειας: `public/assets/css/v3.css` (+ `hero.js`, `front-sections.js`, `main.js`) · Κλείδωμα: **Stage 04, 28/11/2026***
+*Πηγή αλήθειας: `public/assets/css/v3.css` (+ `hero.js`, `front-sections.js`, `archive.js`, `main.js`) · Κλείδωμα: **Stage 04, 28/11/2026** · Επέκταση: **Stage 05** (σελίδα Ταξίδια, §10.15–10.20)*
 
 Το έγγραφο περιγράφει την **πραγματική, εγκεκριμένη υλοποίηση** της αρχικής σελίδας. Είναι η βασική αναφορά για τις εσωτερικές σελίδες και για το custom WordPress theme.
 - Οι τιμές τυπογραφίας της §4 είναι **μετρημένες** (computed styles σε Chrome, 320 → 1920px).
@@ -305,6 +305,44 @@
 - Για κάθε επερχόμενο retreat αποδίδεται `div[data-invite-cta][data-starts]` με Travelling Line «Έλα μαζί μας» → σελίδα retreat. Υπάρχει και fallback `[data-fallback]` «Κράτησέ με ενήμερο» → `/epikoinonia/?retreat=next`.
 - Το inline script κρατά το σωστό CTA με βάση το ρολόι του επισκέπτη.
 
+### 10.15 Editorial page introduction (`.arc-intro`) · Stage 05
+- **HTML:** `section > .arc-intro__grid(p.t-meta eyebrow, h1 > .line-mask ×2, .arc-intro__aside(body, signature))` + `nav.arc-intro__anchors > ul > li[data-anchor] > a.arc-anchor`.
+- **Typography:** H1 `--fs-h1`, desktop `clamp(3.5rem, 1.6rem + 3.4vw, 5rem)`, 2η γραμμή italic Clay. Body `--fs-lead`. Υπογραφή: `t-meta` σε Clay.
+- **Anchors:** Manrope 15/500, βέλος προς τα κάτω (+3px στο hover). Ύψος 52px, ανάμεσα σε hairlines. Smooth scroll μόνο χωρίς reduced motion. Τα sections έχουν `scroll-margin-top: 24px` (+ `scroll-padding-top` του html = header + 16).
+- **Δυναμικό:** κάθε anchor αφαιρείται όταν λείπει η ενότητά του. Το nav αφαιρείται αν δεν μείνει κανένα.
+- **Χρήση στις εσωτερικές σελίδες:** το βασικό opening κάθε σελίδας λίστας (χωρίς hero φωτογραφία).
+
+### 10.16 Featured retreat · «The Departure Ticket» (`.arc-ticket[data-variant="featured"]`)
+- **HTML:** `article.arc-ticket[data-ticket][data-starts][data-ends] > .arc-ticket__media(img) + .arc-ticket__body(h3.arc-ticket__title > a, .arc-ticket__when(label, dates <time>, meta), .arc-ticket__story(subtitle, text, CTA), .arc-ticket__highlights(label, ul > li(svg.arc-icon <use>, span)))`.
+- **Desktop:** φωτογραφία ύψους `clamp(320px, 52vh, 560px)`, μετά 12-col spread: τίτλος `--fs-display` (1–7) │ ημερομηνίες με κάθετη hairline (8–12) · hairline · story (1–6) │ highlights (8–12).
+- **Mobile:** φωτογραφία 4:5 (max 72svh), τίτλος, ημερομηνίες ανάμεσα σε hairlines, story, highlights, CTA (σειρά μέσω `display: contents` + `order`).
+- **Κανόνες:** κανένα κείμενο πάνω στη φωτογραφία, καμία κάρτα, σκιά ή rounded corner, κανένα γραφικό εισιτηρίου. Τα highlights εμφανίζονται μόνο όταν υπάρχουν δεδομένα. Ποτέ τιμές ή θέσεις χωρίς επιβεβαίωση.
+- **Icons:** `/assets/img/arc-icons.svg` (symbols `mountain`, `wave`, `pilates`, `spa`). Outline 1.2px, 22px, Clay.
+
+### 10.17 Additional upcoming retreat (`data-variant="second"` / `"index"`)
+- **2 επερχόμενα:** το δεύτερο σε μικρότερη κλίμακα: εικόνα 4:3 (1–5) και κείμενο (7–12). Τίτλος `--fs-h2`, χωρίς μακρύ κείμενο και highlights.
+- **3+ επερχόμενα:** compact index rows (ημερομηνίες │ τίτλος │ τοποθεσία │ βέλος). Το link του τίτλου καλύπτει όλη τη γραμμή με `::after`. Βέλος +6px στο hover και focus.
+- Ο ίδιος markup για όλες τις παραλλαγές. Το `data-variant` μπαίνει από το date-state script.
+
+### 10.18 Archive entry · «The Travel Archive» (`.arc-entry`)
+- **HTML:** `li.arc-entry[data-past][data-ends] > a.arc-entry__link`, που περιέχει αριθμό (`aria-hidden`), media, κείμενο (ημερομηνίες `<time>`, `h3`, τοποθεσία) και διαγώνιο βέλος. **Ένα** link, χωρίς nested interactive στοιχεία.
+- **Desktop:** 12 στήλες: αριθμός (1) · φωτογραφία 4:3 (2–5) · κείμενο (7–11) · βέλος (12). Padding 48px, hairlines.
+- **Tablet:** `3rem · 4fr · 6fr · auto`.
+- **Mobile:** αριθμός και βέλος στην πάνω γραμμή · τετράγωνη φωτογραφία `clamp(88px, 27vw, 160px)` · κείμενο δεξιά (τίτλος 24px+).
+- **The Editorial Shift** (hover σε fine pointer και `:focus-visible`):
+  - img `scale(1.07)` σε 900ms;
+  - τίτλος +6px και Clay, βέλος (4px, −4px) και Clay, σε 600ms;
+  - easing `cubic-bezier(.22,1,.36,1)`.
+  Μόνο transform και color, χωρίς layout shift.
+
+### 10.19 Empty state (`.arc-empty`)
+- Warm Sand, compact: eyebrow (Deep Earth), H2 `--fs-h2` με italic Clay (AA large), κείμενο `--fs-lead`, Travelling Line.
+- **Κανόνες:** χωρίς φόρμα newsletter. Το CTA οδηγεί στην Επικοινωνία με `?retreat=next`.
+
+### 10.20 Closing note (`.arc-note`) και «Σε εξέλιξη» (`.arc-now`)
+- **Closing note:** Linen, hairline μέσα στο gutter (background line), eyebrow, H2 με italic Clay (1–7), κείμενο και CTA (9–12). Κανένα Atlantic Green, καμία φωτογραφία.
+- **Σε εξέλιξη:** γραμμή με κουκκίδα και «ΣΕ ΕΞΕΛΙΞΗ» σε Clay, τίτλο Didot, meta και υπογραμμισμένο ενημερωτικό link. **Ποτέ** CTA συμμετοχής.
+
 **Reusable CTA με δεδομένα:**
 `{{#with obj}}{{> template-parts/global/travelling-line.html}}{{/with}}`, όπου το `obj` έχει `{label, url, variant}`. Στο WordPress γίνεται `get_template_part( 'template-parts/global/travelling-line', null, $args )`.
 
@@ -452,7 +490,8 @@
 5. **Container 1440 + `--margin`.** Text gutter ≥ 20px στο mobile. Χωρίς global overflow hacks.
 6. **Ρυθμός αναπνοή / βύθιση:** κάθε σελίδα ανοίγει με μία ήρεμη τυπογραφική ή media σύνθεση. Χωρίς δεύτερο «hero» μέσα στη σελίδα.
 7. **Pins:** καμία νέα pinned ενότητα χωρίς έγκριση. Για reveals χρησιμοποιούνται οι οικογένειες της §14.
-8. **Δεδομένα από `retreats.json` / `site.json`** (WP: CPT `retreat` + meta, Customizer). Τα draft, cancelled και unpublished δεν αποδίδονται πουθενά (Stage 04).
+8. **Ενιαίος κανόνας ημερομηνιών** σε όλο το site: επερχόμενο `start > now` · σε εξέλιξη `start ≤ now ≤ end` · ολοκληρωμένο `end < now`. Το build αποδίδει υποψήφιους και ένα inline script αποφασίζει με το ρολόι του επισκέπτη (αρχική, Ταξίδια).
+9. **Δεδομένα από `retreats.json` / `site.json`** (WP: CPT `retreat` + meta, Customizer). Τα draft, cancelled και unpublished δεν αποδίδονται πουθενά (Stage 04).
 9. **Placeholders αναγνωρίσιμα:** email και πορτρέτα όπως στην αρχική (το τηλέφωνο είναι πλέον επιβεβαιωμένο, `site.json → footer.phone / phoneHref`). Καμία λειτουργική `tel:` / `mailto:` πριν από επιβεβαίωση.
 10. **Φόρμες** (Επικοινωνία): labels, μηνύματα σφάλματος στα ελληνικά, honeypot, χωρίς paid plugin. Το `?retreat=next` προεπιλέγει «μελλοντικά ταξίδια».
 11. **Πριν από κάθε σελίδα:** reference screenshots, QA στα 15 viewports, reduced motion, keyboard.

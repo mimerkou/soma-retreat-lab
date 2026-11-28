@@ -199,6 +199,59 @@
       "href": "/oroi-symmetochis/"
     }
   ],
+  "archive": {
+    "_comment": "Stage 05 · σελίδα Ταξίδια (/retreats/). Κείμενα από το brief του Μιχάλη (28/11). Τα στοιχεία των retreats έρχονται ΜΟΝΟ από το retreats.json.",
+    "intro": {
+      "eyebrow": "THE SOMA RETREAT COLLECTION",
+      "title": "Ο κόσμος είναι",
+      "titleEm": "για να τον ζούμε.",
+      "body": "Από μέρη που ονειρευόμαστε να γνωρίσουμε μέχρι εκείνα που έχουν ήδη γίνει μέρος της ιστορίας μας.",
+      "signature": [
+        "Move.",
+        "Explore.",
+        "Connect."
+      ],
+      "navUpcoming": "Επερχόμενα ταξίδια",
+      "navPast": "Προηγούμενα ταξίδια"
+    },
+    "upcoming": {
+      "eyebrow": "ΕΠΕΡΧΟΜΕΝΑ ΤΑΞΙΔΙΑ",
+      "datesLabel": "Ημερομηνίες",
+      "highlightsLabel": "Η εμπειρία",
+      "cta": {
+        "label": "Ανακάλυψε το retreat"
+      }
+    },
+    "ongoing": {
+      "label": "Σε εξέλιξη",
+      "link": "Δες το retreat"
+    },
+    "empty": {
+      "eyebrow": "Η ΕΠΟΜΕΝΗ ΑΠΟΔΡΑΣΗ",
+      "title": "Η επόμενη ιστορία",
+      "titleEm": "δεν έχει γραφτεί ακόμη.",
+      "body": "Τα νέα μας retreats θα ανακοινωθούν εδώ. Μέχρι τότε, ανακάλυψε τις εμπειρίες που έχουμε ήδη μοιραστεί.",
+      "cta": {
+        "label": "Κράτησέ με ενήμερο",
+        "url": "/epikoinonia/?retreat=next"
+      }
+    },
+    "past": {
+      "eyebrow": "ΠΡΟΗΓΟΥΜΕΝΑ ΤΑΞΙΔΙΑ",
+      "title": "Μέρη που έγιναν",
+      "titleEm": "αναμνήσεις."
+    },
+    "note": {
+      "eyebrow": "ΜΙΑ ΜΙΚΡΗ ΣΗΜΕΙΩΣΗ",
+      "title": "Το επόμενο ταξίδι",
+      "titleEm": "μπορεί να είναι το δικό σου.",
+      "body": "Έχεις απορίες για κάποιο retreat ή θέλεις να μάθεις περισσότερα για τις εμπειρίες μας; Θα χαρούμε να μιλήσουμε.",
+      "cta": {
+        "label": "Επικοινώνησε μαζί μας",
+        "url": "/epikoinonia/"
+      }
+    }
+  },
   "footer": {
     "signature": "Soma Retreat Lab",
     "instagramLabel": "Ακολουθήστε μας στο Instagram",

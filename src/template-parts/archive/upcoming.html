@@ -1,0 +1,13 @@
+<!-- template-parts/archive/upcoming.php · «The Departure Ticket» (Stage 05)
+     Every candidate is rendered with the same markup (ticket.html); the inline script
+     keeps the real upcoming ones and sets data-variant: featured (soonest) · second
+     (when there are exactly two) · index (third and later, moved into the compact list). -->
+{{#if archive.upcoming}}
+<section class="arc-up" id="epomena" aria-labelledby="arc-up-title" data-arc-upcoming>
+  <h2 class="arc-section-label t-meta" id="arc-up-title" data-reveal-up>{{upcoming.eyebrow}}</h2>
+  <div class="arc-up__list">
+    {{#each archive.upcoming}}{{> template-parts/archive/ticket.html}}{{/each}}
+  </div>
+  <div class="arc-up__index" data-arc-index></div>
+</section>
+{{/if}}

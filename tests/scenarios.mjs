@@ -21,7 +21,7 @@ const bySlug = (d, s) => d.retreats.find(r => r.slug === s);
 
 // A test-only retreat derived from Tenerife (same media, clearly labelled title).
 const fake = (d, slug, title, start, end, extra = {}) => {
-  const r = { ...clone(bySlug(d, 'tenerife-2026')), slug, title, start, end, dates: title, ...extra };
+  const r = { ...clone(bySlug(d, 'tenerife-2026')), slug, title, start, end, dates: 'ΔΟΚΙΜΗ · ' + start.slice(0, 10), ...extra };
   d.retreats.push(r); return r;
 };
 
@@ -34,6 +34,13 @@ const scenarios = {
     return d; } },
   // Stale build: built before Tenerife starts, viewed after it has started -> next one in line.
   B2: { title: 'Πολλαπλά επερχόμενα, παλιό build μετά την αναχώρηση του πρώτου', now: NOW, view: '2026-12-11T12:00:00+02:00', data: d => scenarios.B.data(d) },
+  U2: { title: 'Δύο επερχόμενα retreats (σελίδα Ταξίδια)', now: NOW, view: NOW, data: d => {
+    fake(d, 'test-u2', 'ΔΟΚΙΜΗ ΔΕΥΤΕΡΟ', '2027-04-10T08:00:00+03:00', '2027-04-14T23:59:00+03:00', { subtitle: 'Δοκιμαστικός υπότιτλος.', archiveImage: 'morocco-surf-crew', highlights: undefined });
+    return d; } },
+  H: { title: 'Κανένα ολοκληρωμένο retreat', now: NOW, view: NOW, data: d => {
+    d.retreats = d.retreats.filter(r => r.slug === 'tenerife-2026'); return d; } },
+  CH: { title: 'Κανένα επερχόμενο και κανένα ολοκληρωμένο (μόνο σε εξέλιξη)', now: NOW, view: '2026-12-12T12:00:00+00:00', data: d => {
+    d.retreats = d.retreats.filter(r => r.slug === 'tenerife-2026'); return d; } },
   C: { title: 'Κανένα επερχόμενο retreat', now: NOW, view: NOW, data: d => {
     d.retreats = d.retreats.filter(r => r.slug !== 'tenerife-2026'); return d; } },
   D: { title: 'Retreat σε εξέλιξη (παλιό build)', now: NOW, view: '2026-12-12T12:00:00+00:00', data: d => {

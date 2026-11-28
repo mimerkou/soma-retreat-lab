@@ -233,6 +233,22 @@ const collection = [...all]
   .filter(r => r.published !== false && !['draft', 'cancelled'].includes(r.status) && r.end && r.collectionImage)
   .sort((a, b) => Date.parse(b.end) - Date.parse(a.end))
   .map(r => ({ ...r, endsAt: new Date(Date.parse(r.end)).toISOString() }));
+// Stage 05 · Retreat archive (/retreats/). One source (retreats.json), one date-state rule
+// for the whole site: upcoming = start > now · in progress = start <= now <= end ·
+// completed = end < now. The build renders every CANDIDATE for each state and the inline
+// script in archive-retreat.html keeps the right ones with the visitor's clock (time only
+// moves forward, so the candidates at build time are a superset of the truth later).
+const iso = d => new Date(Date.parse(d)).toISOString();
+const endOf = r => r.end || r.start;
+const arc = r => ({ ...r, startsAt: iso(r.start), endsAt: iso(endOf(r)), archiveImage: r.archiveImage || (r.cover && r.cover.image) || r.images[0] });
+const archive = {
+  upcoming: all.filter(r => Date.parse(r.start) > BUILT_AT)
+    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).map(arc),
+  ongoing: all.filter(r => Date.parse(endOf(r)) > BUILT_AT)
+    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).map(arc),
+  past: [...all].sort((a, b) => Date.parse(endOf(b)) - Date.parse(endOf(a))).map(arc),
+};
+
 const base = {
   site, upcoming, next, past, nextCovers, collection,
   latest: past.slice(0, 3),
@@ -267,7 +283,8 @@ console.log('Building pages:');
 page('templates/front-page.html', 'index.html',
   { title: `${site.name} · Wellness retreats`, description: site.description, nav: 'home', isHome: true, url: '/' });
 page('templates/archive-retreat.html', 'retreats/index.html',
-  { title: `Ταξίδια · ${site.name}`, description: 'Όλα τα retreats του Soma Retreat Lab: τα επόμενα ταξίδια και το ημερολόγιο όσων ζήσαμε.', nav: 'retreats', url: '/retreats/' });
+  { title: `Ταξίδια · ${site.name}`, description: 'Τα retreats του Soma Retreat Lab: τα επόμενα ταξίδια κίνησης, εξερεύνησης και ευεξίας, και όσα έχουμε ήδη ζήσει μαζί.', nav: 'retreats', url: '/retreats/', isArchive: true },
+  { archive });
 ordered.forEach((r, i) => {
   page('templates/single-retreat.html', `retreats/${r.slug}/index.html`,
     { title: `${r.title} · ${r.dates} · ${site.name}`, description: r.lead, nav: 'retreats', url: r.url },

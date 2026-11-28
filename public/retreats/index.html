@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ταξίδια · Soma Retreat Lab</title>
-<meta name="description" content="Όλα τα retreats του Soma Retreat Lab: τα επόμενα ταξίδια και το ημερολόγιο όσων ζήσαμε.">
+<meta name="description" content="Τα retreats του Soma Retreat Lab: τα επόμενα ταξίδια κίνησης, εξερεύνησης και ευεξίας, και όσα έχουμε ήδη ζήσει μαζί.">
 <!-- Temporary prototype: keep out of search engines until launch (site.json → prototype) -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F5F3EC">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Soma Retreat Lab">
 <meta property="og:title" content="Ταξίδια · Soma Retreat Lab">
-<meta property="og:description" content="Όλα τα retreats του Soma Retreat Lab: τα επόμενα ταξίδια και το ημερολόγιο όσων ζήσαμε.">
+<meta property="og:description" content="Τα retreats του Soma Retreat Lab: τα επόμενα ταξίδια κίνησης, εξερεύνησης και ευεξίας, και όσα έχουμε ήδη ζήσει μαζί.">
 <meta property="og:image" content="https://soma-retreat-lab.netlify.app/assets/media/hero-film-poster-1920.webp">
 <meta property="og:locale" content="el_GR">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -73,104 +73,276 @@
 </div>
 
 
-<main id="main" class="site-main">
-  <section class="page-hero" aria-labelledby="page-title">
-    <nav class="crumbs small" aria-label="Διαδρομή"><a class="link" href="/">Αρχική</a> <span aria-hidden="true">/</span> <span aria-current="page">Ταξίδια</span></nav>
-    <p class="eyebrow" data-reveal>Ταξίδια</p>
-    <h1 class="h1 page-hero__title" id="page-title" data-split>Κάθε retreat, <em>ένα κεφάλαιο.</em></h1>
-    <p class="h3 page-hero__lead" data-reveal>Ξεκίνα από το επόμενο ταξίδι ή ξεφύλλισε όσα ζήσαμε ως τώρα.</p>
-  </section>
-
+<!-- archive-retreat.php · v3 Stage 05 · «Beyond the Destination»
+     Typography-led intro → upcoming (The Departure Ticket) or empty state → in progress
+     → completed (The Travel Archive, editorial index) → closing note. All retreat data
+     comes from retreats.json (WP: CPT "retreat" + post meta); page copy from
+     site.json → archive. The inline script at the end applies the shared date-state
+     rule with the visitor's clock (see build.mjs → archive). -->
+<main id="main" class="site-main arc" data-archive>
   
-<section class="next" aria-labelledby="next-title">
-  <div class="next__media" data-mask><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAwCdASoQABMAPu1mqk4ppaOiMAgBMB2JZQC7AALws2EnQAD+VWUrv/WULtnKmnZAgLjBQUK8I8OVUNSRnxn7tagPZKOGG8btcJ1ludL1pcAA);aspect-ratio:720/845"><source type="image/avif" srcset="/assets/media/tenerife-gigantes-480.avif 480w, /assets/media/tenerife-gigantes-720.avif 720w" sizes="(min-width: 900px) 42vw, 92vw"><source type="image/webp" srcset="/assets/media/tenerife-gigantes-480.webp 480w, /assets/media/tenerife-gigantes-720.webp 720w" sizes="(min-width: 900px) 42vw, 92vw"><img src="/assets/media/tenerife-gigantes-720.webp" alt="Οι βράχοι Los Gigantes πάνω από τον Ατλαντικό στην Τενερίφη" width="720" height="845" loading="lazy" decoding="async" data-full="/assets/media/tenerife-gigantes-720.webp"></picture></div>
-  <div class="next__copy">
-    <p class="eyebrow" data-reveal>Επόμενο ταξίδι · Κεφάλαιο 04</p>
-    <h2 class="h1 next__title" id="next-title" data-split><em>Τενερίφη</em></h2>
-    <p class="h3 next__when" data-reveal>10–15 Δεκεμβρίου 2026</p>
-    <p class="next__lead" data-reveal>Ένα νησί γεμάτο αντιθέσεις, από το ηφαιστειακό τοπίο του Teide μέχρι τα κρυστάλλινα νερά του Ατλαντικού. Καλοκαιρινή διάθεση, μέσα στον χειμώνα.</p>
-    <div class="countdown" data-countdown="2026-12-10T08:00:00+02:00" aria-label="Αντίστροφη μέτρηση μέχρι την αναχώρηση">
-  <div><span class="h2" data-cd="d">00</span><small>ημέρες</small></div>
-  <div><span class="h2" data-cd="h">00</span><small>ώρες</small></div>
-  <div><span class="h2" data-cd="m">00</span><small>λεπτά</small></div>
-  <div><span class="h2" data-cd="s">00</span><small>δευτ.</small></div>
-</div>
+  <!-- template-parts/archive/intro.php · Editorial page introduction (Stage 05)
+     Compact, typography-led: eyebrow, H1 (2nd line italic Clay), body, signature,
+     and a quiet anchor navigation that follows the available content. -->
 
-    <div class="next__actions" data-reveal>
-      <a class="btn" href="/retreats/tenerife-2026/">Δες το πρόγραμμα</a>
-      <span class="small next__seats">Περιορισμένες θέσεις</span>
+<section class="arc-intro" aria-labelledby="arc-title" data-arc-intro>
+  <div class="arc-intro__grid">
+    <p class="arc-intro__eyebrow t-meta" data-reveal-up>THE SOMA RETREAT COLLECTION</p>
+    <h1 class="arc-intro__title" id="arc-title">
+      <span class="line-mask"><span class="line-mask__i" data-line>Ο κόσμος είναι</span></span>
+      <span class="line-mask"><em class="line-mask__i" data-line>για να τον ζούμε.</em></span>
+    </h1>
+    <div class="arc-intro__aside" data-reveal-up>
+      <p class="arc-intro__body">Από μέρη που ονειρευόμαστε να γνωρίσουμε μέχρι εκείνα που έχουν ήδη γίνει μέρος της ιστορίας μας.</p>
+      <p class="arc-intro__signature t-meta" aria-label="Move, Explore, Connect"><span>Move.</span><span>Explore.</span><span>Connect.</span></p>
+    </div>
+  </div>
+  <nav class="arc-intro__anchors" aria-label="Ενότητες της σελίδας" data-arc-anchors>
+    <ul>
+      <li data-anchor="upcoming"><a class="arc-anchor" href="#epomena">Επερχόμενα ταξίδια<svg viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li data-anchor="past"><a class="arc-anchor" href="#proigoumena">Προηγούμενα ταξίδια<svg viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+  </nav>
+</section>
+
+
+  <!-- template-parts/archive/ongoing.php · Retreat in progress (Stage 05)
+     Neither upcoming nor completed: a clear «Σε εξέλιξη» status and an informational
+     link, no call to join. Kept by the inline script only while start <= now <= end. -->
+
+<section class="arc-now" aria-label="Σε εξέλιξη" data-arc-ongoing>
+  <ul class="arc-now__list">
+    
+    <li class="arc-now__item" data-now data-starts="2026-12-10T06:00:00.000Z" data-ends="2026-12-15T23:59:00.000Z">
+      <p class="arc-now__status t-meta"><span class="arc-now__dot" aria-hidden="true"></span>Σε εξέλιξη</p>
+      <p class="arc-now__title">Τενερίφη</p>
+      <p class="arc-now__meta t-meta"><span>10–15 Δεκεμβρίου 2026</span><span>Ισπανία · Κανάριες Νήσοι</span></p>
+      <a class="arc-now__link" href="/retreats/tenerife-2026/">Δες το retreat<span class="sr-only">: Τενερίφη</span></a>
+    </li>
+    
+  </ul>
+</section>
+
+
+  <!-- template-parts/archive/upcoming.php · «The Departure Ticket» (Stage 05)
+     Every candidate is rendered with the same markup (ticket.html); the inline script
+     keeps the real upcoming ones and sets data-variant: featured (soonest) · second
+     (when there are exactly two) · index (third and later, moved into the compact list). -->
+
+<section class="arc-up" id="epomena" aria-labelledby="arc-up-title" data-arc-upcoming>
+  <h2 class="arc-section-label t-meta" id="arc-up-title" data-reveal-up>ΕΠΕΡΧΟΜΕΝΑ ΤΑΞΙΔΙΑ</h2>
+  <div class="arc-up__list">
+    <!-- template-parts/archive/ticket.php · Upcoming retreat (featured / second / index)
+     Data: title, location, dates, start/end, duration, format, subtitle, lead,
+     highlights[{title, icon}], archiveImage. Optional fields render only when present.
+     No prices, seats, programme or hotel details (not confirmed). -->
+<article class="arc-ticket" aria-labelledby="ticket-tenerife-2026" data-ticket data-starts="2026-12-10T06:00:00.000Z" data-ends="2026-12-15T23:59:00.000Z">
+  <div class="arc-ticket__media" data-ticket-media><picture class="media arc-ticket__img" style="--lqip:url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAwAgCdASoQAAoAA4BaJaACdH8AF/2VSmplIAD+fpPNdQKvYvfaPfL+ftWmf0QkTenrkVezhfiqz2MBoAA=);aspect-ratio:2048/1272"><source type="image/avif" srcset="/assets/media/tenerife-teide-roques-640.avif 640w, /assets/media/tenerife-teide-roques-1024.avif 1024w, /assets/media/tenerife-teide-roques-1600.avif 1600w, /assets/media/tenerife-teide-roques-2048.avif 2048w" sizes="(min-width: 64em) min(1440px, 100vw), 100vw"><source type="image/webp" srcset="/assets/media/tenerife-teide-roques-640.webp 640w, /assets/media/tenerife-teide-roques-1024.webp 1024w, /assets/media/tenerife-teide-roques-1600.webp 1600w, /assets/media/tenerife-teide-roques-2048.webp 2048w" sizes="(min-width: 64em) min(1440px, 100vw), 100vw"><img src="/assets/media/tenerife-teide-roques-1024.webp" alt="Οι βραχώδεις σχηματισμοί Roques de García μπροστά στο ηφαίστειο Teide, στο Εθνικό Πάρκο της Τενερίφης" width="2048" height="1272" loading="eager" decoding="async" fetchpriority="high" data-full="/assets/media/tenerife-teide-roques-2048.webp"></picture></div>
+  <div class="arc-ticket__body">
+    <h3 class="arc-ticket__title" id="ticket-tenerife-2026"><a class="arc-ticket__link" href="/retreats/tenerife-2026/">Τενερίφη</a></h3>
+    <div class="arc-ticket__when">
+      <p class="arc-ticket__label t-meta">Ημερομηνίες</p>
+      <p class="arc-ticket__dates"><time datetime="2026-12-10T08:00:00+02:00">10–15 Δεκεμβρίου 2026</time></p>
+      <p class="arc-ticket__meta t-meta"><span>Ισπανία · Κανάριες Νήσοι</span><span>6 ημέρες · Ομαδικό ταξίδι</span></p>
+    </div>
+    <div class="arc-ticket__story">
+      <p class="arc-ticket__subtitle">Ένα διαφορετικό ταξίδι στα Κανάρια Νησιά.</p>
+      <p class="arc-ticket__text">Ανακαλύπτουμε ένα νησί γεμάτο αντιθέσεις. Από το επιβλητικό ηφαιστειακό τοπίο του Εθνικού Πάρκου Teide μέχρι τα νερά του Ατλαντικού, όπου θα αναζητήσουμε φάλαινες στο φυσικό τους περιβάλλον. Ένα ομαδικό ταξίδι που συνδυάζει εξερεύνηση, Pilates και στιγμές ευεξίας.</p>
+      <div class="arc-ticket__cta"><!-- The Travelling Line CTA with data (template-parts/global/travelling-line.php).
+     Context: label, url, optional variant ("on-dark"). Same markup and CSS as soma-link.html. -->
+<a class="soma-link" href="/retreats/tenerife-2026/">
+  <span class="soma-link__label">Ανακάλυψε το retreat</span>
+  <svg class="soma-link__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="soma-link__track" aria-hidden="true"><span class="soma-link__traveller"></span></span>
+</a>
+</div>
+    </div>
+    
+    <div class="arc-ticket__highlights">
+      <p class="arc-ticket__label t-meta" id="hl-tenerife-2026">Η εμπειρία</p>
+      <ul aria-labelledby="hl-tenerife-2026">
+        <li><svg class="arc-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/img/arc-icons.svg#mountain"></use></svg><span>Teide National Park Experience</span></li><li><svg class="arc-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/img/arc-icons.svg#wave"></use></svg><span>Whale Watching Experience</span></li><li><svg class="arc-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/img/arc-icons.svg#pilates"></use></svg><span>Pilates &amp; Wellness</span></li><li><svg class="arc-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/img/arc-icons.svg#spa"></use></svg><span>Διαμονή με spa</span></li>
+      </ul>
+    </div>
+    
+    <svg class="arc-ticket__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</article>
+
+  </div>
+  <div class="arc-up__index" data-arc-index></div>
+</section>
+
+
+  <!-- template-parts/archive/empty.php · No upcoming retreat (Stage 05)
+     Compact, typography-led, Warm Sand. Removed by the inline script when at least one
+     retreat is upcoming. The CTA preselects "future retreats" on the contact form. -->
+
+<section class="arc-empty" aria-labelledby="arc-empty-title" data-arc-empty>
+  <div class="arc-empty__inner">
+    <p class="arc-empty__eyebrow t-meta" data-reveal-up>Η ΕΠΟΜΕΝΗ ΑΠΟΔΡΑΣΗ</p>
+    <h2 class="arc-empty__title" id="arc-empty-title">
+      <span class="line-mask"><span class="line-mask__i" data-line>Η επόμενη ιστορία</span></span>
+      <span class="line-mask"><em class="line-mask__i" data-line>δεν έχει γραφτεί ακόμη.</em></span>
+    </h2>
+    <div class="arc-empty__aside" data-reveal-up>
+      <p class="arc-empty__body">Τα νέα μας retreats θα ανακοινωθούν εδώ. Μέχρι τότε, ανακάλυψε τις εμπειρίες που έχουμε ήδη μοιραστεί.</p>
+      <!-- The Travelling Line CTA with data (template-parts/global/travelling-line.php).
+     Context: label, url, optional variant ("on-dark"). Same markup and CSS as soma-link.html. -->
+<a class="soma-link" href="/epikoinonia/?retreat=next">
+  <span class="soma-link__label">Κράτησέ με ενήμερο</span>
+  <svg class="soma-link__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="soma-link__track" aria-hidden="true"><span class="soma-link__traveller"></span></span>
+</a>
+
     </div>
   </div>
 </section>
 
 
+  <!-- template-parts/archive/past.php · «The Travel Archive» editorial index (Stage 05)
+     Completed retreats, newest first, no limit. Each entry is ONE link (no nested
+     interactive elements). Ready for grouping by year or pagination later
+     (WP: WP_Query ordered by meta end date, paginate_links() when needed). -->
 
-  <section class="archive" id="imerologio" aria-labelledby="archive-title">
-    <div class="archive__head">
-      <h2 class="h2" id="archive-title">Ημερολόγιο</h2>
-      <div class="filters" role="group" aria-label="Φίλτρο δραστηριότητας" data-filters>
-        <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Όλα</button>
-        <button type="button" class="chip" data-filter="pilates" aria-pressed="false">Pilates</button><button type="button" class="chip" data-filter="yoga" aria-pressed="false">Yoga</button><button type="button" class="chip" data-filter="surf" aria-pressed="false">Surf</button><button type="button" class="chip" data-filter="sup" aria-pressed="false">SUP</button><button type="button" class="chip" data-filter="nature" aria-pressed="false">Φύση</button><button type="button" class="chip" data-filter="exploration" aria-pressed="false">Εξερεύνηση</button>
-      </div>
-    </div>
-    <ul class="cards" data-cards>
-      
-      <li class="card" data-activities="pilates exploration">
-  <a class="card__link" href="/retreats/tenerife-2026/">
-    <span class="card__media"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAwCdASoQABMAPu1mqk4ppaOiMAgBMB2JZQC7AALws2EnQAD+VWUrv/WULtnKmnZAgLjBQUK8I8OVUNSRnxn7tagPZKOGG8btcJ1ludL1pcAA);aspect-ratio:720/845"><source type="image/avif" srcset="/assets/media/tenerife-gigantes-480.avif 480w, /assets/media/tenerife-gigantes-720.avif 720w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw"><source type="image/webp" srcset="/assets/media/tenerife-gigantes-480.webp 480w, /assets/media/tenerife-gigantes-720.webp 720w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw"><img src="/assets/media/tenerife-gigantes-720.webp" alt="Οι βράχοι Los Gigantes πάνω από τον Ατλαντικό στην Τενερίφη" width="720" height="845" loading="lazy" decoding="async" data-full="/assets/media/tenerife-gigantes-720.webp"></picture></span>
-    <span class="small card__status card__status--next">Επερχόμενο</span>
-    <span class="small card__meta">Κεφάλαιο 04 · 10–15 Δεκεμβρίου 2026</span>
-    <span class="h3 card__title">Τενερίφη</span>
-    <span class="card__kicker">Κανάρια Νησιά · Ισπανία</span>
+
+<section class="arc-past" id="proigoumena" aria-labelledby="arc-past-title" data-arc-past>
+  <header class="arc-past__head">
+    <p class="arc-past__eyebrow t-meta" data-reveal-up>ΠΡΟΗΓΟΥΜΕΝΑ ΤΑΞΙΔΙΑ</p>
+    <h2 class="arc-past__title" id="arc-past-title">
+      <span class="line-mask"><span class="line-mask__i" data-line>Μέρη που έγιναν</span></span>
+      <span class="line-mask"><em class="line-mask__i" data-line>αναμνήσεις.</em></span>
+    </h2>
+  </header>
+  <ol class="arc-index">
+    <!-- template-parts/archive/entry.php · Archive entry (Stage 05)
+     One accessible link: number · landscape photo · dates · title · location · arrow.
+     «The Editorial Shift» on hover / keyboard focus (CSS only). -->
+<li class="arc-entry" data-past data-ends="2026-12-15T23:59:00.000Z">
+  <a class="arc-entry__link" href="/retreats/tenerife-2026/">
+    <span class="arc-entry__num t-meta" aria-hidden="true">04</span>
+    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAwAgCdASoQAAoAA4BaJaACdH8AF/2VSmplIAD+fpPNdQKvYvfaPfL+ftWmf0QkTenrkVezhfiqz2MBoAA=);aspect-ratio:2048/1272"><source type="image/avif" srcset="/assets/media/tenerife-teide-roques-640.avif 640w, /assets/media/tenerife-teide-roques-1024.avif 1024w, /assets/media/tenerife-teide-roques-1600.avif 1600w, /assets/media/tenerife-teide-roques-2048.avif 2048w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><source type="image/webp" srcset="/assets/media/tenerife-teide-roques-640.webp 640w, /assets/media/tenerife-teide-roques-1024.webp 1024w, /assets/media/tenerife-teide-roques-1600.webp 1600w, /assets/media/tenerife-teide-roques-2048.webp 2048w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><img src="/assets/media/tenerife-teide-roques-1024.webp" alt="Οι βραχώδεις σχηματισμοί Roques de García μπροστά στο ηφαίστειο Teide, στο Εθνικό Πάρκο της Τενερίφης" width="2048" height="1272" loading="lazy" decoding="async" data-full="/assets/media/tenerife-teide-roques-2048.webp"></picture></span>
+    <span class="arc-entry__text">
+      <span class="arc-entry__dates t-meta"><time datetime="2026-12-10T08:00:00+02:00">10–15 Δεκεμβρίου 2026</time></span>
+      <h3 class="arc-entry__title">Τενερίφη</h3>
+      <span class="arc-entry__loc">Ισπανία · Κανάριες Νήσοι</span>
+    </span>
+    <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</li>
+<!-- template-parts/archive/entry.php · Archive entry (Stage 05)
+     One accessible link: number · landscape photo · dates · title · location · arrow.
+     «The Editorial Shift» on hover / keyboard focus (CSS only). -->
+<li class="arc-entry" data-past data-ends="2026-10-11T22:59:00.000Z">
+  <a class="arc-entry__link" href="/retreats/morocco-2026/">
+    <span class="arc-entry__num t-meta" aria-hidden="true">03</span>
+    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAwAA4BaJbACdAEOwU97cAD6WkcgxuR4xzWhVfqJ/G3qgiQ7fM49k6mUzj5BQAA=);aspect-ratio:4096/3116"><source type="image/avif" srcset="/assets/media/morocco-horses-beach-480.avif 480w, /assets/media/morocco-horses-beach-960.avif 960w, /assets/media/morocco-horses-beach-1600.avif 1600w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><source type="image/webp" srcset="/assets/media/morocco-horses-beach-480.webp 480w, /assets/media/morocco-horses-beach-960.webp 960w, /assets/media/morocco-horses-beach-1600.webp 1600w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><img src="/assets/media/morocco-horses-beach-960.webp" alt="Άλογα και καμήλες στην ακτή της Εσαουίρα" width="4096" height="3116" loading="lazy" decoding="async" data-full="/assets/media/morocco-horses-beach-1600.webp"></picture></span>
+    <span class="arc-entry__text">
+      <span class="arc-entry__dates t-meta"><time datetime="2026-10-06">6–11 Οκτωβρίου 2026</time></span>
+      <h3 class="arc-entry__title">Μαρόκο</h3>
+      <span class="arc-entry__loc">Εσαουίρα &amp; Μαρακές</span>
+    </span>
+    <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</li>
+<!-- template-parts/archive/entry.php · Archive entry (Stage 05)
+     One accessible link: number · landscape photo · dates · title · location · arrow.
+     «The Editorial Shift» on hover / keyboard focus (CSS only). -->
+<li class="arc-entry" data-past data-ends="2026-08-29T20:59:00.000Z">
+  <a class="arc-entry__link" href="/retreats/foinikounta-2026/">
+    <span class="arc-entry__num t-meta" aria-hidden="true">02</span>
+    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaACdMoADTqGKKY3skAD+6N0H3gGXbIdCG/OTJxt45DDIXvTBnqqncjab63XMcZ8zW8WO+DRTDlgYoTxftcAA);aspect-ratio:1126/1268"><source type="image/avif" srcset="/assets/media/mavrovouni-sup-480.avif 480w, /assets/media/mavrovouni-sup-960.avif 960w, /assets/media/mavrovouni-sup-1126.avif 1126w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><source type="image/webp" srcset="/assets/media/mavrovouni-sup-480.webp 480w, /assets/media/mavrovouni-sup-960.webp 960w, /assets/media/mavrovouni-sup-1126.webp 1126w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><img src="/assets/media/mavrovouni-sup-960.webp" alt="SUP yoga από ψηλά: σανίδες σε σχήμα λουλουδιού στη θάλασσα της Φοινικούντας" width="1126" height="1268" loading="lazy" decoding="async" data-full="/assets/media/mavrovouni-sup-1126.webp"></picture></span>
+    <span class="arc-entry__text">
+      <span class="arc-entry__dates t-meta"><time datetime="2026-08-28">28–29 Αυγούστου 2026</time></span>
+      <h3 class="arc-entry__title">Φοινικούντα</h3>
+      <span class="arc-entry__loc">Παραλία Μαυροβούνι · Μεσσηνία</span>
+    </span>
+    <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</li>
+<!-- template-parts/archive/entry.php · Archive entry (Stage 05)
+     One accessible link: number · landscape photo · dates · title · location · arrow.
+     «The Editorial Shift» on hover / keyboard focus (CSS only). -->
+<li class="arc-entry" data-past data-ends="2026-05-03T21:59:00.000Z">
+  <a class="arc-entry__link" href="/retreats/slovenia-2026/">
+    <span class="arc-entry__num t-meta" aria-hidden="true">01</span>
+    <span class="arc-entry__media"><picture class="media arc-entry__img" style="--lqip:url(data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoQABUAPu1krU2ppaSiMAgBMB2JYgCsAGleh9v0r26w+4AA/vYMuIBfCdNwtsHWRv0J5AmgrReu0N5NQghUNt4wfViCb/2ri4ZMOpuvSehy579W1uauOgAA);aspect-ratio:1170/1558"><source type="image/avif" srcset="/assets/media/slovenia-lake-480.avif 480w, /assets/media/slovenia-lake-960.avif 960w, /assets/media/slovenia-lake-1170.avif 1170w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><source type="image/webp" srcset="/assets/media/slovenia-lake-480.webp 480w, /assets/media/slovenia-lake-960.webp 960w, /assets/media/slovenia-lake-1170.webp 1170w" sizes="(min-width: 64em) 34vw, (min-width: 48em) 38vw, 34vw"><img src="/assets/media/slovenia-lake-960.webp" alt="Η λίμνη Bled ένα συννεφιασμένο πρωινό" width="1170" height="1558" loading="lazy" decoding="async" data-full="/assets/media/slovenia-lake-1170.webp"></picture></span>
+    <span class="arc-entry__text">
+      <span class="arc-entry__dates t-meta"><time datetime="2026-04-28">28 Απριλίου – 3 Μαΐου 2026</time></span>
+      <h3 class="arc-entry__title">Σλοβενία</h3>
+      <span class="arc-entry__loc">Λίμνη Bled &amp; Λιουμπλιάνα</span>
+    </span>
+    <svg class="arc-entry__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5.5 3H13v7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </li>
 
-      
-      <li class="card" data-activities="pilates surf exploration">
-  <a class="card__link" href="/retreats/morocco-2026/">
-    <span class="card__media"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoQABMAPu1iqU2ppaOiMAgBMB2JYgCdMoACsOLzJFo9RpQAypIesDbMGxsKdz2wpy0KfpTMmSEuwV92HxtHwUpUZ4FTfVX4AAA=);aspect-ratio:3492/4096"><source type="image/avif" srcset="/assets/media/morocco-sunset-quad-480.avif 480w, /assets/media/morocco-sunset-quad-960.avif 960w, /assets/media/morocco-sunset-quad-1600.avif 1600w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw"><source type="image/webp" srcset="/assets/media/morocco-sunset-quad-480.webp 480w, /assets/media/morocco-sunset-quad-960.webp 960w, /assets/media/morocco-sunset-quad-1600.webp 1600w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw"><img src="/assets/media/morocco-sunset-quad-960.webp" alt="Βόλτα με γουρούνα στην παραλία της Εσαουίρα στο ηλιοβασίλεμα" width="3492" height="4096" loading="lazy" decoding="async" data-full="/assets/media/morocco-sunset-quad-1600.webp"></picture></span>
-    <span class="small card__status">Ολοκληρώθηκε</span>
-    <span class="small card__meta">Κεφάλαιο 03 · 6–11 Οκτωβρίου 2026</span>
-    <span class="h3 card__title">Μαρόκο</span>
-    <span class="card__kicker">Εσαουίρα &amp; Μαρακές</span>
-  </a>
-</li>
-
-      
-      <li class="card" data-activities="yoga sup pilates">
-  <a class="card__link" href="/retreats/foinikounta-2026/">
-    <span class="card__media"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JaACdMoADTqGKKY3skAD+6N0H3gGXbIdCG/OTJxt45DDIXvTBnqqncjab63XMcZ8zW8WO+DRTDlgYoTxftcAA);aspect-ratio:1126/1268"><source type="image/avif" srcset="/assets/media/mavrovouni-sup-480.avif 480w, /assets/media/mavrovouni-sup-960.avif 960w, /assets/media/mavrovouni-sup-1126.avif 1126w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw"><source type="image/webp" srcset="/assets/media/mavrovouni-sup-480.webp 480w, /assets/media/mavrovouni-sup-960.webp 960w, /assets/media/mavrovouni-sup-1126.webp 1126w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw"><img src="/assets/media/mavrovouni-sup-960.webp" alt="SUP yoga από ψηλά: σανίδες σε σχήμα λουλουδιού στη θάλασσα της Φοινικούντας" width="1126" height="1268" loading="lazy" decoding="async" data-full="/assets/media/mavrovouni-sup-1126.webp"></picture></span>
-    <span class="small card__status">Ολοκληρώθηκε</span>
-    <span class="small card__meta">Κεφάλαιο 02 · 28–29 Αυγούστου 2026</span>
-    <span class="h3 card__title">Φοινικούντα</span>
-    <span class="card__kicker">Παραλία Μαυροβούνι · Μεσσηνία</span>
-  </a>
-</li>
-
-      
-      <li class="card" data-activities="pilates nature exploration">
-  <a class="card__link" href="/retreats/slovenia-2026/">
-    <span class="card__media"><picture class="media " style="--lqip:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JZAAAKyWgDYHyAAD+hjfms5zEUtjufn2ru8NkaxOZ/4NyM1eMVrzGlx5mKBvtk7xAAA==);aspect-ratio:1440/1920"><source type="image/avif" srcset="/assets/media/slovenia-pilates-480.avif 480w, /assets/media/slovenia-pilates-960.avif 960w, /assets/media/slovenia-pilates-1440.avif 1440w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw"><source type="image/webp" srcset="/assets/media/slovenia-pilates-480.webp 480w, /assets/media/slovenia-pilates-960.webp 960w, /assets/media/slovenia-pilates-1440.webp 1440w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw"><img src="/assets/media/slovenia-pilates-960.webp" alt="Pilates στο λιβάδι δίπλα στη λίμνη Bled" width="1440" height="1920" loading="lazy" decoding="async" data-full="/assets/media/slovenia-pilates-1440.webp"></picture></span>
-    <span class="small card__status">Ολοκληρώθηκε</span>
-    <span class="small card__meta">Κεφάλαιο 01 · 28 Απριλίου – 3 Μαΐου 2026</span>
-    <span class="h3 card__title">Σλοβενία</span>
-    <span class="card__kicker">Λίμνη Bled &amp; Λιουμπλιάνα</span>
-  </a>
-</li>
-
-      
-    </ul>
-    <p class="archive__empty" hidden data-empty>Δεν υπάρχει ακόμα ταξίδι με αυτή τη δραστηριότητα.</p>
-    <!-- WordPress: the_posts_pagination() once there are more than 12 retreats -->
-  </section>
-
-  <section class="invite" aria-labelledby="invite-title">
-  <div class="invite__mark" data-draw-on-scroll><svg class="logo invite__logo" viewBox="186.0 148.25 503.75 604.5" role="img" aria-label="Soma" data-logo-draw data-journey-from="249,752"><defs><mask id="soma-reveal-2" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="880"><g fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M356 148C300 170 246 205 241 252C237 294 276 313 311 335C347 358 354 400 331 426C316 446 297 462 280 480"/><path pathLength="1" d="M198 262C204 300 238 330 251 370C263 411 238 441 214 469C187 501 181 546 195 586C210 627 240 652 247 696"/><path pathLength="1" d="M312 446C319 520 313 590 291 651C279 686 262 722 249 752"/></g><rect class="logo__oma" x="360" y="318" width="345" height="125" fill="#fff"/></mask></defs><use class="logo__path" href="/assets/img/soma-logo-sprite.svg#soma" fill="#000" mask="url(#soma-reveal-2)"/></svg></div>
-  <h2 class="h2 invite__title" id="invite-title" data-split>Σε προσκαλούμε να το ζήσεις <em>μαζί μας.</em></h2>
-  <p class="invite__sub" data-reveal>Λίγες θέσεις, ελληνική συνοδεία και ένα πρόγραμμα που αφήνει χώρο να απολαύσεις κάθε στιγμή.</p>
-  <p data-reveal><a class="btn" href="/epikoinonia/">Επικοινωνία</a></p>
+  </ol>
 </section>
 
+
+
+  <!-- template-parts/archive/note.php · A personal note (Stage 05)
+     Compact editorial closing on Natural Linen (the empty state already uses Warm Sand;
+     the homepage's Atlantic Green closing is not repeated). The shared footer follows. -->
+
+<section class="arc-note" aria-labelledby="arc-note-title">
+  <div class="arc-note__inner">
+    <p class="arc-note__eyebrow t-meta" data-reveal-up>ΜΙΑ ΜΙΚΡΗ ΣΗΜΕΙΩΣΗ</p>
+    <h2 class="arc-note__title" id="arc-note-title">
+      <span class="line-mask"><span class="line-mask__i" data-line>Το επόμενο ταξίδι</span></span>
+      <span class="line-mask"><em class="line-mask__i" data-line>μπορεί να είναι το δικό σου.</em></span>
+    </h2>
+    <div class="arc-note__aside" data-reveal-up>
+      <p class="arc-note__body">Έχεις απορίες για κάποιο retreat ή θέλεις να μάθεις περισσότερα για τις εμπειρίες μας; Θα χαρούμε να μιλήσουμε.</p>
+      <!-- The Travelling Line CTA with data (template-parts/global/travelling-line.php).
+     Context: label, url, optional variant ("on-dark"). Same markup and CSS as soma-link.html. -->
+<a class="soma-link" href="/epikoinonia/">
+  <span class="soma-link__label">Επικοινώνησε μαζί μας</span>
+  <svg class="soma-link__arrow" viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M1 6h17.5M13 1l5.5 5-5.5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="soma-link__track" aria-hidden="true"><span class="soma-link__traveller"></span></span>
+</a>
+
+    </div>
+  </div>
+</section>
+
+
+  
+  <script>
+    /* Shared date-state rule (same as the homepage): upcoming = start > now,
+       in progress = start <= now <= end, completed = end < now. Runs before first paint. */
+    (function (m) {
+      var now = Date.now();
+      var t = function (el, a) { return Date.parse(el.getAttribute(a)); };
+      var all = function (s) { return [].slice.call(m.querySelectorAll(s)); };
+      var rm = function (s) { var el = m.querySelector(s); if (el) el.remove(); };
+      // upcoming, chronological: 1 = featured · 2 = featured + second · 3+ = featured + index
+      var up = all('[data-ticket]').filter(function (el) {
+        if (t(el, 'data-starts') > now) return true; el.remove(); return false;
+      });
+      up.forEach(function (el, i) {
+        el.setAttribute('data-variant', i === 0 ? 'featured' : (up.length === 2 ? 'second' : 'index'));
+      });
+      var idx = m.querySelector('[data-arc-index]');
+      if (idx && up.length > 2) up.slice(1).forEach(function (el) { idx.appendChild(el); }); else rm('[data-arc-index]');
+      if (up.length) rm('[data-arc-empty]'); else rm('[data-arc-upcoming]');
+      // in progress: informational only, never upcoming or completed
+      var live = all('[data-now]').filter(function (el) {
+        if (t(el, 'data-starts') <= now && t(el, 'data-ends') >= now) return true; el.remove(); return false;
+      });
+      if (!live.length) rm('[data-arc-ongoing]');
+      // completed: reverse chronological (sorted by the build), no limit
+      var past = all('[data-past]').filter(function (el) {
+        if (t(el, 'data-ends') < now) return true; el.remove(); return false;
+      });
+      if (!past.length) rm('[data-arc-past]');
+      // the anchor navigation follows the content
+      if (!up.length) rm('[data-anchor="upcoming"]');
+      if (!past.length) rm('[data-anchor="past"]');
+      if (!m.querySelector('[data-anchor]')) rm('[data-arc-anchors]');
+      m.setAttribute('data-up-count', up.length);
+    })(document.querySelector('[data-archive]'));
+  </script>
 </main>
 
 <!-- footer.php · v3 Stage 03.1 · The Final Signature
@@ -218,6 +390,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
+<script src="/assets/js/archive.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+<!-- template-parts/archive/note.php · A personal note (Stage 05)
+     Compact editorial closing on Natural Linen (the empty state already uses Warm Sand;
+     the homepage's Atlantic Green closing is not repeated). The shared footer follows. -->
+{{#with note}}
+<section class="arc-note" aria-labelledby="arc-note-title">
+  <div class="arc-note__inner">
+    <p class="arc-note__eyebrow t-meta" data-reveal-up>{{eyebrow}}</p>
+    <h2 class="arc-note__title" id="arc-note-title">
+      <span class="line-mask"><span class="line-mask__i" data-line>{{title}}</span></span>
+      <span class="line-mask"><em class="line-mask__i" data-line>{{titleEm}}</em></span>
+    </h2>
+    <div class="arc-note__aside" data-reveal-up>
+      <p class="arc-note__body">{{body}}</p>
+      {{#with cta}}{{> template-parts/global/travelling-line.html}}{{/with}}
+    </div>
+  </div>
+</section>
+{{/with}}

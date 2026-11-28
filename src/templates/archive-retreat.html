@@ -1,33 +1,55 @@
 {{> partials/header.html}}
 
-<main id="main" class="site-main">
-  <section class="page-hero" aria-labelledby="page-title">
-    <nav class="crumbs small" aria-label="Διαδρομή"><a class="link" href="/">Αρχική</a> <span aria-hidden="true">/</span> <span aria-current="page">Ταξίδια</span></nav>
-    <p class="eyebrow" data-reveal>Ταξίδια</p>
-    <h1 class="h1 page-hero__title" id="page-title" data-split>Κάθε retreat, <em>ένα κεφάλαιο.</em></h1>
-    <p class="h3 page-hero__lead" data-reveal>Ξεκίνα από το επόμενο ταξίδι ή ξεφύλλισε όσα ζήσαμε ως τώρα.</p>
-  </section>
-
-  {{> template-parts/front/next-retreat.html}}
-
-  <section class="archive" id="imerologio" aria-labelledby="archive-title">
-    <div class="archive__head">
-      <h2 class="h2" id="archive-title">Ημερολόγιο</h2>
-      <div class="filters" role="group" aria-label="Φίλτρο δραστηριότητας" data-filters>
-        <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Όλα</button>
-        {{#each activityTypes}}<button type="button" class="chip" data-filter="{{key}}" aria-pressed="false">{{label}}</button>{{/each}}
-      </div>
-    </div>
-    <ul class="cards" data-cards>
-      {{#each retreats}}
-      {{> template-parts/retreat/card.html}}
-      {{/each}}
-    </ul>
-    <p class="archive__empty" hidden data-empty>Δεν υπάρχει ακόμα ταξίδι με αυτή τη δραστηριότητα.</p>
-    <!-- WordPress: the_posts_pagination() once there are more than 12 retreats -->
-  </section>
-
-  {{> template-parts/global/invite.html}}
+<!-- archive-retreat.php · v3 Stage 05 · «Beyond the Destination»
+     Typography-led intro → upcoming (The Departure Ticket) or empty state → in progress
+     → completed (The Travel Archive, editorial index) → closing note. All retreat data
+     comes from retreats.json (WP: CPT "retreat" + post meta); page copy from
+     site.json → archive. The inline script at the end applies the shared date-state
+     rule with the visitor's clock (see build.mjs → archive). -->
+<main id="main" class="site-main arc" data-archive>
+  {{#with site.archive}}
+  {{> template-parts/archive/intro.html}}
+  {{> template-parts/archive/ongoing.html}}
+  {{> template-parts/archive/upcoming.html}}
+  {{> template-parts/archive/empty.html}}
+  {{> template-parts/archive/past.html}}
+  {{> template-parts/archive/note.html}}
+  {{/with}}
+  <script>
+    /* Shared date-state rule (same as the homepage): upcoming = start > now,
+       in progress = start <= now <= end, completed = end < now. Runs before first paint. */
+    (function (m) {
+      var now = Date.now();
+      var t = function (el, a) { return Date.parse(el.getAttribute(a)); };
+      var all = function (s) { return [].slice.call(m.querySelectorAll(s)); };
+      var rm = function (s) { var el = m.querySelector(s); if (el) el.remove(); };
+      // upcoming, chronological: 1 = featured · 2 = featured + second · 3+ = featured + index
+      var up = all('[data-ticket]').filter(function (el) {
+        if (t(el, 'data-starts') > now) return true; el.remove(); return false;
+      });
+      up.forEach(function (el, i) {
+        el.setAttribute('data-variant', i === 0 ? 'featured' : (up.length === 2 ? 'second' : 'index'));
+      });
+      var idx = m.querySelector('[data-arc-index]');
+      if (idx && up.length > 2) up.slice(1).forEach(function (el) { idx.appendChild(el); }); else rm('[data-arc-index]');
+      if (up.length) rm('[data-arc-empty]'); else rm('[data-arc-upcoming]');
+      // in progress: informational only, never upcoming or completed
+      var live = all('[data-now]').filter(function (el) {
+        if (t(el, 'data-starts') <= now && t(el, 'data-ends') >= now) return true; el.remove(); return false;
+      });
+      if (!live.length) rm('[data-arc-ongoing]');
+      // completed: reverse chronological (sorted by the build), no limit
+      var past = all('[data-past]').filter(function (el) {
+        if (t(el, 'data-ends') < now) return true; el.remove(); return false;
+      });
+      if (!past.length) rm('[data-arc-past]');
+      // the anchor navigation follows the content
+      if (!up.length) rm('[data-anchor="upcoming"]');
+      if (!past.length) rm('[data-anchor="past"]');
+      if (!m.querySelector('[data-anchor]')) rm('[data-arc-anchors]');
+      m.setAttribute('data-up-count', up.length);
+    })(document.querySelector('[data-archive]'));
+  </script>
 </main>
 
 {{> partials/footer.html}}
