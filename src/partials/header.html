@@ -54,7 +54,16 @@
       <li><a class="nav-overlay__link" href="{{cta.href}}"{{#if cta.active}} aria-current="page"{{/if}}>{{cta.label}}</a></li>
     </ol>
   </nav>
+  <!-- Stage 03.1 refinement: Instagram | phone row under the links.
+       The phone is a DEVELOPMENT PLACEHOLDER: plain text, no tel: link until confirmed. -->
   <div class="nav-overlay__foot">
-    <a class="nav-overlay__social" href="{{site.instagram}}" rel="noopener" target="_blank">Instagram<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a>
+    <ul class="nav-overlay__contact">
+      <li><a class="nav-overlay__item" href="{{site.instagram}}" rel="noopener" target="_blank">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>
+        <span>Instagram</span><span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a></li>
+      <li class="nav-overlay__item nav-overlay__item--placeholder" data-placeholder="phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.75h2.6l1.4 4.1-2 1.35a11.6 11.6 0 0 0 6.2 6.2l1.35-2 4.1 1.4v2.6a1.8 1.8 0 0 1-1.95 1.8A16.3 16.3 0 0 1 4.8 5.7 1.8 1.8 0 0 1 6.6 3.75z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        <span>{{site.footer.phone}}</span></li>
+    </ul>
   </div>
 </div>

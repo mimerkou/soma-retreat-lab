@@ -866,15 +866,26 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
   }
   .nav-overlay a.nav-overlay__link::before { color: var(--color-accent); opacity: 1; min-width: 1.75rem; }
   .nav-overlay a.nav-overlay__link[aria-current="page"], .nav-overlay a.nav-overlay__link:hover { font-style: italic; color: var(--color-accent); }
-  .nav-overlay__foot { display: block; }
-  .nav-overlay__social {
-    display: inline-flex; align-items: center; min-height: 44px; color: var(--deep-earth);
-    font: 500 var(--fs-ui) / 1.2 var(--font-body); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px;
+  /* contact row sits 28px under the links (not pushed to the bottom) */
+  .nav-overlay { justify-content: flex-start; gap: 28px; }
+  .nav-overlay__foot { display: block; opacity: 0; transition: opacity 500ms var(--ease-out) 320ms; }
+  .nav-overlay.is-open .nav-overlay__foot { opacity: 1; }
+  .nav-overlay__contact { display: flex; align-items: center; flex-wrap: nowrap; margin: 0; padding: 0; list-style: none; }
+  .nav-overlay__contact li + li { position: relative; margin-left: 18px; padding-left: 18px; }
+  .nav-overlay__contact li + li::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 16px; margin-top: -8px; background: var(--color-line-strong); }
+  .nav-overlay__item {
+    display: inline-flex; align-items: center; gap: 9px; min-height: 44px; white-space: nowrap;
+    font: 500 .875rem / 1.2 var(--font-body); letter-spacing: .01em; color: var(--deep-earth); text-decoration: none;
   }
+  .nav-overlay__item svg { width: 17px; height: 17px; flex: none; display: block; }
+  .nav-overlay__foot { color: var(--deep-earth); }
+  .nav-overlay__contact li { border-bottom: 0; opacity: 1; transform: none; transition: none; }
+  .nav-overlay__foot .nav-overlay__item { color: var(--deep-earth); text-decoration: none; }
+  .nav-overlay__foot a.nav-overlay__item:hover { color: var(--color-accent); }
   .nav-overlay :focus-visible { outline-color: var(--color-focus); }
 }
 @media (max-width: 63.99em) and (prefers-reduced-motion: reduce) {
-  .burger__line, .nav-overlay, .nav-overlay li { transition-duration: 1ms !important; transition-delay: 0s !important; } /* overrides the staggered delays above */
+  .burger__line, .nav-overlay, .nav-overlay li, .nav-overlay__foot { transition-duration: 1ms !important; transition-delay: 0s !important; } /* overrides the staggered delays above */
 }
 
 /* ---------- 18.3 Hero (compact editorial copy + large cinematic frame) ---- */

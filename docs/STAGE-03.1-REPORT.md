@@ -1,7 +1,7 @@
 # Stage 03.1 Report · Desktop Refinements & Critical Mobile Redesign
 
 *v3.0 · 28/11/2026 · branch `main` · review: https://soma-retreat-lab.netlify.app/*
-*Κατάσταση: **Υλοποιημένο και ελεγμένο σε Chromium. Αναμένει αξιολόγηση σε πραγματικό κινητό από τον Μιχάλη.***
+*Κατάσταση: **Εγκρίθηκε αισθητικά** (desktop και mobile, 28/11). Ακολούθησε μία μικρή προσθήκη στο mobile menu (§9).*
 
 ---
 
@@ -126,3 +126,24 @@
 - `4f0c6b1`: checkpoint 1, desktop refinements.
 - `4d38cb0`: checkpoint 2, mobile rebuild.
 - Checkpoint 3, visual QA, τελικές διορθώσεις και τεκμηρίωση: βλ. `git log` («Stage 03.1 checkpoint 3»).
+
+## 9. Τελική προσθήκη στο mobile menu (28/11)
+**Ζητήθηκε:** μόνο μία οριζόντια σειρά κάτω από τα links του menu, με «Instagram» και «+30 69X XXX XXXX». Τίποτα άλλο δεν άλλαξε, ούτε στο desktop ούτε σε άλλα mobile sections.
+
+**Υλοποίηση:**
+- **Θέση:** σειρά 28px κάτω από τα links. Το menu δεν σπρώχνει πια το περιεχόμενο του κάτω μέρους στο τέλος της οθόνης.
+- **Instagram** αριστερά, με λεπτό outline icon 17px. Είναι link προς το επίσημο προφίλ `https://www.instagram.com/soma.retreatlab/` και ανοίγει σε νέα καρτέλα.
+- **Τηλέφωνο** δεξιά, με λεπτό outline icon. Είναι **απλό κείμενο** (`site.json → footer.phone`), χωρίς `tel:`, μέχρι να έρθει ο πραγματικός αριθμός.
+- **Διαχωριστικό:** κάθετη γραμμή 1px × 16px (Deep Earth 32%).
+- **Τυπογραφία:** Manrope 14px / 500, Deep Earth, touch target 44px, χωρίς φόντο ή badges.
+- **Κίνηση:** η σειρά εμφανίζεται με fade μετά τα links. Με reduced motion εμφανίζεται αμέσως. Το burger, το Linen φόντο και τα transitions δεν άλλαξαν.
+
+**Διόρθωση στην πορεία:** ένας παλιός κανόνας του Stage 01 (`.nav-overlay__foot a`) έβαφε το Instagram σε Linen, ενώ το φόντο είναι Linen, άρα δεν φαινόταν. Ο κανόνας παρακάμφθηκε μέσα στο mobile block.
+
+**QA** (Chromium, mobile emulation, 320 / 360 / 390 / 430):
+- Η σειρά χωρά σε μία γραμμή σε όλα τα πλάτη (στα 320: 20 → 300px). Page width = viewport, χωρίς overflow.
+- Απόσταση από τα links 28px. Font 14px.
+- Κανένα `tel:` link και κανένα console error.
+- **Screenshots:** `docs/screenshots/stage-03.1/menu-final/`.
+
+**Git:** βλ. το commit «Mobile menu: Instagram and phone row».
